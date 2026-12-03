@@ -1,0 +1,40 @@
+{
+  "V": {
+    "0/19": {"digits": "5554323 8776555 3238878 1434151", "doubtful": "B pos4 damaged/slanted glyph, read 1 (alt 2 or 7; 1 is the only consonant reading). T pos1 bold 2 is clear; pos1 sonority C5 A7 T2 B4 is dissonant as printed"},
+    "1/2": {"digits": "3333344 7777777 5555522 3333377", "doubtful": "B pos0 blotted, 3 (alt 5); B pos3 faint but 3"},
+    "1/11": {"digits": "7328767 5875545 2543222 5123525", "doubtful": ""},
+    "1/13": {"digits": "3438888 8876657 5653434 8456414", "doubtful": "all clear; pos6 C8 A7 T4 B4 not a clean triad as printed (A pos6 is clearly 7)"},
+    "1/14": {"digits": "2328767 7875545 5543222 5124525", "doubtful": "B pos3 clearly 4 (dissonant in print against C8 A5 T3; parallel perm 11 has 3 here)"},
+    "1/15": {"digits": "2345545 7877767 5543222 5123525", "doubtful": "B pos5 is a 2 with an extra descending stroke, alt 4"},
+    "2/4": {"digits": "5543323 7727877 5565445 3345673", "doubtful": "all clear; pos4 C3 A8 T4 B6 dissonant as printed"},
+    "2/7": {"digits": "5554323 7777577 3332345 3337873", "doubtful": "C pos5 blotted 2, alt 4 (extra stroke below)"},
+    "2/14": {"digits": "3286878 8754355 5431123 1234651", "doubtful": "B pos2 blotted, 3 (alt 2; 3 descends below line, 2 would be dissonant)"},
+    "3/6": {"digits": "3286878 8754355 5438823 1234651", "doubtful": ""},
+    "3/9": {"digits": "3454343 8888888 5656565 1434141", "doubtful": ""},
+    "3/16": {"digits": "3454878 8776355 5438823 1234651", "doubtful": ""},
+    "3/17": {"digits": "3454343 8888888 5656565 1434141", "doubtful": ""}
+  },
+  "VII": {
+    "0/1": {"digits": "325432878 878887555 555655323 153415851", "doubtful": "C pos0 blotted 3 (alt 8); C pos8 8 slightly blotted (alt 3)"},
+    "0/3": {"digits": "553232878 288787555 755555323 531515851", "doubtful": "A pos3 bold 7 overlapping 8-like show-through, read 7 (alt 8; 8 would be dissonant)"},
+    "0/8": {"digits": "882887878 566555355 344332823 142315651", "doubtful": "C pos5 faint, small 7"},
+    "1/2": {"digits": "232876878 786554545 554322323 512352121", "doubtful": ""},
+    "2/1": {"digits": "565465656 887888888 342143434 845641414", "doubtful": ""},
+    "2/5": {"digits": "228232455 765687878 223455123 543215651", "doubtful": "C pos0 blotted 2"},
+    "2/8": {"digits": "354432822 828286567 576554545 856782325", "doubtful": "all clear; pos3 C4 A2 T5 B7 dissonant (7th chord) as printed"},
+    "2/9": {"digits": "882887878 566555355 344332123 142315651", "doubtful": "T pos6 reads 1 (thin stem; alt 8 as in 0/8); A pos6 3 over a stain"},
+    "3/3": {"digits": "564327878 882865355 246542123 842345651", "doubtful": "all clear; pos0 C5 A8 T2 B8 dissonant as printed (T pos0 clearly 2)"},
+    "3/6": {"digits": "344332455 882878878 566555123 842315651", "doubtful": "A pos2 small faint 2"},
+    "3/8": {"digits": "888232455 565687878 311455123 143215651", "doubtful": "C pos1 only lower loop inked, read 8 (alt 6)"}
+  },
+  "VIII": {
+    "0/6": {"digits": "2332356555 7887888778 5555534223 5315184551", "doubtful": ""},
+    "0/7": {"digits": "3288328778 8656553555 5438878223 1234156551", "doubtful": "C pos2 lightly inked 8; T pos6 8 with weak upper loop (alt 3)"},
+    "0/8": {"digits": "3443356555 8828888778 5665534223 1423184551", "doubtful": "A pos4 blotted 8"},
+    "1/0": {"digits": "3443664338 8888882882 5665446666 8648442662", "doubtful": "C pos0 3 with a 2-like mark overlaid (alt 2); pos9 C8 A2 T6 B2 dissonant as printed"},
+    "1/9": {"digits": "5654656556 8878888888 3421434334 8456414884", "doubtful": ""},
+    "3/8": {"digits": "3328878778 8865653555 5543221223 1123456551", "doubtful": "B pos6 printed as a round 'o' (6 without its stem, alt 8); pos4 C8 A6 T2 B4 dissonant as printed"},
+    "3/9": {"digits": "5653278778 8828653555 3465421223 8423456551", "doubtful": "all clear; pos2 C5 A2 T6 B2 dissonant as printed"}
+  },
+  "_notes": "VIII col0 order: 10 groups with regular rules and spacing, and nothing physically misplaced. Each perm is printed as 5+5 syllables. First C halves in order: 23323, 33434, 34323, 88878, 55555, 33333, 23323, 32883, 34433, 32887. Perms 6 and 8 have identical second halves in all four voices (56555/88778/34223/84551). Perm 6 has the same first half as perm 0 in all four voices (23323/78878/55555/53151). Perm 9 reads 3288788778 8656536555 5432214223 1234564551 (overview reading, not checked at high zoom)."
+}

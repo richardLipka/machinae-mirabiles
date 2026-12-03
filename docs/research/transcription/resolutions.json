@@ -1,0 +1,23 @@
+{
+ "IIIa": {
+  "v": {},
+  "r": {
+   "0/tripleMajor/1": "Sb Sb Sb Sb Sb SbR",
+   "1/tripleMajor/1": "Sb Sb Sb Sb Sb SbR",
+   "2/tripleMajor/1": "Sb Sb Sb Sb Sb SbR",
+   "3/tripleMajor/1": "Sb Sb Sb Sb Sb SbR"
+  }
+ },
+ "VI": {
+  "v": {
+   "1/0": "34314334 88768888 56536556 84564114"
+  },
+  "r": {}
+ },
+ "IIIb": {
+  "v": {
+   "3/3": "655443 888885 455665 433441"
+  },
+  "r": {}
+ }
+}

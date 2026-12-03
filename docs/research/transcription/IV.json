@@ -1,0 +1,264 @@
+{
+ "pinax": "IV",
+ "page": 83,
+ "scanId": 8404119,
+ "heading": "Iambica Euripedaea penultima longa",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 6,
+   "tones": "T. I.II.III.IV.IX.X.",
+   "vperms": [
+    "553233 875777 323455 858733",
+    "555555 888788 333233 111511",
+    "823655 578878 348423 876451",
+    "323217 877755 555432 153485",
+    "323455 878277 555233 851733",
+    "555455 887878 332123 115651",
+    "555555 888788 333233 888588",
+    "555544 777777 333322 333377",
+    "554455 776878 331123 334651",
+    "345423 877655 543878 123451"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn Mn Mn Sb Sb",
+     "MnD Sm Mn Mn Sb Sb",
+     "Mn Mn Mn Mn Sb Sb",
+     "Sm Sm Sm Sm Sb Sb",
+     "SmD Fs Sm Sm Mn Mn",
+     "MnR Sb Mn Mn Mn Sb Sb",
+     "SmR Mn Sm Sm Sm Mn Sb",
+     "Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb Br BrD",
+     "SbR Sb Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Sb SbD",
+     "MnR Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    617,
+    815,
+    288,
+    1745
+   ],
+   "rbox": [
+    650,
+    2620,
+    283,
+    870
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "syllables": 6,
+   "tones": "T. I.II.III.IV.IX.X.",
+   "vperms": [
+    "543242 775787 323585 378565",
+    "333322 777777 555544 333377",
+    "767322 245545 785867 543125",
+    "323545 578777 348323 876373",
+    "323583 578765 348347 876543",
+    "323545 578777 348323 876373",
+    "555544 777777 333322 333377",
+    "555432 777755 223287 553785",
+    "543242 775787 323582 378565",
+    "323523 578765 348347 876543"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn Mn Mn Sb Sb",
+     "MnD Sm Mn Mn Sb Sb",
+     "Mn Mn Mn Mn Sb Sb",
+     "Sm Sm Sm Sm Sb Sb",
+     "SmD Fs Sm Sm Mn Mn",
+     "MnR Sb Mn Mn Mn Sb Sb",
+     "SmR Mn Sm Sm Sm Mn Sb",
+     "Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb Br BrD",
+     "SbR Sb Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Sb SbD",
+     "MnR Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    905,
+    815,
+    283,
+    1745
+   ],
+   "rbox": [
+    933,
+    2620,
+    267,
+    870
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "syllables": 6,
+   "tones": "T. I.II.III.IV.IX.X.",
+   "vperms": [
+    "554323 777577 332345 337873",
+    "222287 777755 444432 777785",
+    "723545 578777 348323 876373",
+    "545432 777787 323455 373217",
+    "546545 723287 573582 321765",
+    "545432 777787 323455 373287",
+    "222232 777757 444435 777785",
+    "323545 578777 348323 876373",
+    "554323 777577 332345 337873",
+    "546545 723287 573582 321765"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn Mn Mn Sb Sb",
+     "MnD Sm Mn Mn Sb Sb",
+     "Mn Mn Mn Mn Sb Sb",
+     "Sm Sm Sm Sm Sb Sb",
+     "SmD Fs Sm Sm Mn Mn",
+     "MnR Sb Mn Mn Mn Sb Sb",
+     "SmR Mn Sm Sm Sm Mn Sb",
+     "Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb Br BrD",
+     "SbR Sb Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Sb SbD",
+     "MnR Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    1188,
+    815,
+    279,
+    1745
+   ],
+   "rbox": [
+    1200,
+    2620,
+    267,
+    870
+   ]
+  },
+  {
+   "label": "Stropha IV",
+   "syllables": 6,
+   "tones": "T. I.II.III.IV.IX.X.",
+   "vperms": [
+    "543423 775655 323171 378451",
+    "554323 776555 331171 334151",
+    "776878 554355 338823 334651",
+    "876878 654555 331323 634151",
+    "882323 657878 114555 432151",
+    "354323 876555 331171 634151",
+    "554323 776555 331171 334151",
+    "656455 888878 834823 484651",
+    "543655 775878 323423 378451",
+    "882323 657878 884555 432151"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn Mn Mn Sb Sb",
+     "MnD Sm Mn Mn Sb Sb",
+     "Mn Mn Mn Mn Sb Sb",
+     "Sm Sm Sm Sm Sb Sb",
+     "SmD Fs Sm Sm Mn Mn",
+     "MnR Sb Mn Mn Mn Sb Sb",
+     "SmR Mn Sm Sm Sm Mn Sb",
+     "Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb Br BrD",
+     "SbR Sb Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Sb SbD",
+     "MnR Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    1467,
+    815,
+    278,
+    1745
+   ],
+   "rbox": [
+    1467,
+    2620,
+    273,
+    870
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 2,
+   "perm": 2,
+   "voice": "C",
+   "pos": 0,
+   "reading": 7,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Clearly printed 7 (sonority 7-5-3-8 not a triad); the identical perm 7 of this column has 3 here, so 3 is probably intended."
+  },
+  {
+   "col": 0,
+   "perm": 5,
+   "voice": "A",
+   "pos": 5,
+   "reading": 8,
+   "alternatives": [
+    3
+   ],
+   "kind": "damaged",
+   "note": "Smudged glyph, upper loop filled with ink; lower bowl looks closed (8). Both 8 and 3 are consonant here (C-E-G)."
+  },
+  {
+   "col": 1,
+   "perm": 1,
+   "voice": "C",
+   "pos": 4,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "ambiguous",
+   "note": "Heavy glyph with a 3-like top but sits on the baseline with a flat foot like 2; 2 also matches the parallel perm 6 (tenor 333322)."
+  },
+  {
+   "col": 0,
+   "perm": 1,
+   "voice": "",
+   "mensuration": "tripleMajor",
+   "pos": 0,
+   "reading": "SbR",
+   "alternatives": [
+    "MnR"
+   ],
+   "kind": "rhythm",
+   "note": "tripleMajor row 1, leading rest: thick blob on the short line in col 0 (shape unclear); in cols 2-3 the stroke clearly crosses/hangs below the line. Read SbR in all columns (also fits the sum: rest + Sb Sb Br Sb Br BrD = Br Sb Br Sb Br BrD)."
+  }
+ ],
+ "notes": "Single table, 4 columns (Stropha I-IV), 10 permutations each, 6 digits per row; tone header 'T.I.II.III.IV.IX.X.' in every column. Rhythm table 'Notae Temporis' below: 8 duple rows (no marginal label), then 3 rows labelled 'Tripl. maior' (with a 3/2 sign) and 3 rows 'Tripl. min.' (sign 3); rhythm blocks of the four columns are identical. Repeated perms in print: col0 p1/p6 share C,A,T; col1 p3=p5, p4=p9 except C pos4 (8 vs 2); col2 p0=p8, p4=p9, p2=p7 except C pos0 (7 vs 3); col3 p1=p6. Col 3 perm 6 has a stray dot between the first two cantus digits. Leading rests: duple row 5 MnR (stroke standing on the line), duple row 6 SmR (stroke with hook), tripleMinor row 2 MnR."
+}

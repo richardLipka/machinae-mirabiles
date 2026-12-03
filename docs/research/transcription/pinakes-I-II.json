@@ -1,0 +1,348 @@
+{
+ "I": [
+  {
+   "syllables": 2,
+   "vperms": [
+    "55 78 23 51",
+    "55 77 22 55",
+    "55 88 33 88",
+    "44 66 88 44",
+    "43 88 65 48",
+    "32 87 55 85",
+    "55 87 32 85",
+    "55 78 23 51",
+    "23 78 55 51",
+    "65 88 43 41"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Sb",
+     "Mn Mn",
+     "Sm Sm",
+     "Fs Fs",
+     "SbD Mn",
+     "MnD Sm",
+     "SmD Fs"
+    ],
+    "tripleMajor": [
+     "Br Sb",
+     "BrD BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn"
+    ]
+   }
+  },
+  {
+   "syllables": 3,
+   "vperms": [
+    "323 878 555 151",
+    "428 876 653 456",
+    "434 888 655 414",
+    "222 767 545 525",
+    "655 877 422 451",
+    "543 888 365 848",
+    "555 878 323 151",
+    "656 888 434 484",
+    "323 878 555 151",
+    "655 878 423 451"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Sb Sb",
+     "Mn Sb Mn",
+     "MnR SmR Sm Sb Sb",
+     "MnR Mn SbD Mn",
+     "Sb Mn Mn",
+     "SmR Sm Sm Sm",
+     "Sm Mn Sm"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb",
+     "SbR Sb Br Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn",
+     "SbR Mn Sb Mn"
+    ]
+   }
+  },
+  {
+   "syllables": 4,
+   "vperms": [
+    "5555 7878 2323 5851",
+    "3323 8878 5555 8851",
+    "3278 8655 5423 3451",
+    "5655 8878 3423 8451",
+    "6565 8888 4343 4848",
+    "2323 7878 5555 5151",
+    "3323 8878 5555 8858",
+    "3278 8655 5423 3451",
+    "2323 7878 5555 5851",
+    "4565 8888 6543 4341"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Sb Sb Sb",
+     "SbD Mn Sb Sb",
+     "Mn Mn Sb Sb",
+     "Sm Sm Sb Mn",
+     "MnR Sb Mn Sb Sb",
+     "SmR Mn Sm Mn Mn",
+     "Mn Mn Mn Mn"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb",
+     "Br Sb BrD BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn",
+     "Sb Mn Sb Sb"
+    ]
+   }
+  },
+  {
+   "syllables": 5,
+   "vperms": [
+    "23323 78878 55555 53151",
+    "56655 78888 33434 36484",
+    "34323 88888 56555 84851",
+    "28278 65655 43223 23451",
+    "56543 88888 34565 84341",
+    "23323 78878 55555 53151",
+    "43278 28655 65423 23451",
+    "56555 88878 34323 14551",
+    "34434 88888 56656 86414",
+    "56543 88888 34565 14341"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Sb Sb",
+     "Mn Sb Mn Sb Sb",
+     "Sm Fs Fs Sm Sm",
+     "Sm Mn Sm Sb Sb",
+     "Mn Sm Sm Mn Mn",
+     "SmR Sm Sm Sm Mn Mn",
+     "Sb MnD Sm Mn Mn",
+     "MnR Sb Mn Mn Mn Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb",
+     "BrR Sb Br Sb Br Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn",
+     "SbR Mn Sb Mn Sb Sb"
+    ]
+   }
+  },
+  {
+   "syllables": 6,
+   "vperms": [
+    "555355 887878 332123 885651",
+    "443222 228767 665545 223525",
+    "323545 878282 555267 858765",
+    "882323 656878 454555 432151",
+    "656543 888888 434565 484341",
+    "387878 555355 332823 885651",
+    "443222 228767 665545 223525",
+    "323545 878282 555267 858765",
+    "643223 828878 465655 423451",
+    "656543 888888 434565 484341"
+   ],
+   "rperms": {
+    "duple": [
+     "Mn Mn Mn Mn Sb Sb",
+     "Sm Sm Sm Sm Mn Mn",
+     "SbD Mn Mn Mn Sb Sb",
+     "SmR Mn Sm Mn Mn Mn Mn",
+     "MnR Sb Mn Mn Mn Sb Sb",
+     "Sm Sm SmD Fs Mn Mn",
+     "MnD Sm Sm Sm Mn Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb Br Br",
+     "SbR Sb Sb Br Sb Br Sb",
+     "Sb Sb Sb Sb Br Br"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn Sb SbD",
+     "MnR Mn Mn Sb Mn Sb SbD"
+    ]
+   }
+  }
+ ],
+ "II": [
+  {
+   "syllables": 2,
+   "vperms": [
+    "32 87 55 85",
+    "23 78 55 51",
+    "33 88 55 81",
+    "65 11 43 48",
+    "23 55 78 51",
+    "32 87 55 35",
+    "55 87 32 85",
+    "23 78 55 51",
+    "55 78 23 51",
+    "65 88 43 48"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Sb",
+     "MnD Sm",
+     "SmD Fs",
+     "Sm Sm"
+    ],
+    "tripleMajor": [
+     "Br Sb",
+     "BrR Sb BrD"
+    ],
+    "tripleMinor": [
+     "Sb Mn",
+     "MnR Mn Mn"
+    ]
+   }
+  },
+  {
+   "syllables": 3,
+   "vperms": [
+    "555 778 223 551",
+    "445 667 222 225",
+    "334 888 556 114",
+    "223 778 555 551",
+    "443 888 665 448",
+    "555 778 223 551",
+    "334 888 556 884",
+    "442 667 222 225",
+    "223 778 555 551",
+    "665 888 443 441"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn Sb",
+     "MnD Sm Sb",
+     "SmD Fs Mn",
+     "SmR Mn Sm Sb",
+     "MnR Sb Mn Sb",
+     "SmR SmD Fs Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb",
+     "Sb Sb Sb",
+     "Br Sb BrD"
+    ],
+    "tripleMinor": [
+     "MnD Sm Mn",
+     "Mn Mn Mn",
+     "Sb Mn SbD"
+    ]
+   }
+  },
+  {
+   "syllables": 4,
+   "vperms": [
+    "3287 8755 5532 8585",
+    "3278 8655 5423 8451",
+    "2322 7867 5545 5825",
+    "3443 8888 5665 1441",
+    "4355 6678 2823 2651",
+    "3443 8888 5665 8441",
+    "4355 6678 2823 2651",
+    "4355 6678 2823 2651",
+    "3278 8655 5423 1451",
+    "3443 8888 5665 1441"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb SbD Mn Sb",
+     "Sb MnD Sm Sb",
+     "Mn MnD Sm Mn",
+     "Mn SmD Fs Sb",
+     "Mn Sb Mn Sb",
+     "SmR Sm SmD Fs Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb BrD",
+     "BrR Sb SbD Mn Sb",
+     "BrR Sb Br Sb BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn SbD",
+     "SbR Mn MnD Sm SbD",
+     "SbR Mn Sb Mn SbD"
+    ]
+   }
+  },
+  {
+   "syllables": 5,
+   "vperms": [
+    "77823 55578 22345 55321",
+    "33434 88878 55676 88654",
+    "44323 82878 66555 42351",
+    "78222 55667 23445 53225",
+    "82778 66555 34223 64551",
+    "78778 55555 23223 51551",
+    "32778 76555 54223 34551",
+    "56555 88888 34223 14551",
+    "82778 66555 34223 64551",
+    "65443 88888 45665 41441"
+   ],
+   "rperms": {
+    "duple": [
+     "SbD Mn SbD Mn Sb",
+     "Mn Mn MnD Sm Sb",
+     "Sm Sm SmD Fs Sb",
+     "MnR Sb Mn SbD Mn Sb",
+     "SmR Mn Sm SmD Fs Mn",
+     "MnD Sm MnD Sm Sb"
+    ],
+    "tripleMajor": [
+     "Br Sb Br Sb BrD",
+     "Br Sb SbD Mn Sb",
+     "SbR Sb Sb SbD Mn Sb"
+    ],
+    "tripleMinor": [
+     "Sb Mn Sb Mn SbD",
+     "Sb Mn MnD Sm Mn",
+     "MnR Mn Mn MnD Sm Mn"
+    ]
+   }
+  },
+  {
+   "syllables": 6,
+   "vperms": [
+    "233223 788778 555555 531551",
+    "565555 888778 343223 848551",
+    "232222 787667 555445 515225",
+    "543223 321171 865655 123451",
+    "665665 888888 443443 448448",
+    "233223 788778 555555 531551",
+    "543223 888778 365555 141551",
+    "222222 767667 545445 525225",
+    "845665 688888 463443 441441",
+    "543223 768878 225655 523451"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn MnD Sm Sb",
+     "Sb Mn Mn SbD Mn Sb",
+     "Mn Sm Sm SmD Fs Mn",
+     "SmR Sm Sm Sm SmD Fs Mn",
+     "MnR Mn Mn Mn MnD Sm Sb",
+     "Sm Fs Fs SmD Fs Sb",
+     "Mn Sb Mn MnD Sm Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb SbD Mn Sb",
+     "Sb Sb Sb Br Sb BrD",
+     "BrR Sb Br Sb Br Sb BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn MnD Sm Mn",
+     "Mn Mn Mn Sb Mn SbD"
+    ]
+   }
+  }
+ ]
+}

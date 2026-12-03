@@ -1,0 +1,206 @@
+{
+ "IX": {
+  "0/0": {
+   "digits": "55323343217 77171145567 23555541235 53151858765",
+   "doubtful": "",
+   "note": "pos6 C4 A4 T4 B5 clear in print (dissonant as printed)"
+  },
+  "0/3": {
+   "digits": "55555543222 11117112167 33332342545 88885847825",
+   "doubtful": "",
+   "note": "pos7 (3,2,2,7) and pos8 (2,1,5,8) dissonant; digits clear at zoom"
+  },
+  "0/8": {
+   "digits": "55523155432 87827655755 32327423217 15873453715",
+   "doubtful": "B pos1 5 damaged (lower part faint)",
+   "note": ""
+  },
+  "1/1": {
+   "digits": "32533153323 57765658777 82255428545 87563456373",
+   "doubtful": "B pos7 6 faintly inked",
+   "note": "identical to 1/7; pos3 (3,6,5,6) dissonant, clear"
+  },
+  "1/3": {
+   "digits": "33332332217 77777716667 55554554444 33337312347",
+   "doubtful": "B pos7 blotted 2 (alt 3)",
+   "note": "pos8 (2,6,4,3) dissonant"
+  },
+  "1/7": {
+   "digits": "32533153323 57765658777 82255428545 87563456373",
+   "doubtful": "",
+   "note": "identical to 1/1"
+  },
+  "2/2": {
+   "digits": "55555553124 77777778765 33333333747 66663636543",
+   "doubtful": "",
+   "note": "pos8 (1,7,7,5) and pos10 (4,5,7,3) dissonant; digits clear at zoom"
+  },
+  "2/3": {
+   "digits": "77124554421 22176556671 44126711423 77654314451",
+   "doubtful": "B pos10 1 damaged (only lower half inked)",
+   "note": ""
+  },
+  "2/5": {
+   "digits": "55543254121 88875776578 33321774455 11158734651",
+   "doubtful": "C pos3 4 printed as '+' (damaged 4); A pos2 8 faint upper loop (alt 3)",
+   "note": "identical to 2/8 and 3/5; pos8 (1,5,4,6) dissonant, clear"
+  },
+  "2/6": {
+   "digits": "55533117171 77717655455 33335432123 33363415651",
+   "doubtful": "B pos2 3 faint",
+   "note": ""
+  },
+  "2/7": {
+   "digits": "55544443212 77777645767 33322877787 33377423747",
+   "doubtful": "C pos4 4 printed as '+' (damaged 4); T pos8 and pos10 heavy blotted 7s",
+   "note": ""
+  },
+  "2/8": {
+   "digits": "55543254121 88875776578 33321774455 11158734651",
+   "doubtful": "",
+   "note": "identical to 2/5"
+  },
+  "3/2": {
+   "digits": "55554332171 77777777828 33332335355 33337315651",
+   "doubtful": "T pos1 3 faint; A pos10 8 S-shaped",
+   "note": "pos6 (3,7,3,1) dissonant, clear"
+  },
+  "3/5": {
+   "digits": "55543254121 88875776578 33321774455 11158734651",
+   "doubtful": "A pos5 7 faint",
+   "note": "identical to 2/5"
+  },
+  "3/8": {
+   "digits": "33321774455 88875776578 55543254121 11158734651",
+   "doubtful": "",
+   "note": "rows as printed top to bottom: top row = 33321774455, third row = 55543254121, i.e. Cantus and Tenor rows swapped relative to the identical perms 2/5, 2/8, 3/5"
+  }
+ },
+ "X": {
+  "0/2": {
+   "digits": "78878823655 55555558878 22223321423 53151876451",
+   "doubtful": "",
+   "note": "pos1 (8,5,2,3) and pos2 (8,5,2,1) dissonant; clear"
+  },
+  "0/3": {
+   "digits": "33232324655 88787828878 55555551423 11515876351",
+   "doubtful": "",
+   "note": "B pos8 3 clear at zoom (pos8 6,8,4,3 dissonant)"
+  },
+  "0/4": {
+   "digits": "32345543323 87887787877 55512465445 15865345673",
+   "doubtful": "",
+   "note": "pos5 (5,7,4,3) and pos8 (3,8,4,6) dissonant; clear at zoom"
+  },
+  "0/5": {
+   "digits": "87823877287 55677655755 32345423432 15873453715",
+   "doubtful": "",
+   "note": ""
+  },
+  "0/6": {
+   "digits": "23323324655 78878828878 55555551423 53151876451",
+   "doubtful": "",
+   "note": ""
+  },
+  "0/7": {
+   "digits": "33452222878 88877777555 55125444323 88655777851",
+   "doubtful": "",
+   "note": ""
+  },
+  "0/8": {
+   "digits": "87868738323 55545556555 32313288878 15341534151",
+   "doubtful": "",
+   "note": "show-through blots near C pos2/pos7, digits legible"
+  },
+  "1/0": {
+   "digits": "88788228867 55556775545 33233443322 11511771125",
+   "doubtful": "",
+   "note": ""
+  },
+  "1/2": {
+   "digits": "55545543222 77777778767 33323345545 33373321525",
+   "doubtful": "",
+   "note": ""
+  },
+  "1/3": {
+   "digits": "33243443322 88788228867 55565225545 88548778825",
+   "doubtful": "B pos4 8 with faint upper loop (alt 3)",
+   "note": ""
+  },
+  "1/4": {
+   "digits": "77782876867 55457554545 33434322322 33217252125",
+   "doubtful": "",
+   "note": "pos5 (8,5,3,2) dissonant; clear at zoom"
+  },
+  "1/5": {
+   "digits": "55543238323 77775176767 33323453745 33378736543",
+   "doubtful": "",
+   "note": "pos5 (2,1,4,7) dissonant; A pos5 1 clear at zoom"
+  },
+  "1/7": {
+   "digits": "34542345445 88787827877 51365523323 86345875673",
+   "doubtful": "C pos4-5 (2,3) under a red ink stroke but legible",
+   "note": "pos8 (4,8,3,6) dissonant; clear"
+  },
+  "1/8": {
+   "digits": "32335433545 82787878777 55513651323 87563456373",
+   "doubtful": "A pos0 8 with damaged top (alt 3)",
+   "note": ""
+  },
+  "1/9": {
+   "digits": "88788228867 55556775545 33233443322 11511771125",
+   "doubtful": "",
+   "note": "identical to 1/0"
+  },
+  "2/1": {
+   "digits": "33345128878 88887675555 55512443323 11165423151",
+   "doubtful": "T pos4 2 heavily inked",
+   "note": ""
+  },
+  "2/2": {
+   "digits": "33387687878 77765455455 55533132123 33363415651",
+   "doubtful": "C pos9 7 small/damaged (alt 2)",
+   "note": ""
+  },
+  "2/3": {
+   "digits": "33233254323 77777776555 55455438878 33733734151",
+   "doubtful": "",
+   "note": ""
+  },
+  "2/7": {
+   "digits": "32873287878 77557665455 54325442123 37853445641",
+   "doubtful": "",
+   "note": "pos9 (7,5,2,4) dissonant; B pos9 4 clear"
+  },
+  "2/8": {
+   "digits": "24345328878 78788875655 44565543223 76543123451",
+   "doubtful": "",
+   "note": "pos8 (8,6,2,4) dissonant; clear"
+  },
+  "2/9": {
+   "digits": "23323324655 78878828878 55555551423 54151876451",
+   "doubtful": "",
+   "note": "B pos1 4 clear at zoom (cf. 0/6 which has 3 there); dissonant"
+  },
+  "3/0": {
+   "digits": "32455 82878 55123 87651",
+   "doubtful": "B pos0 8 lightly inked (alt 3); A pos2 8 S-shaped",
+   "note": ""
+  },
+  "3/5": {
+   "digits": "53655 78878 31423 36451",
+   "doubtful": "",
+   "note": ""
+  },
+  "3/6": {
+   "digits": "82323 57878 34555 32151",
+   "doubtful": "A pos3 7 small with dot",
+   "note": ""
+  },
+  "3/7": {
+   "digits": "68878 45555 82232 43351",
+   "doubtful": "",
+   "note": "T row 8 2 2 3 2 clear; gives dissonance at pos1, pos2, pos4"
+  }
+ }
+}

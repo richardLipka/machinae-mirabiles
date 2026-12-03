@@ -1,0 +1,55 @@
+# Arca musarithmica
+
+*[English](README.md)*
+
+Funkční webová rekonstrukce Kircherovy skládací skříňky *Arca musarithmica* z díla *Musurgia
+universalis* (Řím 1650), sv. II, kniha VIII. Napíšete latinský text, označíte dlouhé slabiky a Arca ho
+zhudební pro čtyři hlasy přesně tak, jak to dělal Kircherův uživatel: vytáhne tyč (*pinax*) pro dané
+metrum, vylosuje permutaci číslic a rytmus, přečte číslice přes tabulku tónů na víku a rozmístí hlasy do
+jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
+
+**Online:** <https://richardlipka.github.io/arca-musarithmica/>
+
+* **Celé Syntagma I** — próza (Pinax I–II) a deset meter (Pinax III–XI), všech dvanáct tónů, tři menzury
+  včetně menzurální perfekce, *musica ficta*, rozsahy hlasů podle rytiny (Iconismus XIV).
+* **Vlastní přepis** všech tabulek z tisku 1650 (e-rara, UB Basel, volné dílo), čtený dvakrát a tam, kde
+  se čtení lišila, potřetí naslepo; tiskové chyby jsou zachovány a opravuje je vrstva errat, která uvádí
+  důkaz (test konsonance, paralelní exempláře).
+* **Výstup:** bílá menzurální notace, přehrávání na varhany, MIDI (čtyři stopy, slabiky jako text),
+  zdůvodnění „proč to vyšlo takto“.
+* **Cylindrus phonotacticus** (jiný dobový pramen, kniha IX, s. 312–315): výstup Arcy nebo Kircherova
+  vlastní čtyřhlasá ukázka napíchaná na jeho hudební válec a přehraná; ukázka je ověřena proti mřížce
+  kolíků vytištěné na s. 315.
+* Rozhraní česky a anglicky, dobový styl (eben, slonovina, písma IM Fell).
+
+## Spuštění
+
+Bez sestavování. Složku `docs/mockup/` stačí servírovat libovolným statickým serverem, např.
+
+```sh
+python -m http.server 8000 --directory docs/mockup
+```
+
+a otevřít <http://localhost:8000/>. Testy (Node 22+): `cd docs/mockup && npm test`.
+
+## Dokumenty
+
+[docs/README.md](docs/README.md) — rešerše (anglicky): jak Arca funguje, prameny a jejich licence,
+srovnání s existujícími implementacemi a dobovými zařízeními, přepis s erraty a návrh architektury.
+
+## Prameny
+
+Primárním pramenem je tisk z roku 1650, citovaný po stránkách v programu i v
+[docs/research/sources.md](docs/research/sources.md); skeny jsou odkazované přes IIIF z
+[e-rara](https://doi.org/10.3931/e-rara-26092). Ostatní implementace (*arca1650* A. A. Cashnera,
+*Organum Mathematicum* J. Bumgardnera) a odborná literatura jsou citovány tamtéž. Cashnerův kód a data
+nejsou licencovány k dalšímu užití a v repozitáři nejsou; sloužily jen k nalezení míst, která bylo třeba
+znovu přečíst na skenu.
+
+## Licence
+
+Kód a dokumenty: MIT, viz [LICENSE](LICENSE). Přepsané tabulky reprodukují volné dílo. Značka
+Západočeské univerzity / FAV v zápatí licencí pokryta není.
+
+© 2026 [Richard Lipka](https://home.zcu.cz/~lipka/), [Katedra informatiky a výpočetní techniky
+(KIV)](https://www.kiv.zcu.cz/cs), Fakulta aplikovaných věd, Západočeská univerzita v Plzni.

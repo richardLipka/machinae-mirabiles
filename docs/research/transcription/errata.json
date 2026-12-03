@@ -1,0 +1,504 @@
+[
+ {
+  "pinax": "X",
+  "col": 0,
+  "mensura": "tripleMinor",
+  "row": 1,
+  "print": "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD",
+  "emend": "Mn Mn Mn Sb Mn Mn Mn Mn Mn Sb SbD",
+  "note": "black note for a white one; the parallel row in C3 has minims"
+ },
+ {
+  "pinax": "X",
+  "col": 1,
+  "mensura": "tripleMinor",
+  "row": 1,
+  "print": "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD",
+  "emend": "Mn Mn Mn Sb Mn Mn Mn Mn Mn Sb SbD",
+  "note": "black note for a white one; the parallel row in C3 has minims"
+ },
+ {
+  "pinax": "X",
+  "col": 2,
+  "mensura": "tripleMinor",
+  "row": 1,
+  "print": "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD",
+  "emend": "Mn Mn Mn Sb Mn Mn Mn Mn Mn Sb SbD",
+  "note": "black note for a white one; the parallel row in C3 has minims"
+ },
+ {
+  "pinax": "XI",
+  "col": 0,
+  "mensura": "tripleMajor",
+  "row": 0,
+  "print": "Sb Sb Sb SbD Mn Sb SbD Mn Sb Sb Mn Sb",
+  "emend": "Sb Sb Sb SbD Mn Sb SbD Mn Sb SbD Mn Sb",
+  "note": "dot missing; Stropha II–IV have it"
+ },
+ {
+  "pinax": "VIII",
+  "col": 3,
+  "mensura": "duple",
+  "row": 6,
+  "print": "Sm Fs Fs Sm Sm Sm Sm Sm SmD Fs Sb",
+  "emend": "Sm Fs Fs Sm Sm Sm Sm SmD Fs Sb",
+  "note": "one semiminim too many (11 notes for 10 syllables); Stropha I–III have five"
+ },
+ {
+  "pinax": "IIIa",
+  "col": 2,
+  "perm": 5,
+  "voice": "A",
+  "pos": 2,
+  "print": 7,
+  "emend": 8,
+  "why": "parallel: Stropha I perm 0, Stropha IV perm 1 (7 and 8 swapped)"
+ },
+ {
+  "pinax": "IIIa",
+  "col": 2,
+  "perm": 5,
+  "voice": "A",
+  "pos": 3,
+  "print": 8,
+  "emend": 7,
+  "why": "parallel: Stropha I perm 0, Stropha IV perm 1 (7 and 8 swapped)"
+ },
+ {
+  "pinax": "IIIa",
+  "col": 2,
+  "perm": 6,
+  "voice": "A",
+  "pos": 3,
+  "print": 8,
+  "emend": 7,
+  "why": "parallel: Stropha I perm 2"
+ },
+ {
+  "pinax": "IIIb",
+  "col": 0,
+  "perm": 7,
+  "voice": "B",
+  "pos": 1,
+  "print": 5,
+  "emend": 4,
+  "why": "parallel: Stropha IV perm 4"
+ },
+ {
+  "pinax": "IIIb",
+  "col": 0,
+  "perm": 8,
+  "voice": "T",
+  "pos": 0,
+  "print": 4,
+  "emend": 5,
+  "why": "parallel: Stropha III perm 5"
+ },
+ {
+  "pinax": "IIIb",
+  "col": 0,
+  "perm": 8,
+  "voice": "T",
+  "pos": 5,
+  "print": 4,
+  "emend": 5,
+  "why": "parallel: Stropha III perm 5"
+ },
+ {
+  "pinax": "IIIb",
+  "col": 2,
+  "perm": 3,
+  "voice": "A",
+  "pos": 5,
+  "print": 6,
+  "emend": 7,
+  "why": "parallel: Stropha II perm 2"
+ },
+ {
+  "pinax": "IIIb",
+  "col": 3,
+  "perm": 8,
+  "voice": "A",
+  "pos": 3,
+  "print": 7,
+  "emend": 8,
+  "why": "parallel: Stropha III perm 1"
+ },
+ {
+  "pinax": "IV",
+  "col": 2,
+  "perm": 2,
+  "voice": "C",
+  "pos": 0,
+  "print": 7,
+  "emend": 3,
+  "why": "parallel: Stropha III perm 7"
+ },
+ {
+  "pinax": "V",
+  "col": 1,
+  "perm": 13,
+  "voice": "A",
+  "pos": 6,
+  "print": 7,
+  "emend": 6,
+  "why": "minimal; Stropha III perm 6 ends 656"
+ },
+ {
+  "pinax": "V",
+  "col": 1,
+  "perm": 14,
+  "voice": "B",
+  "pos": 3,
+  "print": 4,
+  "emend": 3,
+  "why": "parallel: Stropha II perms 5, 6, 19"
+ },
+ {
+  "pinax": "VI",
+  "col": 2,
+  "perm": 2,
+  "voice": "B",
+  "pos": 0,
+  "print": 2,
+  "emend": 8,
+  "why": "parallel: Stropha III perm 8 has bass 8"
+ },
+ {
+  "pinax": "VI",
+  "col": 2,
+  "perm": 8,
+  "voice": "A",
+  "pos": 0,
+  "print": 7,
+  "emend": 8,
+  "why": "parallel: Stropha III perm 2 has alto 8"
+ },
+ {
+  "pinax": "VI",
+  "col": 3,
+  "perm": 6,
+  "voice": "T",
+  "pos": 3,
+  "print": 2,
+  "emend": 8,
+  "why": "parallel: Stropha IV perms 2, 4, 8"
+ },
+ {
+  "pinax": "VII",
+  "col": 3,
+  "perm": 3,
+  "voice": "T",
+  "pos": 0,
+  "print": 2,
+  "emend": 3,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "VIII",
+  "col": 1,
+  "perm": 0,
+  "voice": "C",
+  "pos": 9,
+  "print": 8,
+  "emend": 4,
+  "why": "parallel: Stropha III perm 5"
+ },
+ {
+  "pinax": "VIII",
+  "col": 3,
+  "perm": 9,
+  "voice": "C",
+  "pos": 2,
+  "print": 5,
+  "emend": 4,
+  "why": "minimal"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 0,
+  "voice": "C",
+  "pos": 6,
+  "print": 4,
+  "emend": 2,
+  "why": "parallel: Stropha I perm 6 (the same permutation printed again)"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 0,
+  "voice": "A",
+  "pos": 6,
+  "print": 4,
+  "emend": 7,
+  "why": "parallel: Stropha I perm 6 (the same permutation printed again)"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 0,
+  "voice": "T",
+  "pos": 6,
+  "print": 4,
+  "emend": 5,
+  "why": "parallel: Stropha I perm 6 (the same permutation printed again)"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 3,
+  "voice": "C",
+  "pos": 7,
+  "print": 3,
+  "emend": 4,
+  "why": "Cantus shifted by one note; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 3,
+  "voice": "C",
+  "pos": 8,
+  "print": 2,
+  "emend": 3,
+  "why": "Cantus shifted by one note; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 0,
+  "perm": 7,
+  "voice": "T",
+  "pos": 6,
+  "print": 8,
+  "emend": 7,
+  "why": "parallel: Stropha I perm 1"
+ },
+ {
+  "pinax": "IX",
+  "col": 1,
+  "perm": 1,
+  "voice": "T",
+  "pos": 3,
+  "print": 5,
+  "emend": 1,
+  "why": "minimal; printed so in both copies"
+ },
+ {
+  "pinax": "IX",
+  "col": 1,
+  "perm": 7,
+  "voice": "T",
+  "pos": 3,
+  "print": 5,
+  "emend": 1,
+  "why": "minimal; printed so in both copies"
+ },
+ {
+  "pinax": "IX",
+  "col": 2,
+  "perm": 5,
+  "voice": "A",
+  "pos": 8,
+  "print": 5,
+  "emend": 6,
+  "why": "minimal; printed so in all four copies; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 2,
+  "perm": 8,
+  "voice": "A",
+  "pos": 8,
+  "print": 5,
+  "emend": 6,
+  "why": "minimal; printed so in all four copies; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 3,
+  "perm": 5,
+  "voice": "A",
+  "pos": 8,
+  "print": 5,
+  "emend": 6,
+  "why": "minimal; printed so in all four copies; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 3,
+  "perm": 8,
+  "voice": "A",
+  "pos": 8,
+  "print": 5,
+  "emend": 6,
+  "why": "minimal; printed so in all four copies; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 3,
+  "perm": 2,
+  "voice": "A",
+  "pos": 6,
+  "print": 7,
+  "emend": 8,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 0,
+  "perm": 2,
+  "voice": "T",
+  "pos": 1,
+  "print": 2,
+  "emend": 3,
+  "why": "minimal"
+ },
+ {
+  "pinax": "X",
+  "col": 0,
+  "perm": 2,
+  "voice": "T",
+  "pos": 2,
+  "print": 2,
+  "emend": 3,
+  "why": "minimal"
+ },
+ {
+  "pinax": "X",
+  "col": 0,
+  "perm": 3,
+  "voice": "B",
+  "pos": 8,
+  "print": 3,
+  "emend": 4,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 0,
+  "perm": 4,
+  "voice": "T",
+  "pos": 5,
+  "print": 4,
+  "emend": 5,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 1,
+  "perm": 4,
+  "voice": "B",
+  "pos": 5,
+  "print": 2,
+  "emend": 1,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 1,
+  "perm": 5,
+  "voice": "A",
+  "pos": 5,
+  "print": 1,
+  "emend": 7,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 2,
+  "perm": 0,
+  "voice": "C",
+  "pos": 5,
+  "print": 4,
+  "emend": 3,
+  "why": "parallel: Stropha I perm 6"
+ },
+ {
+  "pinax": "X",
+  "col": 2,
+  "perm": 7,
+  "voice": "B",
+  "pos": 9,
+  "print": 4,
+  "emend": 5,
+  "why": "minimal (cadence 6–5–1)"
+ },
+ {
+  "pinax": "X",
+  "col": 2,
+  "perm": 9,
+  "voice": "B",
+  "pos": 1,
+  "print": 4,
+  "emend": 3,
+  "why": "parallel: Stropha I perm 6"
+ },
+ {
+  "pinax": "X",
+  "col": 3,
+  "perm": 7,
+  "voice": "T",
+  "pos": 1,
+  "print": 2,
+  "emend": 8,
+  "why": "tenor 82232 for 88823 (transposed sorts); = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 3,
+  "perm": 7,
+  "voice": "T",
+  "pos": 2,
+  "print": 2,
+  "emend": 8,
+  "why": "tenor 82232 for 88823 (transposed sorts); = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 3,
+  "perm": 7,
+  "voice": "T",
+  "pos": 3,
+  "print": 3,
+  "emend": 2,
+  "why": "tenor 82232 for 88823 (transposed sorts); = Cashner"
+ },
+ {
+  "pinax": "X",
+  "col": 3,
+  "perm": 7,
+  "voice": "T",
+  "pos": 4,
+  "print": 2,
+  "emend": 3,
+  "why": "tenor 82232 for 88823 (transposed sorts); = Cashner"
+ },
+ {
+  "pinax": "XI",
+  "col": 1,
+  "perm": 1,
+  "voice": "A",
+  "pos": 5,
+  "print": 2,
+  "emend": 8,
+  "why": "parallel: Stropha II perm 5"
+ },
+ {
+  "pinax": "XI",
+  "col": 3,
+  "perm": 4,
+  "voice": "B",
+  "pos": 2,
+  "print": 2,
+  "emend": 8,
+  "why": "minimal; = Cashner"
+ },
+ {
+  "pinax": "IX",
+  "col": 2,
+  "perm": 2,
+  "corrupt": true,
+  "why": "bass row 66663636543 does not belong to the upper voices (dissonant at 7 of 11 places); no parallel copy — left out of the lot when emended"
+ }
+]

@@ -1,0 +1,432 @@
+{
+ "pinax": "X",
+ "page": 95,
+ "scanId": 8404131,
+ "heading": "Pro Metris Sapphicis",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 11,
+   "tones": "Ton.I.II.III.IV.IX.X.",
+   "vperms": [
+    "33287688878 88765456455 55533834823 88563484651",
+    "23323324545 78878828767 55555558222 53151876525",
+    "78878823655 55555558878 22223321423 53151876451",
+    "33232324655 88787828878 55555551423 11515876351",
+    "32345543323 87887787877 55512465445 15865345673",
+    "87823877287 55677655755 32345423432 15873453715",
+    "23323324655 78878828878 55555551423 53151876451",
+    "33452222878 88877777555 55125444323 88655777851",
+    "87868738323 55545556555 32313288878 15341534151",
+    "33287688878 88765456455 55533134123 88563414651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Mn Sm Sm Mn Sm Fs Fs Sm Sm Mn Sb",
+     "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb SbD Mn Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD"
+    ]
+   },
+   "box": [
+    552,
+    815,
+    365,
+    1800
+   ],
+   "rbox": [
+    549,
+    2665,
+    335,
+    670
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "syllables": 11,
+   "tones": "Ton.I.II.III.IV.IX.X.",
+   "vperms": [
+    "88788228867 55556775545 33233443322 11511771125",
+    "55535433545 77787778777 33383253323 33363756373",
+    "55545543222 77777778767 33323345545 33373321525",
+    "33243443322 88788228867 55565225545 88548778825",
+    "77782876867 55457554545 33434322322 33217252125",
+    "55543238323 77775176767 33323453745 33378736543",
+    "55545723222 77777778767 33323345545 33373321525",
+    "34542345445 88787827877 51365523323 86345875673",
+    "32335433545 82787878777 55513651323 87563456373",
+    "88788228867 55556775545 33233443322 11511771125"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Mn Sm Sm Mn Sm Fs Fs Sm Sm Mn Sb",
+     "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb SbD Mn Sb Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD"
+    ]
+   },
+   "box": [
+    917,
+    815,
+    343,
+    1800
+   ],
+   "rbox": [
+    891,
+    2665,
+    335,
+    670
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "syllables": 11,
+   "tones": "Ton.I.II.III.IV.IX.X.",
+   "vperms": [
+    "23323424655 78878828878 55555551423 53151876451",
+    "33345128878 88887675555 55512443323 11165423151",
+    "33387687878 77765455455 55533132123 33363415651",
+    "33233254323 77777776555 55455438878 33733734151",
+    "88822354323 55677876555 33344138878 88877634151",
+    "33323454455 88878276878 55555231123 11158734651",
+    "33387687878 77765455455 55533132123 33363415651",
+    "32873287878 77557665455 54325442123 37853445641",
+    "24345328878 78788875655 44565543223 76543123451",
+    "23323324655 78878828878 55555551423 54151876451"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Mn Sm Sm Mn Sm Fs Fs Sm Sm Mn Sb",
+     "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb SbD Mn Sb Sb Sb BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Mn Mn Mn Sm Sb SbD"
+    ]
+   },
+   "box": [
+    1260,
+    815,
+    340,
+    1800
+   ],
+   "rbox": [
+    1234,
+    2665,
+    345,
+    670
+   ]
+  },
+  {
+   "label": "Adonia:",
+   "syllables": 5,
+   "tones": "Toni I. II. III.IV. IX. X.",
+   "vperms": [
+    "32455 82878 55123 87651",
+    "88878 55655 33423 88451",
+    "88323 66878 44555 44151",
+    "33323 88878 55555 88851",
+    "78878 55555 23323 53151",
+    "53655 78878 31423 36451",
+    "82323 57878 34555 32151",
+    "68878 45555 82232 43351",
+    "32455 82878 55123 87651",
+    "65565 88888 43343 48841"
+   ],
+   "rperms": {
+    "duple": [
+     "MnD Fs Fs Sb Sb",
+     "SbD Sm Sm Sb Sb",
+     "Mn Sm Sm Sb Sb",
+     "MnR Sb Mn Sb Sb Sb",
+     "SmR Mn Fs Fs Sb Sb",
+     "MnD Sm Sb Sb Sb",
+     "Sm Fs Fs Sm Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb Br Sb",
+     "Sb Sb Sb Br Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn"
+    ]
+   },
+   "box": [
+    1600,
+    815,
+    185,
+    1800
+   ],
+   "rbox": [
+    1584,
+    2665,
+    185,
+    670
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 2,
+   "voice": "T",
+   "pos": 1,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "T row clearly printed 2222332 1423; pos 1-2 T=2 against C8 A5 B3/B1 (likely 33 intended). Checked at scale 2."
+  },
+  {
+   "col": 0,
+   "perm": 2,
+   "voice": "T",
+   "pos": 2,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "see pos 1; clearly printed 2"
+  },
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "B",
+   "pos": 8,
+   "reading": 3,
+   "alternatives": [
+    4
+   ],
+   "kind": "dissonant-in-print",
+   "note": "B ...7635 1: 3 clearly printed under C6 A8 T4"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "T",
+   "pos": 5,
+   "reading": 4,
+   "alternatives": [
+    5
+   ],
+   "kind": "dissonant-in-print",
+   "note": "T 55512465445: 4 clear, against C5 A7 B3"
+  },
+  {
+   "col": 1,
+   "perm": 4,
+   "voice": "B",
+   "pos": 5,
+   "reading": 2,
+   "alternatives": [
+    1
+   ],
+   "kind": "dissonant-in-print",
+   "note": "B 33217252125: 2 clear, against C8 A5 T3"
+  },
+  {
+   "col": 1,
+   "perm": 5,
+   "voice": "A",
+   "pos": 5,
+   "reading": 1,
+   "alternatives": [
+    7
+   ],
+   "kind": "dissonant-in-print",
+   "note": "A 77775176767: '1' clearly printed, against C2 T4 B7"
+  },
+  {
+   "col": 1,
+   "perm": 6,
+   "voice": "B",
+   "pos": 0,
+   "reading": 3,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "first digit of bass partly broken (looks like '?'); 3 by shape and by identical perm 2 bass"
+  },
+  {
+   "col": 1,
+   "perm": 7,
+   "voice": "C",
+   "pos": 4,
+   "reading": 2,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "ink blot/stroke over C positions 4-5 ('2 3'); both digits still legible"
+  },
+  {
+   "col": 2,
+   "perm": 0,
+   "voice": "C",
+   "pos": 5,
+   "reading": 4,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "C 23323424655: 4 clearly printed (cf. perm 9 / col 0 perm 6 with 3), against A8 T5 B8"
+  },
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "B",
+   "pos": 9,
+   "reading": 4,
+   "alternatives": [
+    5
+   ],
+   "kind": "dissonant-in-print",
+   "note": "B 37853445641: 4 clear, against C7 A5 T2 (V7-like)"
+  },
+  {
+   "col": 2,
+   "perm": 9,
+   "voice": "B",
+   "pos": 1,
+   "reading": 4,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "B 54151876451: 4 clear (perm 0 has 53...), against C3 A8 T5"
+  },
+  {
+   "col": 3,
+   "perm": 7,
+   "voice": "T",
+   "pos": 1,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Adonic perm 7: T 82232 clearly printed; positions 1,2,4 dissonant (C8 A5 vs T2, B3/B3/B1)"
+  },
+  {
+   "col": 3,
+   "perm": 7,
+   "voice": "T",
+   "pos": 2,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "see pos 1"
+  },
+  {
+   "col": 3,
+   "perm": 7,
+   "voice": "T",
+   "pos": 4,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "see pos 1; C8 A5 T2 B1 final"
+  },
+  {
+   "col": 3,
+   "perm": 7,
+   "voice": "C",
+   "pos": 0,
+   "reading": 6,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "faint, open-topped 6 (looks like 'c')"
+  },
+  {
+   "col": 0,
+   "perm": null,
+   "voice": null,
+   "pos": null,
+   "reading": "Sb",
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "tripleMajor row 1 glyph 6: ink-filled lozenge (looks black); read Sb, same position is open Sb in cols 1-2"
+  },
+  {
+   "col": 0,
+   "perm": null,
+   "voice": null,
+   "pos": null,
+   "reading": "Sm",
+   "alternatives": [
+    "Mn"
+   ],
+   "kind": "rhythm",
+   "note": "tripleMinor row 1 glyph 9 is a black-headed stemmed note in all three 11-syll. columns (Sm); the parallel tripleMajor row (all Sb) and the mensuration suggest Mn was intended"
+  },
+  {
+   "col": 2,
+   "perm": null,
+   "voice": null,
+   "pos": null,
+   "reading": "Sb",
+   "alternatives": [
+    "Br"
+   ],
+   "kind": "rhythm",
+   "note": "tripleMajor row 2 glyph 10: slightly broken lozenge, no side strokes = Sb; cols 0-1 have Br there, so col 2 row differs ('...Mn Sb Sb Sb BrD' vs '...Mn Sb Sb Br BrD')"
+  },
+  {
+   "col": 0,
+   "perm": null,
+   "voice": null,
+   "pos": null,
+   "reading": "BrD",
+   "alternatives": [
+    "Br"
+   ],
+   "kind": "rhythm",
+   "note": "all tripleMajor rows of cols 0-2 end with a dot after the last breve (and tripleMinor rows after the last Sb); encoded as D. Adonic triple rows have no final dot."
+  },
+  {
+   "col": 3,
+   "perm": null,
+   "voice": null,
+   "pos": null,
+   "reading": "MnR / SmR",
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "duple row 3 opens with a stroke standing on a short line (MnR); row 4 opens with a stroke on the line with a hook at top right (SmR)"
+  }
+ ],
+ "notes": "Single table, four columns: Stropha I-III (11 syllables) and the Adonic column headed 'Adonia:' above 'Toni I. II. / III.IV. IX. X.' (5 syllables). 10 permutations per column. Rhythm table headed 'Notae Metrometrae.': 11-syll. columns have 6 duple rows, 3 tripleMajor (marked 3/2), 2 tripleMinor (marked 3); Adonic column has 7 duple, 2 tripleMajor, 1 tripleMinor. Rhythm blocks of cols 0 and 1 identical; col 2 differs in tripleMajor row 2 (see uncertain). Repeated permutations: col0 perm 9 = perm 0 except T/B pos 5,8 (8 vs 1); col1 perm 9 = perm 0; col2 perm 6 = perm 2; col3 perm 8 = perm 0. Col2 header prints a small 'v' in 'Iv' (normalized to IV). Left margin vertical text: 'Forma metri est: Iste Confessor Domini &c.'"
+}

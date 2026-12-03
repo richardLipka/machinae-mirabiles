@@ -1,0 +1,407 @@
+{
+ "pinax": "IX",
+ "page": 93,
+ "scanId": 8404129,
+ "heading": "Musarithmos Melotheticos Poeticos continens pro Phaleucijs Hendecasyllabis. Forma Metri. O Virgo gloriosa Mater DEI.",
+ "columns": [
+  {
+   "label": "Stropha I.",
+   "syllables": 11,
+   "tones": "Tonis I. II. III. IV. VII.",
+   "vperms": [
+    "55323343217 77171145567 23555541235 53151858765",
+    "55543254321 87765576555 32388778878 15341534151",
+    "55554553423 88886556655 33331331171 11114336451",
+    "55555543222 11117112167 33332342545 88885847825",
+    "55535542123 17117765545 32312567177 15865345673",
+    "55523155432 87827655755 32327423217 15873453715",
+    "55323323217 77171175567 23555551235 53151858765",
+    "55543254321 87765576555 32388788878 15341534151",
+    "55523155432 87827655755 32327423217 15873453715"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Mn Sm Mn Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm MnD Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sm Mn Mn Mn Sm Mn Mn Sm Sm Mn Sb",
+     "Mn Sb Sb Sb Mn Sb Sb SbD Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Br Sb Sb Sb Sb Sb Sb Sb Br BrD"
+    ]
+   },
+   "box": [
+    490,
+    960,
+    360,
+    1585
+   ],
+   "rbox": [
+    490,
+    2605,
+    360,
+    750
+   ]
+  },
+  {
+   "label": "Stropha II.",
+   "syllables": 11,
+   "tones": "Tonis I. II. III. IV. VII.",
+   "vperms": [
+    "33345543222 77777575567 55543321765 33373378525",
+    "32533153323 57765658777 82255428545 87563456373",
+    "33213114434 55567657754 11235652211 88763417714",
+    "33332332217 77777716667 55554554444 33337312347",
+    "55432324322 55612176167 33452554545 33217152125",
+    "55543231323 77775778765 33323453747 33378736543",
+    "33345543222 77777575567 55543321765 33373378525",
+    "32533153323 57765658777 82255428545 87563456373",
+    "55543231323 77775778765 33323453747 33378736543"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Mn Sm Mn Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm MnD Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sm Mn Mn Mn Sm Mn Mn Sm Sm Mn Sb",
+     "Mn Sb Sb Sb Mn Sb Sb SbD Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Br Sb Sb Sb Sb Sb Sb Sb Br BrD"
+    ]
+   },
+   "box": [
+    855,
+    960,
+    325,
+    1585
+   ],
+   "rbox": [
+    855,
+    2605,
+    325,
+    750
+   ]
+  },
+  {
+   "label": "Stropha III.",
+   "syllables": 11,
+   "tones": "Tonis I. II. III. IV. VII.",
+   "vperms": [
+    "55533117171 77717655455 33335432123 33363415651",
+    "55544443212 77777645767 33322877787 33377423747",
+    "55555553124 77777778765 33333333747 66663636543",
+    "77124554421 22176556671 44126711423 77654314451",
+    "33322171123 33342356555 55522354321 88877634151",
+    "55543254121 88875776578 33321774455 11158734651",
+    "55533117171 77717655455 33335432123 33363415651",
+    "55544443212 77777645767 33322877787 33377423747",
+    "55543254121 88875776578 33321774455 11158734651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Mn Sm Mn Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm MnD Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sm Mn Mn Mn Sm Mn Mn Sm Sm Mn Sb",
+     "Mn Sb Sb Sb Mn Sb Sb SbD Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Br Sb Sb Sb Sb Sb Sb Sb Br BrD"
+    ]
+   },
+   "box": [
+    1185,
+    955,
+    345,
+    1590
+   ],
+   "rbox": [
+    1190,
+    2605,
+    340,
+    750
+   ]
+  },
+  {
+   "label": "Stropha IV.",
+   "syllables": 11,
+   "tones": "Tonis I. II. III. IV. VII.",
+   "vperms": [
+    "33335432123 77717655455 55533117171 33363415651",
+    "41245543121 78745345678 73583327423 76543123451",
+    "55554332171 77777777828 33332335355 33337315651",
+    "33217654555 55512674171 55237134321 88765432151",
+    "33322171123 55577856555 11122354321 88877634151",
+    "55543254121 88875776578 33321774455 11158734651",
+    "33335432123 77717655455 55533117171 33363415651",
+    "41245543121 78745345678 73583327423 76543123451",
+    "33321774455 88875776578 55543254121 11158734651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Mn Mn SbD Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Mn Sm Mn Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm MnD Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+     "Sm Mn Mn Mn Sm Mn Mn Sm Sm Mn Sb",
+     "Mn Sb Sb Sb Mn Sb Sb SbD Mn Sb Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Br Sb Sb Sb Sb Sb Br BrD",
+     "Br Br Sb Sb Sb Sb Sb Sb Sb Br BrD"
+    ]
+   },
+   "box": [
+    1530,
+    955,
+    335,
+    1585
+   ],
+   "rbox": [
+    1535,
+    2605,
+    330,
+    750
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 0,
+   "voice": "C",
+   "pos": 6,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "C4 A4 T4 over B5 at pos 6, all clearly printed (checked at 3x); the near-duplicate perm 6 has C2 A7 T5 B5 here"
+  },
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "C",
+   "pos": 7,
+   "reading": 3,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "C row clearly '55 55 55 4 3 2 2 2'; pos 7 C3 vs A2/T2/B7 and pos 8 C2 vs A1/T5/B8 are dissonant; looks like the cantus is shifted"
+  },
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "C",
+   "pos": 8,
+   "reading": 2,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "see pos 7 note"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "C",
+   "pos": 2,
+   "reading": 5,
+   "alternatives": [
+    3
+   ],
+   "kind": "ambiguous",
+   "note": "small, low-set glyph, read as 5 (flat top); 3 also consonant here"
+  },
+  {
+   "col": 0,
+   "perm": 7,
+   "voice": "A",
+   "pos": 4,
+   "reading": 5,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "only a comma-like lower fragment printed; 5 by the parallel perm 1 and by count"
+  },
+  {
+   "col": 0,
+   "perm": 7,
+   "voice": "T",
+   "pos": 5,
+   "reading": 7,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "only a slanted stroke '/' printed; 7 by the parallel perm 1 and by count"
+  },
+  {
+   "col": 0,
+   "perm": 7,
+   "voice": "T",
+   "pos": 6,
+   "reading": 8,
+   "alternatives": [
+    7
+   ],
+   "kind": "dissonant-in-print",
+   "note": "T clearly '32 38 8/ 8 8 8 7 8': pos 6 = 8 against A7 (perm 1 has 7 here)"
+  },
+  {
+   "col": 1,
+   "perm": 1,
+   "voice": "T",
+   "pos": 3,
+   "reading": 5,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "pos 3: C3 A6 T5 B6, printed identically in the repeat perm 7"
+  },
+  {
+   "col": 1,
+   "perm": 7,
+   "voice": "T",
+   "pos": 3,
+   "reading": 5,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "same as perm 1"
+  },
+  {
+   "col": 1,
+   "perm": 3,
+   "voice": "B",
+   "pos": 8,
+   "reading": 3,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "B '33 33 73 1 2 3 4 7' (the 2 is bold/blotted); pos 8 B3 under C2 A6 T4"
+  },
+  {
+   "col": 1,
+   "perm": 4,
+   "voice": "A",
+   "pos": 9,
+   "reading": 6,
+   "alternatives": [
+    0
+   ],
+   "kind": "damaged",
+   "note": "printed as a small 'o' (6 with lost stroke); 6 is consonant"
+  },
+  {
+   "col": 2,
+   "perm": 2,
+   "voice": "B",
+   "pos": 0,
+   "reading": 6,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "whole perm clearly printed C 55555553124 / A 77777778765 / T 33333333747 / B 66663636543 (checked at 3x); bass 6 under 3-5-7 at pos 0-3,5, and pos 8,10 also clash; probably a compositor error in the bass or cantus"
+  },
+  {
+   "col": 2,
+   "perm": 5,
+   "voice": "C",
+   "pos": 3,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "C pos 3 printed as an open '+'-shaped 4; pos 3 (5-7-2-4) and pos 8 (C1 A5 T4 B6) dissonant; identical in col 2 perm 8 and col 3 perms 5, 8, so a recurring print reading"
+  },
+  {
+   "col": 2,
+   "perm": 8,
+   "voice": "C",
+   "pos": 3,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "same as col 2 perm 5"
+  },
+  {
+   "col": 3,
+   "perm": 5,
+   "voice": "C",
+   "pos": 3,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "same pattern as col 2 perm 5 (pos 3 and 8)"
+  },
+  {
+   "col": 3,
+   "perm": 8,
+   "voice": "T",
+   "pos": 3,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "perm 5 with C and T swapped; same dissonances at pos 3 and 8"
+  },
+  {
+   "col": 3,
+   "perm": 1,
+   "voice": "T",
+   "pos": 4,
+   "reading": 3,
+   "alternatives": [
+    2
+   ],
+   "kind": "damaged",
+   "note": "smeared glyph with an underline-like stroke; read 3 (the repeat perm 7 clearly has 3 here)"
+  },
+  {
+   "col": 3,
+   "perm": 2,
+   "voice": "C",
+   "pos": 6,
+   "reading": 3,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "pos 6: C3 A7 T3 over B1, clearly printed"
+  },
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "B",
+   "pos": 8,
+   "reading": 1,
+   "alternatives": [
+    5
+   ],
+   "kind": "ambiguous",
+   "note": "glyph with a hooked top and broad foot; more like 1 than a damaged 5; 1 is consonant (C5 A1 T3)"
+  },
+  {
+   "col": 0,
+   "perm": 2,
+   "voice": null,
+   "pos": 10,
+   "reading": "Sb",
+   "alternatives": [
+    "Mn"
+   ],
+   "kind": "rhythm",
+   "note": "duple row 3 last note: lozenge with a tiny tail at the bottom right in col I, read Sb (plain Sb in cols II-IV); duple row 6 MnD dot in col II is a smudge but in the dot position"
+  }
+ ],
+ "notes": "Four columns (Stropha I.-IV.), 9 permutations each, no sub-columns. No per-column tones header: the tones are given once, in a vertical left-margin label 'Tonis I. II. III. IV. VII. ac commodari possunt.', recorded as the tones string of every column. Each column repeats earlier perms at the end: col I perms 6,7,8 ~ perms 0,1,5 (6 differs from 0 at pos 6; 7 differs from 1 in T pos 6; 8 = 5); col II perms 6,7,8 = 0,1,5; col III perms 6,7,8 = 0,1,5; col IV perms 6,7 = 0,1 and 8 = 5 with C and T swapped. Col IV perm 0 = col III perm 0 with C and T swapped; col III perm 5 = col IV perm 5. Rhythm table headed 'Notae Metrometrae', no marginal mensuration labels; per column: 4 rows white notes (Sb/Mn) and 5 rows with black notes (Sm/Fs, last row mostly Sb), both without sign, recorded as duple (9 rows); then a block marked '3' with 3 rows of Sb/Br ending BrD = tripleMajor. No triple-minor block. Rhythm blocks identical in all four columns. Duple rows 5-9 total 8, 8, 8, 10, 20 minims (rows 1-4: 16)."
+}

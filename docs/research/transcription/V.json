@@ -1,0 +1,545 @@
+{
+ "pinax": "V",
+ "page": 85,
+ "scanId": 8404121,
+ "heading": "Anacreontica penultima longa",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 7,
+   "tones": "Ton. I.II.III.IV.IX.X.",
+   "vperms": [
+    "5554323 7786555 2338878 5384858",
+    "3328878 8876655 5553423 8856451",
+    "5555555 8888788 3333233 8888511",
+    "5565323 7788878 2245555 5543151",
+    "3345423 8877655 5543878 1123451",
+    "5554323 8786555 3238878 1534151",
+    "3454323 5657878 8882555 1432151",
+    "3328655 5553423 8878878 1156451",
+    "5554323 7786555 2338878 5314151",
+    "3345423 8877655 5543878 1123451",
+    "3238323 5556555 8788878 1534151",
+    "3454323 5657878 8882555 1432151",
+    "5654323 8876555 3338878 8634151",
+    "3287655 8765423 5533878 1563451",
+    "8245655 5787878 3482423 8765451",
+    "8876555 5654323 3338878 8634151",
+    "5654323 8876555 3338878 1634151",
+    "3454323 5657878 8882555 1432151",
+    "3454323 5657878 8882555 1432151",
+    "5554323 8776555 3238878 1434151"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb SbD Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn SmD Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "SmR Sm Sm Sm Mn Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn",
+     "Sb Sb Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn Sm Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "Sm Sm Sm MnD Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br BrD",
+     "Br Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb BrD",
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb SbD",
+     "Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Sb SbD",
+     "Mn Sb Mn Sb Mn Sb Sb"
+    ]
+   },
+   "box": [
+    390,
+    855,
+    195,
+    1740
+   ],
+   "rbox": [
+    375,
+    2680,
+    192,
+    850
+   ],
+   "box2": [
+    1155,
+    855,
+    188,
+    1740
+   ],
+   "rbox2": [
+    1142,
+    2680,
+    188,
+    850
+   ]
+  },
+  {
+   "label": "Stroph. II",
+   "syllables": 7,
+   "tones": "Ton. I.II.III.IV.IX.X.",
+   "vperms": [
+    "3328777 8876545 5543323 8856373",
+    "5543222 7775767 3323545 3378525",
+    "3333344 7777777 5555522 3333377",
+    "3328765 8876545 5553383 8856343",
+    "5544322 7782867 2285545 5567825",
+    "2328767 7875545 5543222 5123525",
+    "2328767 7875545 5543222 5123525",
+    "3328767 7775545 5543222 3378525",
+    "5543242 7778287 3345585 3328765",
+    "5543323 7827877 5565445 3345673",
+    "3433654 8878886 5651434 1456414",
+    "7328767 5875545 2543222 5123525",
+    "3322822 8876567 5554545 1152325",
+    "3438888 8876657 5653434 8456414",
+    "2328767 7875545 5543222 5124525",
+    "2345545 7877767 5543222 5123525",
+    "3322822 5554545 8876567 1152325",
+    "3445543 8887765 5112311 8665341",
+    "8245655 5787878 3412423 8765451",
+    "2328767 7875545 5543222 5123525"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb SbD Mn Mn Mn Mn Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn SmD Fs Sm Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "SmR Sm Sm Sm Mn Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn",
+     "Sb Sb Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn Sm Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "Sm Sm Sm MnD Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br BrD",
+     "Br Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb BrD",
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb SbD",
+     "Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Sb SbD",
+     "Mn Sb Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    585,
+    855,
+    187,
+    1740
+   ],
+   "rbox": [
+    567,
+    2680,
+    191,
+    850
+   ],
+   "box2": [
+    1343,
+    855,
+    184,
+    1740
+   ],
+   "rbox2": [
+    1330,
+    2680,
+    190,
+    850
+   ]
+  },
+  {
+   "label": "Stroph. III",
+   "syllables": 7,
+   "tones": "Ton. I.II.III.IV.IX.X.",
+   "vperms": [
+    "5543242 7778287 3345585 3321765",
+    "5553545 8878777 3328323 8856373",
+    "2222287 7777755 4444432 7777785",
+    "5543287 7775535 3328782 3378565",
+    "5543323 7727877 5565445 3345673",
+    "3653654 8878886 5428434 8456484",
+    "3438888 8876656 5653434 8456484",
+    "5554323 7777577 3332345 3337873",
+    "5553323 8878777 3321545 8856373",
+    "3328765 8876545 5553383 8856343",
+    "5554365 8828788 3324513 8876541",
+    "8823343 5578788 3341565 8876541",
+    "3433288 8878756 5654434 8456784",
+    "8823343 5578788 3341565 8876541",
+    "3286878 8754355 5431123 1234651",
+    "2328767 7875545 5543222 5123525",
+    "8828878 5675555 3443323 1423151",
+    "5654323 8876555 3338878 8634151",
+    "8828878 5675555 3443323 8423151",
+    "3286878 8754355 5438823 1234651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb SbD Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn SmD Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "SmR Sm Sm Sm Mn Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn",
+     "Sb Sb Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn Sm Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "Sm Sm Sm MnD Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br",
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Sb",
+     "Mn Sb Mn Sb Mn Sb Sb",
+     "Mn Mn Mn Sb Mn Sb Sb",
+     "Mn Sb Mn Sb Mn Sb Sb"
+    ]
+   },
+   "box": [
+    772,
+    855,
+    193,
+    1740
+   ],
+   "rbox": [
+    758,
+    2680,
+    192,
+    850
+   ],
+   "box2": [
+    1527,
+    855,
+    191,
+    1740
+   ],
+   "rbox2": [
+    1520,
+    2680,
+    185,
+    850
+   ]
+  },
+  {
+   "label": "Stroph. IV",
+   "syllables": 7,
+   "tones": "Ton. I.II.III.IV.IX.X.",
+   "vperms": [
+    "8882323 6657878 4454555 4432151",
+    "5554323 7776555 3338878 3334151",
+    "7776878 5554355 3338823 3334651",
+    "8882323 6657878 8834555 4432151",
+    "5544323 7766555 2228878 5524151",
+    "3287655 8765423 5533878 8563451",
+    "3286878 8754355 5438823 1234651",
+    "8345423 6877655 4543878 4123451",
+    "8882323 6657878 8834555 4432151",
+    "3454343 8888888 5656565 1434141",
+    "5443323 8678878 3825555 1423151",
+    "4345423 8877655 6543878 4123451",
+    "3286878 8754355 5438823 1234651",
+    "3454878 8776355 5438823 1234651",
+    "3286878 8754355 5438823 1234651",
+    "5545555 8787878 3282323 8565151",
+    "3454878 8776355 5438823 1234651",
+    "3454343 8888888 5656565 1434141",
+    "4345423 8877655 6543878 4123451",
+    "5654323 8876555 3338878 8634151"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Sb Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn Sm Fs SmD Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Mn Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "Sm Sm Sm MnD Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn",
+     "Sb Sb Mn Mn Mn Sb Sb",
+     "Mn Sb Sb Sb Mn Sb Sb",
+     "Mn Sm Sm Sm Sm Mn Sb",
+     "Mn SmD Fs Sm Fs Mn Sb",
+     "Mn Sb Mn Mn Mn Sb Sb",
+     "Sb MnD Sm Sm Sm Mn Sb",
+     "Sm Sm Sm MnD Sm Sb Sb",
+     "Sm Mn Sm Sm Sm Mn Sb",
+     "Sm Fs Fs Sm Sm Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br",
+     "Sb Sb Sb Br Sb Br Br",
+     "Br Br Sb Br Sb Br Br",
+     "Sb Sb Sb Sb Sb Sb Br"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb SbD",
+     "Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Sb Mn Sb Sb",
+     "Mn Sb Mn Sb Mn Sb Sb"
+    ]
+   },
+   "box": [
+    965,
+    855,
+    190,
+    1740
+   ],
+   "rbox": [
+    950,
+    2680,
+    192,
+    850
+   ],
+   "box2": [
+    1718,
+    855,
+    212,
+    1740
+   ],
+   "rbox2": [
+    1705,
+    2680,
+    195,
+    850
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "C",
+   "pos": 5,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "damaged",
+   "note": "Left Stroph. III cantus 5554323: sixth digit blotted (2 overprinted, 3-like shape); 2 gives B-D-F (2/7/4/7), 3 would be dissonant."
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "T",
+   "pos": 2,
+   "reading": 4,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "Left Stroph. II perm 0 (3328777 8876545 5543323 8856373): position 2 = 2/7/4/5, i.e. G-B-D with F (a passing seventh in the tenor, 5-4-3). All four rows are clear at scale 2.5."
+  },
+  {
+   "col": 0,
+   "perm": 19,
+   "voice": "B",
+   "pos": 1,
+   "reading": 4,
+   "alternatives": [
+    5
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Right sub-column, last perm 5554323 8776555 3238878 1434151: position 1 = G-B-D over bass 4 (F). Bass 4 is clear at scale 2.5; alto 8776555 also clear. Cf. left perm 5 (5554323 8786555 3238878 1534151) which has bass 5."
+  },
+  {
+   "col": 1,
+   "perm": 13,
+   "voice": "A",
+   "pos": 6,
+   "reading": 7,
+   "alternatives": [
+    6
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Right sub-column perm 3438888 8876657 5653434 8456414: last chord 8/7/4/4. '657' and '414' are clear at scale 2. Cf. Stroph. III left perm 6 which ends 656 / 484."
+  },
+  {
+   "col": 1,
+   "perm": 14,
+   "voice": "B",
+   "pos": 3,
+   "reading": 4,
+   "alternatives": [
+    3
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Right sub-column perm 2328767 7875545 5543222 5124525: bass 4 under 8/5/3 at position 3, clearly printed '5124 525'. All other copies of this perm have bass 5123525."
+  },
+  {
+   "col": 2,
+   "perm": 6,
+   "voice": "A",
+   "pos": 2,
+   "reading": 7,
+   "alternatives": [
+    8
+   ],
+   "kind": "ambiguous",
+   "note": "Alto 8876656: third digit over-inked, shape of a 7; 8 would also be consonant."
+  },
+  {
+   "col": 2,
+   "perm": 14,
+   "voice": "B",
+   "pos": 2,
+   "reading": 3,
+   "alternatives": [
+    2
+   ],
+   "kind": "damaged",
+   "note": "Right sub-column bass 1234651: third digit is a 3 with a blot/stroke under it; 2 would be dissonant."
+  },
+  {
+   "col": 2,
+   "perm": 19,
+   "voice": "C",
+   "pos": 3,
+   "reading": 6,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "Right sub-column cantus 3286878: fourth digit has almost no ascender (looks like 'o'); read as 6, as in the identical perms elsewhere."
+  },
+  {
+   "col": 3,
+   "perm": 5,
+   "voice": "T",
+   "pos": 1,
+   "reading": 5,
+   "alternatives": [
+    3
+   ],
+   "kind": "damaged",
+   "note": "Tenor 5533878: second digit is a blotched 5 (looks like a 5 overprinted on a 3); 3 would be dissonant (2/7/3/5)."
+  },
+  {
+   "col": 0,
+   "mensuration": "duple",
+   "perm": 6,
+   "pos": 0,
+   "reading": "SmR",
+   "alternatives": [
+    "MnR"
+   ],
+   "kind": "rhythm",
+   "note": "Left sub-columns (Stropha I-III, duple row 7): initial rest is a vertical stroke standing on the line with a hook/flag to the right at its top = SmR shape. With MnR the row would fill whole tactus (4 Sb); with SmR it sums to 3.75. Same glyph at duple index 6 of Stroph. II and III (left). The right sub-columns print 'Sm Sm Sm MnD Sm Sb Sb' instead (no rest)."
+  },
+  {
+   "col": 1,
+   "mensuration": "duple",
+   "perm": 3,
+   "pos": 3,
+   "reading": "Sm",
+   "alternatives": [
+    "SmD"
+   ],
+   "kind": "rhythm",
+   "note": "Left Stroph. II duple row 4: only one dot printed (after the 2nd note); Stropha I left prints Mn SmD Fs SmD Fs Mn Sb. Same one-dot form in Stroph. IV right (row 13)."
+  },
+  {
+   "col": 2,
+   "mensuration": "duple",
+   "perm": 3,
+   "pos": 3,
+   "reading": "SmD",
+   "alternatives": [
+    "Sm"
+   ],
+   "kind": "rhythm",
+   "note": "Left Stroph. III duple row 4: the second dot is displaced below the baseline (comma-like mark between the 4th and 5th notes); read as a dot."
+  },
+  {
+   "col": 3,
+   "mensuration": "duple",
+   "perm": 4,
+   "pos": 5,
+   "reading": "Mn",
+   "alternatives": [
+    "Sb"
+   ],
+   "kind": "rhythm",
+   "note": "Left Stroph. IV duple row 5: 6th note is an open lozenge with a broken stem fragment below; every other column has Sb here."
+  },
+  {
+   "col": 0,
+   "mensuration": "duple",
+   "perm": 15,
+   "pos": 4,
+   "reading": "Sm",
+   "alternatives": [
+    "Fs"
+   ],
+   "kind": "rhythm",
+   "note": "Right Stropha I duple row 7: 5th note (after MnD) has an extra stroke right of the stem; probably smudge, could be a Fs flag."
+  },
+  {
+   "col": 2,
+   "mensuration": "duple",
+   "perm": 9,
+   "pos": 6,
+   "reading": "Sb",
+   "alternatives": [
+    "Mn"
+   ],
+   "kind": "rhythm",
+   "note": "Right Stroph. III duple row 1: last lozenge has a ragged ink smear running down from its right side, off-centre; read as smudge, not a stem."
+  },
+  {
+   "col": 3,
+   "mensuration": "duple",
+   "perm": 13,
+   "pos": 5,
+   "reading": "Sb",
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "Right Stroph. IV duple row 5: 6th note is an over-inked (almost filled) stemless lozenge; read as Sb."
+  }
+ ],
+ "notes": "The page has EIGHT narrow digit columns headed 'Stropha I | Stroph. II | Stroph. III | Stroph. IV | Stropha I | Stroph. II | Stroph. III | Stroph. IV', i.e. the four strophe columns are printed twice side by side (left half and right half of the table), each half with 10 permutations per column. Each strophe is recorded as ONE column with 20 vperms: indices 0-9 = left sub-column (box) top to bottom, 10-19 = right sub-column (box2) top to bottom. Every one of the 8 sub-columns has its own tone header, all 'Ton.I.II.III.IV.IX.X.' (the last prints 'IV.IX,X.' with a comma). Left margin, rotated: 'Metri forma est. O ter quaterque felix.' (7 syllables). Several permutations recur within and across sub-columns (e.g. 3454323 5657878 8882555 1432151 three times in Stropha I right). Rhythm table: two headings 'Notae temporis.' (left) / 'Notae Temporis.' (right), again 8 sub-blocks, one under each digit sub-column; each sub-block = 9 duple rows, 3 triple-major rows (marginal 'Tr. maior' with 3/2), 2 triple-minor rows ('Tr. minor' with 3/1). rperms concatenate the left sub-block then the right sub-block (duple 0-8 left, 9-17 right; tripleMajor 0-2 / 3-5; tripleMinor 0-1 / 2-3); rbox / rbox2 are the two sub-blocks. The blocks are NOT identical: left vs right differ systematically in duple row 1 (left 'Sb SbD ...' with dot, right without dot; Stroph. II left has 4 minims 'Sb SbD Mn Mn Mn Mn Sb'; Stroph. IV left has no dot) and duple row 7 (left Stropha I-III 'SmR Sm Sm Sm Mn Sm Sb Sb', left Stroph. IV and all right blocks 'Sm Sm Sm MnD Sm Sb Sb'); duple row 4 has the dots in varying places (Mn SmD Fs SmD Fs / Mn SmD Fs Sm Fs / Mn Sm Fs SmD Fs); final dots after the last note of the triple rows are printed only in Stropha I and II left (both triple kinds), Stroph. IV left (triple minor) and Stropha I right / Stroph. II right (triple minor, first row only for Stropha I right; both rows for Stroph. II right), absent elsewhere. Extra keys box2/rbox2 added for the right sub-columns."
+}

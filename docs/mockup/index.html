@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arca Musarithmica — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=IM+Fell+French+Canon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <div class="lang" role="group" aria-label="Jazyk / Language">
+    <button class="btn sm on" data-lang="cs">CS</button>
+    <button class="btn sm" data-lang="en">EN</button>
+  </div>
+  <h1>ARCA <span class="r">MUSARITHMICA</span></h1>
+  <div class="rule"><span>❦</span></div>
+  <div class="sub">Athanasii Kircheri e Societate Iesu · <i>Musurgia universalis</i>, Romae MDCL</div>
+  <div class="sub" style="letter-spacing:.06em"><i data-cs="Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby" data-en="The box that composes four-part music without knowing music">Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby</i></div>
+</header>
+
+<main class="grid">
+
+  <!-- I. TEXTUS -->
+  <section class="panel text-panel" aria-labelledby="h-textus">
+    <h2 id="h-textus"><span class="num">I.</span> Textus</h2>
+    <p class="gloss" data-cs="Text k zhudebnění — slabiky, délka předposlední slabiky, metrum" data-en="Text to be set — syllables, length of the penultimate, metre">Text k zhudebnění — slabiky, délka předposlední slabiky, metrum</p>
+    <textarea id="txt" aria-label="Text" spellcheck="false">Lau-da-te `Do-mi-num,
+`om-nes `gen-tes.</textarea>
+    <p class="hint" data-cs="Slabiky odděl <code>-</code>, dlouhou (přízvučnou) označ <code>`</code>. Próza: řádek = fráze o 2–6 slabikách. Poezie: řádek = verš, prázdný řádek = nová sloka (čtyřverší). Klepnutím na řádek jej ukážeš v Arce." data-en="Separate syllables with <code>-</code>, mark a long (stressed) one with <code>`</code>. Prose: one line = a phrase of 2–6 syllables. Poetry: one line = a verse, a blank line starts a new strophe (quatrain). Click a line to show it in the Arca.">Slabiky odděl <code>-</code>, dlouhou (přízvučnou) označ <code>`</code>. Řádek = fráze o 2–6 slabikách. Klepnutím na frázi ji ukážeš v Arce.</p>
+    <ul class="lines" id="lines"></ul>
+
+    <div class="controls">
+      <label>Stylus</label>
+      <div class="seg">
+        <button class="btn sm on" type="button">Simplex</button>
+        <button class="btn sm" type="button" disabled data-cs-title="Syntagma II — v další fázi" data-en-title="Syntagma II — later phase">Floridus</button>
+      </div>
+      <label for="metrum">Metrum</label>
+      <select id="metrum"></select>
+      <span></span>
+      <div><button class="btn sm" type="button" id="exemplum" data-cs-title="Vložit ukázkový text pro toto metrum" data-en-title="Load a sample text for this metre">Exemplum</button></div>
+      <label for="tonus">Tonus</label>
+      <select id="tonus"></select>
+      <div class="affect" id="affect"></div>
+      <label>Mensura</label>
+      <div class="seg" id="mensura">
+        <button class="btn sm" type="button" data-m="duple" title="tempus imperfectum">C</button>
+        <button class="btn sm" type="button" data-m="tripleMajor" title="proportio tripla maior">¢3</button>
+        <button class="btn sm" type="button" data-m="tripleMinor" title="proportio tripla minor">C3</button>
+      </div>
+      <label for="ambitus">Ambitus</label>
+      <select id="ambitus"></select>
+      <label>Claves</label>
+      <div class="seg" id="claves">
+        <button class="btn sm" type="button" data-c="naturalis">Naturales</button>
+        <button class="btn sm" type="button" data-c="metabolicus">Metabolicae</button>
+      </div>
+      <label>Tabulae</label>
+      <div class="seg" id="editio">
+        <button class="btn sm" type="button" data-e="0" data-cs-title="Číslice přesně podle tisku 1650 včetně tiskových chyb" data-en-title="Digits exactly as printed in 1650, misprints included">Editio 1650</button>
+        <button class="btn sm" type="button" data-e="1" data-cs-title="Tiskové chyby opravené podle testu konsonance" data-en-title="Misprints corrected by the consonance test">Emendatae</button>
+      </div>
+      <label>Ficta</label>
+      <div class="seg" id="ficta">
+        <button class="btn sm" type="button" data-f="1">Cum ficta</button>
+        <button class="btn sm" type="button" data-f="0">Sine ficta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. ARCA -->
+  <section class="panel arca-panel" aria-labelledby="h-arca">
+    <h2 id="h-arca"><span class="num" style="color:var(--gilt-hi)">II.</span> Arca</h2>
+    <p class="gloss" data-cs="Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I. Vytažená tyč = zobrazený pinax; řádek permutace lze zvolit rukou, jak to dělal Kircherův uživatel." data-en="The lid with the tone table; below it the rods (pinakes) of Syntagma I. The pulled rod is the one shown; a permutation can be chosen by hand, as Kircher's user did.">Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I.</p>
+    <div class="cabinet">
+      <div class="inlay">
+        <h3>Tabula <span class="r">Tonorum</span> <span style="font-family:var(--f-ui);font-style:italic;font-size:13px;letter-spacing:0" data-cs="— vnitřní strana víka (Iconismus XIV)" data-en="— inside of the lid (Iconismus XIV)">— vnitřní strana víka (Iconismus XIV)</span></h3>
+        <div class="tonorum-wrap"><table class="tonorum" id="tonorum"></table></div>
+      </div>
+      <div class="rack-wrap">
+        <div>
+          <div class="syntagma-tag">Syntagma I · Simplex</div>
+          <div class="rack" id="rack" role="listbox" aria-label="Pinakes"></div>
+        </div>
+        <div class="inlay pinax" id="pinax"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. RATIO -->
+  <section class="panel ratio-panel" aria-labelledby="h-ratio">
+    <h2 id="h-ratio"><span class="num">IV.</span> Ratio</h2>
+    <p class="gloss" data-cs="Proč to vyšlo takto — každé rozhodnutí stroje s odkazem na pramen" data-en="Why it came out this way — every decision of the machine, with its source">Proč to vyšlo takto — každé rozhodnutí stroje s odkazem na pramen</p>
+    <ol class="ratio" id="ratio"></ol>
+  </section>
+
+  <!-- III. MUSICA -->
+  <section class="panel score-panel" aria-labelledby="h-musica">
+    <h2 id="h-musica"><span class="num">III.</span> Musica</h2>
+    <p class="gloss" data-cs="Výsledek v bílé menzurální notaci, přehrání a export" data-en="The result in white mensural notation, playback and export">Výsledek v bílé menzurální notaci, přehrání a export</p>
+    <div class="score-tools">
+      <button class="btn" id="play" type="button">▶ Lege</button>
+      <button class="btn" id="stop" type="button">■ Siste</button>
+      <button class="btn" id="again" type="button" data-cs-title="Nový los (zruší ruční volby)" data-en-title="New lot (clears hand choices)">⚄ Sors nova</button>
+      <span class="sp"></span>
+      <div class="seg"><button class="btn sm on" type="button">Mensuralis</button><button class="btn sm" type="button" disabled data-cs-title="Moderní notace (Verovio) — v implementaci" data-en-title="Modern notation (Verovio) — in the implementation">Moderna</button></div>
+      <button class="btn sm" id="midi" type="button" data-cs-title="Stáhnout MIDI (4 stopy, varhany, slabiky jako lyrics)" data-en-title="Download MIDI (4 tracks, organ, syllables as lyrics)">MIDI ⤓</button>
+      <button class="btn sm" type="button" disabled data-cs-title="MEI — v implementaci" data-en-title="MEI — in the implementation">MEI ⤓</button>
+    </div>
+    <p class="warn" id="warn"></p>
+    <div class="paper"><svg id="score" class="score" role="img" aria-label="Partitura / score"></svg></div>
+    <p class="sors" id="sors"></p>
+  </section>
+
+  <!-- V. CYLINDRUS (another period source, not the ark) -->
+  <section class="panel cyl-panel" aria-labelledby="h-cyl">
+    <div class="appendix" data-cs="Jiný dobový pramen — není součástí Arcy" data-en="Another period source — not part of the ark">Jiný dobový pramen — není součástí Arcy</div>
+    <h2 id="h-cyl"><span class="num">V.</span> Cylindrus phonotacticus</h2>
+    <p class="gloss" data-cs="Kircherův válec s kolíky (MU II, kn. IX, s. 312–316): co Arca složí, lze „napíchat“ na válec, který otáčením tiskne 36 kláves varhanního abaku. Takt = jeden řádek mřížky, rozdělený na čtyři tištěné a v duchu na osm dílků; kolík končí kousek před další notou." data-en="Kircher's pinned cylinder (MU II, book IX, pp. 312–316): what the ark composes can be “pricked” onto a cylinder that, as it turns, presses the 36 keys of an organ abacus. One tactus = one row of the grid, divided into four printed and, in the mind, eight parts; a pin ends a little before the next note.">Kircherův válec s kolíky</p>
+    <div class="score-tools">
+      <div class="seg" id="cylSrc">
+        <button class="btn sm" type="button" data-src="arca" data-cs="Ex Arca" data-en="Ex Arca">Ex Arca</button>
+        <button class="btn sm" type="button" data-src="kircher" data-cs="Exemplum Kircheri (s. 313)" data-en="Kircher's exemplum (p. 313)">Exemplum Kircheri (s. 313)</button>
+      </div>
+      <span class="sp"></span>
+      <button class="btn" id="cylPlay" type="button">▶ Volve</button>
+      <button class="btn" id="cylStop" type="button">■ Siste</button>
+    </div>
+    <p class="sors" id="cylInfo"></p>
+    <div class="drum-box"><svg id="cylDrum" class="drum" role="img" aria-label="Cylindrus"></svg></div>
+    <div class="cyl-body">
+      <div class="cyl-grid" id="cylGrid"></div>
+      <figure class="scan cyl-scan" id="cylScan"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="fontes">
+  <h2>Fontes</h2>
+  <ul id="fontes"></ul>
+  <p class="mock-note" data-cs="Funkční mockup: celé Syntagma I (Pinax I–XI, próza a deset meter) přepsané ze skenu tisku 1650; tabulka tónů, afekty a rozsahy hlasů z rytiny Iconismus XIV. Syntagma II až v implementaci." data-en="Working mockup: the whole of Syntagma I (Pinax I–XI, prose and ten metres) transcribed from a scan of the 1650 print; tone table, affects and voice ranges from the Iconismus XIV engraving. Syntagma II comes with the implementation.">Funkční mockup</p>
+  <p class="credit">
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/arca-musarithmica" rel="noopener">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT; přepisy tabulek z tisku 1650 (Public Domain)" data-en="code: MIT licence; table transcriptions from the 1650 print (public domain)">kód: licence MIT; přepisy tabulek z tisku 1650 (Public Domain)</span>
+    <span aria-hidden="true">·</span>
+    <a class="kiv" href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs-title="Katedra informatiky a výpočetní techniky, Fakulta aplikovaných věd, Západočeská univerzita v Plzni" data-en-title="Department of Computer Science and Engineering, Faculty of Applied Sciences, University of West Bohemia"><svg class="fav-mark" viewBox="0 0 312.129 132.969" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"><path d="M269.956,104.102h19.396l19.4-73.25H291.93l-10.316,47.454c-0.929,4.646-1.441,7.842-1.749,11.142h-0.413c-0.308-3.3-0.829-6.496-1.754-11.142l-10.321-47.454h-16.812L269.956,104.102L269.956,104.102z M210.069,75.623l5.159-21.562c0.824-3.404,1.55-6.292,2.062-10.524h0.209c0.616,4.232,1.337,7.12,2.063,10.525l5.158,21.561H210.069L210.069,75.623z M231.632,104.102h16.092l-20.524-73.25h-19.505l-20.628,73.25h16.091l4.125-17.025h20.225L231.632,104.102L231.632,104.102z M182.773,43.126V30.852h-41.991v73.25h15.991V73.043h24.346V60.976h-24.346v-17.85H182.773L182.773,43.126z"/><polygon points="88.531,51.146 88.531,81.837 115.099,66.483 88.531,51.146"/><path d="M0,132.935l38.643-22.302c-10.798-3.607-18.564-11.635-18.698-25.514V39.205h19.864v44.926c0.305,9.138,5.08,14.903,14.427,14.903c2.641,0,4.902-0.48,6.818-1.347l2.087-1.205c3.48-2.529,5.317-6.813,5.506-12.352V39.689h0.043L0,0.034V132.935L0,132.935z"/></g></svg><span data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</span></a>
+  </p>
+</footer>
+</div>
+</body>
+</html>

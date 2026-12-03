@@ -1,0 +1,321 @@
+{
+ "pinax": "VI",
+ "page": 87,
+ "scanId": 8404123,
+ "heading": "Iambica Archilochica octosyllaba penultima breuia",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 8,
+   "tones": "To. V.VI.VIII.XII.",
+   "vperms": [
+    "55543221 87888778 32365555 85341551",
+    "32433223 87288778 55655555 15231551",
+    "33288778 88656555 55432223 11234551",
+    "38823223 56568778 11145555 14321551",
+    "88883223 56565555 33388778 86341551",
+    "32543223 87888778 55565555 15341551",
+    "38823223 56568778 88845555 14321551",
+    "34384334 88768888 56536556 84564114",
+    "32433223 87288778 55655555 15231551",
+    "33543223 88888778 56565555 86341551"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn MnD Sm Sb",
+     "Mn Sm Sm Sm Sm SmD Fs Sb",
+     "Mn Sb Mn SbD Mn SbD Mn Sb",
+     "Sm Fs Fs Sm Sm SmD Fs Mn",
+     "Sm Mn Sm Sm Sm SmD Fs Sb",
+     "MnR Mn MnD Sm Mn Mn MnD Sm Sb",
+     "SmR Sm Sm Sm MnD Sm MnD Sm Sb",
+     "Mn Sb Mn Sm Sm SmD Fs Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Sb Sb Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn SbD",
+     "Sb Mn Mn Mn Mn Sb Mn SbD"
+    ]
+   },
+   "box": [
+    580,
+    838,
+    280,
+    1745
+   ],
+   "rbox": [
+    580,
+    2640,
+    280,
+    790
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "syllables": 8,
+   "tones": "To. V.VI.VIII.XII.",
+   "vperms": [
+    "34324334 88768888 56536556 84564114",
+    "33235545 88782882 55555667 88587665",
+    "55587667 88562222 33235445 88765225",
+    "55432222 23287667 78655445 51235225",
+    "33228222 88765667 55545445 11523225",
+    "56546556 88788888 34284334 84564114",
+    "87873223 55355555 32121778 85651551",
+    "32433223 87288778 55655555 15231551",
+    "33235545 88782882 55555667 88587665",
+    "32433223 87288778 55655555 15231551"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn MnD Sm Sb",
+     "Mn Sm Sm Sm Sm SmD Fs Sb",
+     "Mn Sb Mn SbD Mn SbD Mn Sb",
+     "Sm Fs Fs Sm Sm SmD Fs Mn",
+     "Sm Mn Sm Sm Sm SmD Fs Sb",
+     "MnR Mn MnD Sm Mn Mn MnD Sm Sb",
+     "SmR Sm Sm Sm MnD Sm MnD Sm Sb",
+     "Mn Sb Mn Sm Sm SmD Fs Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Sb Sb Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn SbD",
+     "Sb Mn Mn Mn Mn Sb Mn SbD"
+    ]
+   },
+   "box": [
+    860,
+    838,
+    283,
+    1745
+   ],
+   "rbox": [
+    860,
+    2640,
+    283,
+    790
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "syllables": 8,
+   "tones": "To. V.VI.VIII.XII.",
+   "vperms": [
+    "32343223 87828778 55565555 15323551",
+    "32221222 87765667 55545445 15523225",
+    "55443222 87828667 32655445 25678225",
+    "32854333 87672778 55336556 85632336",
+    "11243443 55567888 33285665 88765441",
+    "24322222 72867667 56565445 52345225",
+    "56546556 88788888 34284334 84564114",
+    "38823223 56568778 88845555 14321551",
+    "35443222 72828667 57655445 85678225",
+    "33228222 88765667 55545445 11523225"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn MnD Sm Sb",
+     "Mn Sm Sm Sm Sm SmD Fs Sb",
+     "Mn Sb Mn SbD Mn SbD Mn Sb",
+     "Sm Fs Fs Sm Sm SmD Fs Mn",
+     "Sm Mn Sm Sm Sm SmD Fs Mn",
+     "MnR Mn MnD Sm Mn Mn MnD Sm Sb",
+     "SmR Sm Sm Sm MnD Sm MnD Sm Sb",
+     "Mn Sb Mn Sm Sm SmD Fs Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Sb Sb Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn SbD",
+     "Sb Mn Mn Mn Mn Sb Mn SbD"
+    ]
+   },
+   "box": [
+    1143,
+    838,
+    284,
+    1745
+   ],
+   "rbox": [
+    1143,
+    2640,
+    284,
+    790
+   ]
+  },
+  {
+   "label": "Stropha IV",
+   "syllables": 8,
+   "tones": "To. V.VI.VIII.XII.",
+   "vperms": [
+    "54432223 88288778 36656555 14234551",
+    "88433223 56288778 34655555 14231551",
+    "32884555 86566778 54388223 12346551",
+    "43288778 88656555 65432223 41234551",
+    "32888778 86563555 54388223 12346551",
+    "32888778 87656555 55332223 15634551",
+    "32884555 86566778 54328223 12346551",
+    "55432223 33288778 88656555 11234551",
+    "32888778 86563555 54388223 12346551",
+    "56543223 88888778 34565555 14341551"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn MnD Sm Sb",
+     "Mn Sm Sm Sm Sm SmD Fs Sb",
+     "Mn Sb Mn SbD Mn SbD Mn Sb",
+     "Sm Fs Fs Sm Sm SmD Fs Mn",
+     "Sm Mn Sm Sm Sm SmD Fs Sb",
+     "MnR Mn MnD Sm Mn Mn MnD Sm Sb",
+     "SmR Sm Sm Sm MnD Sm MnD Sm Sb",
+     "Mn Sb Mn Sm Sm SmD Fs Sb"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Br Sb BrD",
+     "Br Sb Sb Sb Sb Sb Sb Sb"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn SbD",
+     "Sb Mn Mn Mn Mn Sb Mn SbD"
+    ]
+   },
+   "box": [
+    1427,
+    838,
+    280,
+    1745
+   ],
+   "rbox": [
+    1427,
+    2640,
+    280,
+    790
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "C",
+   "pos": 3,
+   "reading": 2,
+   "alternatives": [
+    8,
+    7
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Damaged glyph shaped like 'Z' (flat top bar, diagonal, flat foot) - read as 2, which gives a dissonance (D against A-C-E). The identical perm col 0 perm 7 prints 8 here, so 8 is the probable intent."
+  },
+  {
+   "col": 2,
+   "perm": 2,
+   "voice": "B",
+   "pos": 0,
+   "reading": 2,
+   "alternatives": [
+    8
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Clearly printed 2 (sonority 5-8-3-2). The near-identical perm 8 of this column has bass 8 here."
+  },
+  {
+   "col": 2,
+   "perm": 8,
+   "voice": "C",
+   "pos": 0,
+   "reading": 3,
+   "alternatives": [
+    5,
+    2
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Clearly printed 3 over alto 7, tenor 5, bass 8 (E-B-G-C). Cf. perm 2 of this column, which starts 5/8/3/2."
+  },
+  {
+   "col": 3,
+   "perm": 6,
+   "voice": "T",
+   "pos": 3,
+   "reading": 2,
+   "alternatives": [
+    8
+   ],
+   "kind": "dissonant-in-print",
+   "note": "Clearly printed 2 (tenor 54328223); the otherwise identical perms 2, 4 and 8 of this column have 8 here (54388223)."
+  },
+  {
+   "col": 2,
+   "perm": 4,
+   "voice": "C",
+   "pos": 1,
+   "reading": 1,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "Lightly printed/broken 1; consonant reading."
+  },
+  {
+   "col": 2,
+   "perm": 1,
+   "voice": "B",
+   "pos": 0,
+   "reading": 1,
+   "alternatives": [
+    5
+   ],
+   "kind": "damaged",
+   "note": "Deformed 1 with a curl at the foot; 1 is consonant (C-E-G)."
+  },
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "C",
+   "pos": 2,
+   "reading": 2,
+   "alternatives": [
+    3
+   ],
+   "kind": "ambiguous",
+   "note": "Heavy ink blob; shape of 2, consonant (D-F-A)."
+  },
+  {
+   "col": 2,
+   "perm": 3,
+   "voice": "",
+   "mensuration": "duple",
+   "pos": 5,
+   "reading": "SmD",
+   "alternatives": [
+    "FsD"
+   ],
+   "kind": "rhythm",
+   "note": "Duple row 3 in Stropha III: 6th glyph is a black note with a small spur on the right of the stem (looks like a short flag), followed by a dot; the other three columns have a plain SmD here. Read SmD (type defect)."
+  },
+  {
+   "col": 2,
+   "perm": 4,
+   "voice": "",
+   "mensuration": "duple",
+   "pos": 7,
+   "reading": "Mn",
+   "alternatives": [
+    "Sb"
+   ],
+   "kind": "rhythm",
+   "note": "Duple row 4 in Stropha III ends with a clearly stemmed Mn, whereas columns I, II, IV end that row with a Sb. Transcribed as printed."
+  }
+ ],
+ "notes": "Single table, 4 columns (Stropha I-IV), 10 permutations each, 8 digits per row; tone header 'To. V.VI.VIII.XII.' in every column. Heading as printed: 'Iambica Archilochica octosyllaba penultima breuia' (last word read 'breuia'). Rhythm table 'Notae temporis': 8 duple rows (no label), 3 rows with sign 3/2 (Tripl. maior), 2 rows with sign 3 (Tripl. min.); marginal label 'Tripl. min. Tripl. maior' at lower left. Rhythm blocks are identical in all four columns except duple row 4 of Stropha III (last note Mn instead of Sb). Leading rests: duple row 5 MnR (stroke standing on the line), duple row 6 SmR (stroke with hook). Several perms repeat within and across columns, e.g. col0 p1=p8, col1 p7=p9, col1 p1=p8, col3 p4=p8, col2 p9 = col1 p4."
+}

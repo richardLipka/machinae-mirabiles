@@ -1,0 +1,40 @@
+{
+  "IIIa": {
+    "2/1": {"digits": "22282 66766 44534 22562", "doubtful": ""},
+    "2/5": {"digits": "55655 88788 33423 88451", "doubtful": "C pos 3: small 5 with broken/detached top, read 5 (3 unlikely)"},
+    "2/6": {"digits": "55555 88888 33323 88851", "doubtful": "A pos 3: 8 with damaged lower loop (S-like), read 8"},
+    "3/3": {"digits": "43278 28655 65423 23451", "doubtful": ""}
+  },
+  "IIIb": {
+    "0/7": {"digits": "343223 888778 565555 851551", "doubtful": ""},
+    "0/8": {"digits": "355687 822862 455544 877665", "doubtful": ""},
+    "1/5": {"digits": "666555 888878 444223 444551", "doubtful": ""},
+    "2/0": {"digits": "444384 888888 666556 444114", "doubtful": "C pos 4: very faint glyph with closed top loop and diagonal crossing stroke, read 8, alt 3 (3 would be the smoother melody); C pos 1 faint but clearly 4"},
+    "2/3": {"digits": "433222 888666 655445 411225", "doubtful": "C pos 5: odd z/tau-shaped glyph (flat top, curl at bottom), looks like an inverted 2; read 2, alt 7"},
+    "3/3": {"digits": "655443 888885 455665 433441", "doubtful": "A pos 5: small sort on baseline, top open (u-shaped), lower bowl open to the left; read 5, alt 8 (damaged 8)"},
+    "3/6": {"digits": "666555 888878 444223 444551", "doubtful": "A pos 1: S-shaped glyph, read as damaged 8 (alt 5 unlikely)"},
+    "3/8": {"digits": "655443 888778 455645 433221", "doubtful": ""}
+  },
+  "IV": {
+    "0/3": {"digits": "323217 877755 555432 153485", "doubtful": "A pos 2: heavy 7 with ink bulge on left of stem, read 7, alt 3/5"},
+    "2/2": {"digits": "723545 578777 348323 876373", "doubtful": ""},
+    "2/3": {"digits": "545432 777787 323455 373217", "doubtful": ""},
+    "2/5": {"digits": "545432 777787 323455 373287", "doubtful": "T pos 1: blotted, x-height on baseline, read 2 (alt 3 unlikely)"},
+    "2/9": {"digits": "546545 723287 573582 321765", "doubtful": "B pos 0: blotted 3 (descender, rounded top), alt 5 unlikely"}
+  },
+  "VI": {
+    "0/6": {"digits": "38823223 56568778 88845555 14321551", "doubtful": "A pos 2: oddly shaped 5, read 5; T pos 2: small 8, read 8"},
+    "0/9": {"digits": "33543223 88888778 56565555 86341551", "doubtful": "T pos 4: faint 5"},
+    "1/0": {"digits": "34314334 88768888 56536556 84564114", "doubtful": "C pos 3: blotted Z-like glyph (top bar, slanting stem, heavy foot), read 1 (serifed I); alt 7 or 2; only 1 is consonant there (A6 T3 B6)"},
+    "1/6": {"digits": "87873223 55355555 32121778 85651551", "doubtful": "T pos 4: 1 with sloped top, read 1, alt 7"},
+    "2/1": {"digits": "32221222 87765667 55545445 15523225", "doubtful": "B pos 0: 1 with a flag at top right (Gamma-like), read 1, alt 5 (broken); C pos 1: blotted 2"},
+    "2/2": {"digits": "55443222 87828667 32655445 25678225", "doubtful": "A pos 5: flat-topped glyph with closed bowl, between 5 and 6; read 6, alt 5"},
+    "2/7": {"digits": "38823223 56568778 88845555 14321551", "doubtful": "T pos 4: odd-shaped 5, read 5"}
+  },
+  "XI": {
+    "0/0": {"digits": "333223324555 888778828223 555555556778 888551876551", "doubtful": "B pos 2: small 8 with broken top, read 8, alt 3"},
+    "1/0": {"digits": "323223232222 888778787667 565555555445 848558515225", "doubtful": "A pos 5: 8 with open top-left (S-like) under a stray mark, read 8, alt 3; B pos 9: blotted 2 with cross stroke, read 2, alt 4"},
+    "1/1": {"digits": "332333444434 887882222288 555555222256 885888777784", "doubtful": "C pos 2: blotted 2, alt 3; C pos 10: 3, alt 8; A pos 10: 8 with broken top"},
+    "3/4": {"digits": "223223888778 778778566555 555555322223 552551344551", "doubtful": "T pos 8: 2 with a small tick, read 2"}
+  }
+}

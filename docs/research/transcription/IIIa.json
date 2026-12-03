@@ -1,0 +1,313 @@
+{
+ "pinax": "IIIa",
+ "page": 80,
+ "scanId": 8404116,
+ "heading": "Gaudia Mundi. Adonia",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 5,
+   "tones": "",
+   "vperms": [
+    "55655 88878 33423 88451",
+    "32455 82823 55678 87651",
+    "55555 88878 33323 88851",
+    "44323 88878 66555 44851",
+    "65565 88888 85543 43341",
+    "33233 88788 55555 88511",
+    "44323 88878 66555 44151",
+    "55655 88878 33423 88451",
+    "44323 88878 66555 44851",
+    "55555 88878 33323 88851"
+   ],
+   "rperms": {
+    "duple": [
+     "MnD Fs Fs Sb Sb",
+     "SbD Sm Sm Sb Sb",
+     "Mn Sm Sm Mn Mn",
+     "Sb Mn Mn Sb Sb",
+     "Mn Sb Mn Sb Sb",
+     "MnD Sm Mn Sb Mn",
+     "MnR Sb Sm Sm Sb Sb",
+     "SmR Mn Fs Fs Mn Mn",
+     "Sm Fs Fs Sm Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb Br Sb",
+     "Sb Sb Sb Sb Sb MnR",
+     "Br Sb Sb Br BrD",
+     "Sb Mn Mn Sb BrD"
+    ],
+    "tripleMinor": [
+     "MnD Sm Mn Sb Mn",
+     "Mn Mn Mn Mn Mn MnR",
+     "Mn Mn Mn Sb Mn"
+    ]
+   },
+   "box": [
+    910,
+    950,
+    150,
+    1755
+   ],
+   "rbox": [
+    910,
+    2775,
+    145,
+    955
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "syllables": 5,
+   "tones": "",
+   "vperms": [
+    "66666 88282 44434 44262",
+    "44321 88866 66543 44126",
+    "22282 66766 44534 22562",
+    "66543 88328 66866 44826",
+    "22222 77677 55455 55255",
+    "43278 28655 65423 23451",
+    "22322 77867 55545 55125",
+    "65565 88888 85543 43341",
+    "66666 88282 44434 44262",
+    "44321 88866 66543 44126"
+   ],
+   "rperms": {
+    "duple": [
+     "MnD Fs Fs Sb Sb",
+     "SbD Sm Sm Sb Sb",
+     "Mn Sm Sm Mn Mn",
+     "Sb Mn Mn Sb Sb",
+     "Mn Sb Mn Sb Sb",
+     "MnD Sm Mn Sb Mn",
+     "MnR Sb Sm Sm Sb Sb",
+     "SmR Mn Fs Fs Mn Mn",
+     "Sm Fs Fs Sm Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb Br Sb",
+     "Sb Sb Sb Sb Sb MnR",
+     "Br Sb Sb Br BrD",
+     "Sb Mn Mn Sb BrD"
+    ],
+    "tripleMinor": [
+     "MnD Sm Mn Sb Mn",
+     "Mn Mn Mn Mn Mn MnR",
+     "Mn Mn Mn Sb Mn"
+    ]
+   },
+   "box": [
+    1072,
+    950,
+    160,
+    1755
+   ],
+   "rbox": [
+    1057,
+    2775,
+    160,
+    955
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "syllables": 5,
+   "tones": "",
+   "vperms": [
+    "55545 22322 77867 55125",
+    "22282 66766 44534 22562",
+    "66543 88328 66866 44826",
+    "55655 88888 33433 88488",
+    "55555 33233 88788 88551",
+    "55655 88788 33423 88451",
+    "55555 88888 33323 88851",
+    "65565 88888 85543 43341",
+    "55555 88788 33233 88511",
+    "55455 32123 55678 87651"
+   ],
+   "rperms": {
+    "duple": [
+     "MnD Fs Fs Sb Sb",
+     "SbD Sm Sm Sb Sb",
+     "Mn Sm Sm Mn Mn",
+     "Sb Mn Mn Sb Sb",
+     "Mn Sb Mn Sb Sb",
+     "MnD Sm Mn Sb Mn",
+     "MnR Sb Sm Sm Sb Sb",
+     "SmR Mn Fs Fs Mn Mn",
+     "Sm Fs Fs Sm Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb Br Sb",
+     "Sb Sb Sb Sb Sb MnR",
+     "Br Sb Sb Br BrD",
+     "Sb Mn Mn Sb BrD"
+    ],
+    "tripleMinor": [
+     "MnD Sm Mn Sb Mn",
+     "Mn Mn Mn Mn Mn MnR",
+     "Mn Mn Mn Sb Mn"
+    ]
+   },
+   "box": [
+    1238,
+    950,
+    155,
+    1755
+   ],
+   "rbox": [
+    1220,
+    2775,
+    160,
+    955
+   ]
+  },
+  {
+   "label": "Stropha IV",
+   "syllables": 5,
+   "tones": "",
+   "vperms": [
+    "55455 32123 55678 87651",
+    "55655 88878 33423 88451",
+    "22322 77867 55545 55825",
+    "43278 28655 65423 23451",
+    "55655 88888 33433 88411",
+    "22222 77677 55455 55255",
+    "33233 88788 55555 88511",
+    "44323 88878 66555 44151",
+    "55655 88878 33423 88451",
+    "43278 28655 65423 23451"
+   ],
+   "rperms": {
+    "duple": [
+     "MnD Fs Fs Sb Sb",
+     "SbD Sm Sm Sb Sb",
+     "Mn Sm Sm Mn Mn",
+     "Sb Mn Mn Sb Sb",
+     "Mn Sb Mn Sb Sb",
+     "MnD Sm Mn Sb Mn",
+     "MnR Sb Sm Sm Sb Sb",
+     "SmR Mn Fs Fs Mn Mn",
+     "Sm Fs Fs Sm Sm"
+    ],
+    "tripleMajor": [
+     "SbD Mn Sb Br Sb",
+     "Sb Sb Sb Sb Sb MnR",
+     "Br Sb Sb Br BrD",
+     "Sb Mn Mn Sb BrD"
+    ],
+    "tripleMinor": [
+     "MnD Sm Mn Sb Mn",
+     "Mn Mn Mn Mn Mn MnR",
+     "Mn Mn Mn Sb Mn"
+    ]
+   },
+   "box": [
+    1398,
+    950,
+    150,
+    1755
+   ],
+   "rbox": [
+    1383,
+    2775,
+    155,
+    955
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "A",
+   "pos": 2,
+   "reading": 8,
+   "alternatives": [
+    6
+   ],
+   "kind": "damaged",
+   "note": "Middle digit of A row 88?88 has a faintly inked top loop and can look like 6; read as 8 (two closed loops at 2.5x). Same perm printed as col 1 perm 7 with 88888; 6 would be dissonant."
+  },
+  {
+   "col": 2,
+   "perm": 5,
+   "voice": "A",
+   "pos": 2,
+   "reading": 7,
+   "alternatives": [
+    8
+   ],
+   "kind": "dissonant-in-print",
+   "note": "A row clearly printed 88788 (checked at 2.5x). Identical perm elsewhere (col 0 perm 0/7, col 3 perm 1/8) has 88878: digits 7/8 transposed in print; positions 2 and 3 dissonant."
+  },
+  {
+   "col": 2,
+   "perm": 5,
+   "voice": "A",
+   "pos": 3,
+   "reading": 8,
+   "alternatives": [
+    7
+   ],
+   "kind": "dissonant-in-print",
+   "note": "See previous entry (printed 88788, expected 88878)."
+  },
+  {
+   "col": 2,
+   "perm": 6,
+   "voice": "A",
+   "pos": 3,
+   "reading": 8,
+   "alternatives": [
+    7
+   ],
+   "kind": "dissonant-in-print",
+   "note": "A row printed 88888; 4th digit lightly inked but has two closed loops (8). The same perm in col 0 perm 2/9 has 88878; 8 gives a dissonance."
+  },
+  {
+   "col": 3,
+   "perm": 6,
+   "voice": "A",
+   "pos": 3,
+   "reading": 8,
+   "alternatives": [
+    3
+   ],
+   "kind": "damaged",
+   "note": "4th digit of A row 887?8 has a damaged/flattened top; read 8 (same perm col 0 perm 5 has 88788). 3 would also be consonant."
+  },
+  {
+   "col": 0,
+   "perm": 5,
+   "voice": null,
+   "pos": 1,
+   "reading": null,
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "duple row 5 (MnD Sm Mn Sb Mn), col 0 only: the black note (token 1) and the last Mn (token 4) carry a small flag-like tick halfway down the stem (could suggest Fs / a flagged note). Columns 1-3 print plain Sm and Mn, so read as type damage."
+  },
+  {
+   "col": 0,
+   "perm": 1,
+   "voice": null,
+   "pos": 5,
+   "reading": null,
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "tripleMajor row 1 'Sb Sb Sb Sb Sb + rest' (all columns): the trailing rest is a short stroke standing on the line (=MnR by the brief's rule). Metrically an SbR would be expected (5 Sb + SbR = 2 perfect breves). Recorded as printed: MnR."
+  },
+  {
+   "col": 0,
+   "perm": 1,
+   "voice": null,
+   "pos": 5,
+   "reading": null,
+   "alternatives": [],
+   "kind": "rhythm",
+   "note": "tripleMinor row 1 'Mn Mn Mn Mn Mn + rest' (all columns): trailing rest is a small stroke standing on the line with a tiny hook at its top (smaller than the clearly flagged SmR of duple row 7). Read MnR (also metrically right); SmR possible."
+  }
+ ],
+ "notes": "Page 80 carries both halves of PINAX III (page heading 'MVSICAE RHYTMICAE. PINAX III. Musarithmos continens pro Adonijs & Dactylicis aptos.'): left table 'Gaudia Mundi.' / 'Adonia.' (5 syllables) = IIIa, right table 'Tollite Principes.' / 'Dactylica.' (6 syllables) = IIIb. Each table has 4 unlabelled columns of 10 permutations; NO 'Stropha I-IV' headings and NO per-column tone rows are printed - the labels 'Stropha I-IV' are supplied, and 'tones' is left empty. Instead a vertical marginal note at the left of the page (beside the IIIa digit table, evidently for the whole pinax) reads 'Omnibus tonis applicari possunt, praesertim II. VI.' Rhythm tables are headed 'Notae Metrometrae.' (one per table, one block per column). There is no 'Tempus imperfectum' label; the first, unlabelled group is taken as duple. Vertical margin labels 'Tripl. maior' and 'Tripl. minor' stand only at the lower left beside the IIIa rhythm table; IIIb's groups (separated by rules in the same order) are assigned by analogy. IIIa rhythm: duple 9 rows, tripleMajor 4, tripleMinor 3; identical in all four columns. Two triple rows end with a trailing rest (see uncertain). Row numbers in uncertain notes are 0-based; for rhythm entries 'perm' = rhythm row index and 'pos' = token index (mensuration named in the note)."
+}

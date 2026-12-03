@@ -1,0 +1,300 @@
+{
+ "pinax": "VII",
+ "page": 89,
+ "scanId": 8404125,
+ "heading": "Iambica Enneasyllaba penultima longa",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "syllables": 9,
+   "tones": "To.V.VI.VIII.X.XII.",
+   "vperms": [
+    "332887878 886565355 554322823 112345651",
+    "325432878 878887555 555655323 153415851",
+    "354565455 828242823 556787878 876545651",
+    "553232878 288787555 755555323 531515851",
+    "344365323 888888878 566543555 864848151",
+    "882887878 566555355 344332823 142315651",
+    "344343323 888888878 566565555 864841151",
+    "553233223 788788878 255555655 531518451",
+    "882887878 566555355 344332823 142315651",
+    "882887878 566565355 344322823 842345651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Mn Sm Sm Mn Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Sm Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm Sm Sm Mn Sb",
+     "Sm Mn Sm Mn Sm Mn Sm Mn Sb",
+     "Sm Fs Fs Fs Fs Fs Fs Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb Br Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    583,
+    750,
+    310,
+    1850
+   ],
+   "rbox": [
+    583,
+    2640,
+    310,
+    760
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "syllables": 9,
+   "tones": "To.V.VI.VIII.X.XII.",
+   "vperms": [
+    "355876545 885622722 532354567 887652325",
+    "365465434 887888888 542143656 845641454",
+    "232876878 786554545 554322323 512352121",
+    "888232455 565687878 388455123 143215651",
+    "344366434 888888282 566544666 864844262",
+    "365465434 887888888 542143656 845641484",
+    "325434455 878888823 555656678 853486651",
+    "554322322 232876867 786554545 512352125",
+    "365465434 887888888 542143656 845641414",
+    "555428767 787675545 232223222 515251525"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Mn Sm Sm Mn Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Sm Sm Sm Sm Mn Mn",
+     "Sm Fs Fs Sm Sm Sm Sm Mn Sb",
+     "Sm Mn Sm Mn Sm Mn Sm Mn Sb",
+     "Sm Fs Fs Fs Fs Fs Fs Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb Br Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    893,
+    750,
+    300,
+    1850
+   ],
+   "rbox": [
+    893,
+    2640,
+    300,
+    760
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "syllables": 9,
+   "tones": "To.V.VI.VIII.X.XII.",
+   "vperms": [
+    "232223545 787678222 555455767 515258525",
+    "565465656 887888888 342143434 845641414",
+    "354432122 828286567 576554545 856782325",
+    "354432122 828286567 576554545 856782325",
+    "228232455 765687878 223455123 543215651",
+    "228232455 765687878 223455123 543215651",
+    "344366434 888888282 566544666 864844262",
+    "565465434 887888688 342143456 845648284",
+    "354432822 828286567 576554545 856782325",
+    "882887878 566555355 344332123 142315651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Mn Sm Sm Mn Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Sm Sm Sm Sm Mn Mn",
+     "Mn Fs Fs Sm Sm Sm Sm Mn Sb",
+     "Sm Mn Sm Mn Sm Mn Sm Mn Sb",
+     "Sm Fs Fs Fs Fs Fs Fs Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb Br Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    1193,
+    750,
+    300,
+    1850
+   ],
+   "rbox": [
+    1193,
+    2640,
+    300,
+    760
+   ]
+  },
+  {
+   "label": "Stropha IV",
+   "syllables": 9,
+   "tones": "To.V.VI.VIII.X.XII.",
+   "vperms": [
+    "343655455 888888878 565433123 148418651",
+    "344332455 882887878 566555123 842315651",
+    "332887878 886565355 554322123 112345651",
+    "564327878 882865355 246542123 842345651",
+    "888232455 565687878 311455123 543215651",
+    "343655455 888888878 565433123 148418651",
+    "344332455 882887878 566555123 842315651",
+    "332887878 886565355 554322123 112345651",
+    "888232455 565687878 311455123 143215651",
+    "344327878 882865355 566542123 842345651"
+   ],
+   "rperms": {
+    "duple": [
+     "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+     "Sb Mn Mn Sb Mn Sb Mn Sb Sb",
+     "Mn Sm Sm Mn Mn MnD Sm Sb Sb",
+     "Mn Sm Sm Sm Sm Sm Sm Mn Mn",
+     "Mn Fs Fs Sm Sm Sm Sm Mn Sb",
+     "Sm Mn Sm Mn Sm Mn Sm Mn Sb",
+     "Sm Fs Fs Fs Fs Fs Fs Mn Mn"
+    ],
+    "tripleMajor": [
+     "Sb Sb Sb Br Sb Br Sb Br BrD",
+     "Sb Sb Sb Sb Sb Sb Sb Br BrD",
+     "Br Sb Sb Sb Sb Br Sb Br BrD"
+    ],
+    "tripleMinor": [
+     "Mn Mn Mn Sb Mn Sb Mn Sb SbD",
+     "Mn Mn Mn Mn Mn Sb Mn Sb SbD"
+    ]
+   },
+   "box": [
+    1493,
+    750,
+    300,
+    1850
+   ],
+   "rbox": [
+    1493,
+    2640,
+    300,
+    760
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "C",
+   "pos": 0,
+   "reading": 5,
+   "alternatives": [],
+   "kind": "dissonant-in-print",
+   "note": "Clearly printed 5/8/2/8 (G C D C) at pos 0; C row 564327878, T 246542123. Checked at scale 2.5. Compare perm 9 of this column (344327878 / 566542123), which has a consonant opening."
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "T",
+   "pos": 0,
+   "reading": 5,
+   "alternatives": [
+    3,
+    8
+   ],
+   "kind": "damaged",
+   "note": "First tenor glyph is heavily inked and looks like a 9; best read as 5 (consonant with 3/8/8)."
+  },
+  {
+   "col": 1,
+   "perm": 5,
+   "voice": "T",
+   "pos": 3,
+   "reading": 1,
+   "alternatives": [
+    8
+   ],
+   "kind": "ambiguous",
+   "note": "A '1' with a dark blot over it; the parallel perms 1 and 8 have 1 here. Either reading is consonant."
+  },
+  {
+   "col": 1,
+   "perm": 8,
+   "voice": "C",
+   "pos": 1,
+   "reading": 6,
+   "alternatives": [],
+   "kind": "damaged",
+   "note": "Only the bowl of the 6 printed (looks like 'o'/'0'); the parallel perms 1 and 5 have 6."
+  },
+  {
+   "col": 3,
+   "perm": 8,
+   "voice": "C",
+   "pos": 1,
+   "reading": 8,
+   "alternatives": [
+    6
+   ],
+   "kind": "damaged",
+   "note": "Faint, small glyph, most like an 8; the parallel perm 4 has 8."
+  },
+  {
+   "col": 3,
+   "perm": 4,
+   "voice": "B",
+   "pos": 0,
+   "reading": 5,
+   "alternatives": [
+    1
+   ],
+   "kind": "damaged",
+   "note": "Broken 5 (top looks like a pound sign); the otherwise identical perm 8 has 1 in the bass here. Both are consonant."
+  },
+  {
+   "col": 2,
+   "perm": null,
+   "voice": null,
+   "pos": 4,
+   "reading": "Sm",
+   "alternatives": [
+    "Fs"
+   ],
+   "kind": "rhythm",
+   "note": "duple row 5 (0-based), 5th glyph: a black head with a bulge to the upper right, with no flag at the foot of the stem; read as a deformed Sm (the other columns have Sm)."
+  },
+  {
+   "col": 3,
+   "perm": null,
+   "voice": null,
+   "pos": 7,
+   "reading": "Sb",
+   "alternatives": [
+    "Mn"
+   ],
+   "kind": "rhythm",
+   "note": "tripleMinor row 1, 8th glyph: a lozenge with a short curved tail at the lower left (damage or stem stub); read as Sb like the other columns. There are also stray ink fragments under glyphs 6 and 9 (possibly broken stems), read Sb and SbD."
+  }
+ ],
+ "notes": "One table of 4 columns (Stropha I-IV), 10 permutations each, 9 syllables; no sub-columns. Tones header 'To.V.VI.VIII.X.XII.' is the same in all 4 columns (in col III the dot between VIII and X is printed low, like a comma). A vertical margin label at the left reads 'Forma Metri: Amant venena parricidae'. The rhythm table is headed 'Notae Metrometrae.' and has no Latin mensuration labels: 7 rows with no sign (duple), 3 rows under the sign 3/2 (tripleMajor) and 2 rows under the sign 3 over a 1-like glyph (tripleMinor). The rhythm blocks are identical in all 4 columns except duple row 4 (0-based): the first note is a black Sm in cols I-II and a white Mn in cols III-IV (checked at scale 4). Repeated permutations exactly as printed: col I perm 5 = perm 8; col III perm 2 = perm 3 and perm 4 = perm 5 (perm 8 differs from perms 2/3 only at C pos 6, 8 vs 1); col IV perm 0 = perm 5, perm 1 = perm 6, perm 2 = perm 7. Col II perms 1/5/8 differ only in B pos 7 (5/8/1). Col III perms 4 and 8 differ only in B pos 0 (5/1). Col I perm 0 C row 332887878 has a 7-6 suspension at pos 4 (8-8-7), which check.py accepts."
+}

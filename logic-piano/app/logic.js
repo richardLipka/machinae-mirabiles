@@ -95,10 +95,9 @@ export function describe(state, term) {
   // the other letters: try to read the rows as "common · (rest of each row)" with the rest minimised
   const free = TERMS.map((_, k) => k).filter(k => !common.some(c => c.k === k));
   const rest = minimise(rows.map(r => free.map(k => r.bits[k])), free);
-  const head = formatConj(common);
-  const simple = rest.length === 1 && rest[0].length === 0
-    ? head
-    : rest.map(r => head + formatConj(r)).join(" ·|· ");
+  // each alternative written in the order of the alphabet, as Jevons writes terms (AbC, not CAb)
+  const ordered = r => formatConj([...common, ...r].sort((x, y) => x.k - y.k));
+  const simple = rest.map(ordered).join(" ·|· ");
   return { term: formatConj(conj), rows: rows.map(r => r.index), full: full.join(" ·|· "), simple, empty: false };
 }
 

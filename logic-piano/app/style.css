@@ -83,7 +83,63 @@ main { display: grid; gap: 18px; margin-top: 14px; }
 .trace { min-height: 2.8em; margin: 8px 0 0; padding: 8px 12px; background: var(--paper-2); border-left: 3px solid var(--rubric); font-size: 15px; }
 .trace:empty::before { content: "—"; color: var(--ink-soft); }
 
+/* ---------------- the record above the machine (a strip of ruled paper) */
+.record-box { margin: 0 0 10px; padding: 6px 12px 8px; border-radius: 4px; overflow-x: auto;
+  background: #fffdf4; box-shadow: 0 0 0 1px var(--paper-3) inset; }
+.record { border-collapse: collapse; width: 100%; font-size: 15px; }
+.record th { text-align: left; font-size: 12px; font-weight: 400; font-style: italic; color: var(--ink-soft); padding: 0 8px 2px 0; }
+.record td { padding: 2px 12px 2px 0; vertical-align: baseline; white-space: nowrap; border-top: 1px solid #e7dcc0; }
+.record .n { color: var(--rubric); width: 1.8em; }
+.record .jev { font-size: 18px; white-space: nowrap; }
+.record .mod { font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", var(--f-body); }
+.record .eq { color: var(--ink-soft); }
+.record .from { font-size: 12.5px; color: var(--ink-soft); }
+.record .empty { color: var(--ink-soft); font-style: italic; font-size: 14px; white-space: normal; }
+.record tr.live td { color: var(--sepia); }
+.record .caret { color: var(--rubric); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------------- reading the face */
+.readbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 0; }
+.readbar .hint { margin: 0; flex: 1; min-width: 220px; }
+.readout { position: relative; margin: 10px 0 0; padding: 10px 16px 8px; background: #fffaf0; border: 1px solid var(--brass);
+  border-left: 4px solid var(--brass); border-radius: 4px; font-size: 15px; transition: opacity .2s; }
+.readout.stale { opacity: .45; }
+.readout h3 { margin: 0 2em 6px 0; font-size: 18px; }
+.readout h4 { margin: 12px 0 4px; font-size: 15.5px; }
+.readout p { margin: 6px 0; }
+.readout .close { position: absolute; right: 8px; top: 4px; font: inherit; font-size: 22px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--ink-soft); }
+.readout .close:hover { color: var(--rubric); }
+.readout .combos { letter-spacing: .03em; }
+.readout .mod, .concl .mod { font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", var(--f-body); }
+.readout .struck-by, .readout .rowread { margin: 4px 0; padding-left: 1.2em; }
+.readout .struck-by { list-style: none; padding-left: 0; }
+.readout .struck-by .num { display: inline-block; min-width: 1.6em; text-align: center; color: #fff; background: var(--rubric); border-radius: 3px; font-size: 13px; font-weight: 700; margin-right: 4px; }
+.readout .sum { background: var(--paper-2); padding: 6px 10px; border-radius: 3px; }
+.tscroll { overflow-x: auto; }
+.concl { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.concl th, .concl td { border-bottom: 1px solid var(--paper-3); padding: 4px 6px; text-align: left; vertical-align: top; }
+.concl th { font-size: 13px; color: var(--ink-soft); }
+.concl .jev { white-space: nowrap; font-size: 16px; }
+.concl .words { font-style: italic; color: var(--ink-soft); }
+.concl .src { white-space: nowrap; }
+.concl tr.new td { background: #f8edcc; }
+.concl tr.gone td { color: var(--rubric); }
+.concl .tag { display: inline-block; font-size: 11.5px; background: var(--rubric); color: #fff; border-radius: 3px; padding: 0 5px; }
+.readout .qbtn { font: inherit; font-size: 16px; background: none; border: 1px solid var(--paper-3); border-radius: 3px; cursor: pointer; min-width: 1.8em; color: var(--ink); }
+.readout .qbtn:hover { border-color: var(--brass); }
+
 /* ---------------- the face */
+.face-svg .ro-frame { fill: none; stroke: var(--brass-hi); stroke-width: 2.5; pointer-events: none; }
+.face-svg .ro-cell { fill: #f1c75a; opacity: .6; mix-blend-mode: multiply; pointer-events: none; }
+.face-svg .ro-mark { font-size: 13px; text-anchor: middle; font-weight: 700; }
+.face-svg .ro-mark.vis { fill: var(--brass-hi); font-size: 11px; }
+.face-svg .ro-mark.hid { fill: #c8a978; font-size: 22px; }
+.face-svg .ro-mark.struck { fill: #ff9f8a; }
+.face-svg .ro-row { font-size: 22px; text-anchor: middle; fill: var(--brass-hi); font-weight: 700; }
+.face-svg .ro-row.neg { font-style: italic; }
+.face-svg .ro-row.open { fill: #c8a978; font-weight: 400; }
+.face-svg .ro-head { font-size: 11px; text-anchor: middle; fill: var(--brass-hi); font-style: italic; opacity: .8; }
 .face-svg .cornice { fill: rgba(255, 220, 170, .08); }
 .face-svg .bezel { fill: #1a0804; stroke: var(--brass-lo); stroke-width: 2; }
 .face-svg .interior { fill: #120604; }
@@ -150,9 +206,6 @@ body.no-anim .slip, body.no-anim .mrod { transition: none; }
 .keys-table th, .reading th, .slate th { font-weight: 700; font-size: 13px; color: var(--ink-soft); }
 
 /* ---------------- premises and reading */
-.buffer { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; background: var(--paper-2); padding: 8px 12px; border-radius: 4px; }
-.buffer .lab { font-size: 13px; color: var(--ink-soft); font-style: italic; }
-.buffer output { font-size: 24px; letter-spacing: .04em; }
 .prop-form { display: flex; gap: 8px; margin: 10px 0 4px; }
 .prop-form input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 4px 8px; border: 1px solid var(--paper-3); background: #fffdf6; color: var(--ink); border-radius: 3px; }
 .prop-form.small input { font-size: 16px; }

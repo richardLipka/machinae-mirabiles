@@ -23,6 +23,12 @@ sbírky dobových strojů v tomto repozitáři; první je [Arca musarithmica](..
   * čtení obsluhy: zjednodušený popis každého termínu, volitelně se jmény termínů. Tento krok Jevons
     nechával na uživateli a Venn s Bradleym mu to vytýkali;
   * rozpoznání premis, které si odporují.
+* **Záznam a automatické odečítání:**
+  * nad strojem se zapisuje každá zahraná premisa, a to v Jevonsově zápisu i moderně (`A = AB` → `A → A ∧ B ≡ A → B`);
+  * tlačítko *Odečíst čelo* pod strojem dohraje rozehranou premisu a na čele zvýrazní viditelné sloupce;
+  * nad každý prázdný sloupec napíše číslo premisy, která ho vyřadila, a vpravo od štěrbin ukáže, co mají všechny viditelné sloupce společné;
+  * vysvětlí, co je vidět, a vypíše čtení termínů v dobovém i moderním zápisu a slovy, s premisami, ze kterých plynou; závěr, který neříká žádná premisa sama, označí jako nový;
+  * při dotazu čte čelo štěrbinu po štěrbině.
 * **Jevonsovy příklady:**
   * sylogismus i s dotazy;
   * sorites;

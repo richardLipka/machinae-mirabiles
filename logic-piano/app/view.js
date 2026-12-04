@@ -8,6 +8,8 @@ import { KEYS, pins } from "./machine.js";
 const IN = 40;                       // px per inch on the face
 const COL0 = 120, COLW = 48;         // centre of the first column, column pitch
 const SLIT0 = 112, SLITP = 2 * IN, SLITH = IN / 2;
+const WIN = { x: 96, y: 72, w: 768, h: 346 };   // the window in the case, behind the doors
+const SLITS = [0, 1, 2, 3].map(r => SLIT0 + r * SLITP);
 const cx = i => COL0 + i * COLW;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -21,8 +23,8 @@ const letterSpan = (ch, cls = "") => {
 
 export function faceSVG(L) {
   const W = 960, H = 610;
-  const slits = [0, 1, 2, 3].map(r => SLIT0 + r * SLITP);
-  const winX = 96, winY = 72, winW = 768, winH = 346;
+  const slits = SLITS;
+  const { x: winX, y: winY, w: winW, h: winH } = WIN;
   // door: a mahogany panel with four slits cut through (even-odd path)
   const door = `M${winX} ${winY}h${winW}v${winH}h${-winW}z ` +
     slits.map(y => `M${winX + 8} ${y}h${winW - 16}v${SLITH}h${-(winW - 16)}z`).join(" ");
@@ -81,8 +83,32 @@ export function faceSVG(L) {
   <text x="${(mid(11) + mid(19)) / 2}" y="456" class="side-lab">${esc(L("PŘÍSUDEK", "PREDICATE"))}</text>
   <line x1="${keyX(1)}" x2="${keyX(9) + 40}" y1="461" y2="461" class="side-rule"/>
   <line x1="${keyX(11)}" x2="${keyX(19) + 40}" y1="461" y2="461" class="side-rule"/>
+  <g id="read-ov" class="read-ov" aria-hidden="true"></g>
   ${keys}
 </svg>`;
+}
+
+// The automatic reading of the face (reading.js readFace): a frame round every column that shows letters,
+// a mark above every column (▼ shows, · hidden by a query, the number of the premise that struck it out),
+// the cells of a slit where every visible column has the same letter, and that letter right of the window.
+export function faceReadSVG(r, struckBy, L) {
+  if (!r || r.mode === "open") return "";
+  const top = WIN.y - 16, right = WIN.x + WIN.w + 40;
+  const frames = r.visible.map(i => `<rect class="ro-frame" x="${cx(i) - 21}" y="${WIN.y + 3}" width="42" height="${WIN.h - 6}" rx="4"/>`).join("");
+  const marks = COMBINATIONS.map((_, i) => {
+    if (r.visible.includes(i)) return `<text class="ro-mark vis" x="${cx(i)}" y="${top}">▼</text>`;
+    if (r.hidden.includes(i)) return `<text class="ro-mark hid" x="${cx(i)}" y="${top}">·</text>`;
+    const n = struckBy[i];
+    return `<text class="ro-mark struck" x="${cx(i)}" y="${top}">${n == null ? "×" : n + 1}</text>`;
+  }).join("");
+  const cells = r.rows.map((v, row) => (v ? r.visible.map(i =>
+    `<rect class="ro-cell" x="${cx(i) - 16}" y="${SLITS[row] + 1}" width="32" height="${SLITH - 2}"/>`).join("") : "")).join("");
+  const verdict = r.rows.map((v, row) => {
+    const y = SLITS[row] + 16;
+    if (v) return `<text class="ro-row ${v === v.toLowerCase() ? "neg" : ""}" x="${right}" y="${y}">${v}</text>`;
+    return r.mode === "query" && r.visible.length ? `<text class="ro-row open" x="${right}" y="${y}">?</text>` : "";
+  }).join("");
+  return `${frames}${cells}${marks}${verdict}<text class="ro-head" x="${right}" y="${top}">${esc(L("společné", "shared"))}</text>`;
 }
 
 // ---- the section (plate XXXII fig. 1) --------------------------------------------------------------

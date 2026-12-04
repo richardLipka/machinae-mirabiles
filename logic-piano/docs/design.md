@@ -26,6 +26,19 @@ keeps its place (`docs/mockup`) and its URL; GitHub Pages publishes the Arca at 
 4. **Lectio** (reading) — query keys for each term (they play the subject keys, the face shows the description,
    Full Stop restores it); the operator's reading of every term (what the machine leaves to the user, §52),
    in letters and with the names; the check that no letter has vanished (inconsistent premises).
+   *The record and the automatic reading* (`reading.js`) belong to the machine panel.
+   * Above the face, every premise is listed as played, in Jevons's notation and as `subject → predicate`
+     in modern notation, with a simplified equivalent.
+   * Below it, *Read the face* frames the columns in position 1. It marks above each column ▼ (shows),
+     · (hidden by a query) or the number of the premise that struck it out (position 4). It writes right of
+     each slit the letter that every visible column shares.
+   * The panel below explains what this means: the face at rest, a query (§42), or a premise half played,
+     which it first ends with Full Stop.
+   * Each term worth reading is listed, with the smallest set of premises it follows from: the premises'
+     faces are played one by one and intersected. A term is worth reading when something under it is
+     struck and its term is not free.
+   * A conclusion that needs more than one premise is the machine's inference and is marked as a new
+     conclusion.
 5. **Tabula logica** — the logical slate: the sixteen combinations, their position and which premise struck
    each out. It is the same method on paper (Pure Logic 1864).
 6. **Exempla** — Jevons's own worked examples with their key sequences and page references.

@@ -23,6 +23,16 @@ repository; the first one is the [Arca musarithmica](../arca-musarithmica/README
   * The operator's reading of every term, simplified, with optional names for the terms. This is the step
     Jevons left to the user and Venn and Bradley criticised.
   * Detection of contradictory premises.
+* **The record and the automatic reading.**
+  * Above the machine, every premise played is written in Jevons's notation and in modern notation
+    (`A = AB` → `A → A ∧ B ≡ A → B`).
+  * The *Read the face* button below the machine finishes a premise being played and frames the columns
+    that show letters.
+  * It writes over each blank column the number of the premise that struck it out, and right of the slits
+    what all the visible columns share.
+  * It explains what is visible and lists the reading of each term: in Jevons's and modern notation, in
+    words, and with the premises it rests on. A conclusion that no premise states alone is marked as new.
+  * During a query it reads the face slit by slit.
 * **Jevons's own examples.** The syllogism and its queries, the sorites, disjunctive predicate and subject,
   identity (played twice, §50), contradiction, and Boole's problem from the *Laws of Thought*. Each is checked
   against the results he printed.

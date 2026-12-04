@@ -41,7 +41,16 @@
         </select>
       </label>
     </div>
+    <div class="record-box">
+      <table class="record" id="record" aria-live="polite"></table>
+    </div>
     <div class="svg-scroll"><div id="face" class="face"></div></div>
+    <div class="readbar">
+      <button class="btn" type="button" id="read-btn" data-cs="Odečíst čelo" data-en="Read the face">Odečíst čelo</button>
+      <span class="hint" data-cs="Dohraje rozehranou premisu (Full Stop), zvýrazní, co je ve štěrbinách vidět, a vysvětlí, co to znamená. Čtení pak běží dál s každou klávesou a dotazem."
+            data-en="Finishes a premise being played (Full Stop), highlights what shows in the slits and explains what it means. The reading then follows every key and query.">Odečíst čelo.</span>
+    </div>
+    <div class="readout" id="readout" hidden aria-live="polite"></div>
     <p class="caption" data-cs="Čelo stroje: šestnáct sloupců je šestnáct kombinací čtyř termínů (velké písmeno = termín, malé kurzivou = jeho zápor). Čtyři štěrbiny ve dvířkách ukazují písmena na lištách. Vyřazená kombinace se neztmaví — její tyč sjede o půl palce a ve štěrbinách je prázdný papír (Phil. Trans. 1870, tab. XXXIII, obr. 5). Klávesy: vlevo podmět (zrcadlově, A u kopuly), uprostřed kopula „Is“, vpravo přísudek; Or = „nebo“, Full Stop = konec premisy, Finis = vymazat vše."
        data-en="The face: the sixteen columns are the sixteen combinations of four terms (capital = the term, small italic = its negative). Four slits in the door show the letters on the slips. A rejected combination is not dimmed: its rod slides half an inch and the slits show blank paper (Phil. Trans. 1870, pl. XXXIII, fig. 5). Keys: subject on the left (mirrored, A next to the copula), the copula “Is” in the middle, predicate on the right; Or = “or”, Full Stop = end of the premise, Finis = clear everything.">Čelo stroje.</p>
     <p class="trace" id="trace" aria-live="polite"></p>
@@ -51,7 +60,6 @@
     <!-- II. PROPOSITIO -->
     <section class="panel" aria-labelledby="h-prop">
       <h2 id="h-prop"><span class="num">II.</span> <span data-cs="Zadání premis" data-en="Entering premises">Zadání premis</span></h2>
-      <div class="buffer" aria-live="polite"><span class="lab" data-cs="Právě hraná premisa" data-en="Premise being played">Právě hraná premisa</span><output id="buffer">—</output></div>
       <form id="prop-form" class="prop-form" autocomplete="off">
         <input id="prop" type="text" spellcheck="false" placeholder="A = AB ·|· AC" aria-label="Premisa / Premise">
         <button class="btn" type="submit" data-cs="Zahrát" data-en="Play">Zahrát</button>

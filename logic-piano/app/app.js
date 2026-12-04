@@ -1,8 +1,11 @@
 import {
   COMBINATIONS, TERMS, parseProposition, parseConjunction, describe, vanished, formatConj,
 } from "./logic.js";
-import { KEY, press, neutral, keysForEquation, queryKeys, converseNeeded } from "./machine.js";
-import { faceSVG, mechSVG, faceOffset, mechOffset, leversOf } from "./view.js";
+import { KEY, press, pressAll, neutral, keysForEquation, queryKeys, converseNeeded } from "./machine.js";
+import { faceSVG, faceReadSVG, mechSVG, faceOffset, mechOffset, leversOf } from "./view.js";
+import {
+  modern, readFace, readings, consequent, sameUnder, support, freeTerm, litM, conjM, notM, factor, factorM,
+} from "./reading.js";
 import { EXAMPLES } from "./data/examples.js";
 
 const $ = s => document.querySelector(s);
@@ -18,6 +21,7 @@ const state = {
   queue: [], playing: false,
   struckBy: COMBINATIONS.map(() => null),
   names: ["", "", "", ""],
+  readOn: false,           // the automatic reading of the face is shown (and follows every key)
 };
 const L = (cs, en) => (state.lang === "cs" ? cs : en);
 
@@ -90,7 +94,7 @@ function enqueue(keys, byHand = false, label = null) {
 
 function step() {
   const next = state.queue.shift();
-  if (!next) { state.playing = false; document.body.classList.remove("playing"); return; }
+  if (!next) { state.playing = false; document.body.classList.remove("playing"); renderReadout(); return; }
   state.playing = true; document.body.classList.add("playing");
   state.label = next.label;
   doKey(next.k);
@@ -134,7 +138,7 @@ function record(keyId, moves) {
       const struck = moves.filter(([, , to]) => to === 4).map(([i]) => i);
       const n = state.premises.length;
       struck.forEach(i => { state.struckBy[i] = n; });
-      state.premises.push({ text, label: state.label, keys: b.keys, struck: struck.map(i => COMBINATIONS[i].label) });
+      state.premises.push({ text, label: state.label, keys: b.keys, subj: b.subj, pred: b.pred, struck: struck.map(i => COMBINATIONS[i].label) });
     }
     state.buffer = null;
   }
@@ -171,16 +175,37 @@ function explain(keyId, moves) {
 
 // ---------------------------------------------------------------- panels
 function renderAll() {
-  renderBuffer(); renderPremises(); renderReading(); renderSlate(); renderQueryStatus();
+  renderRecord(); renderPremises(); renderReading(); renderSlate(); renderQueryStatus(); renderReadout();
 }
 
-function renderBuffer() {
-  $("#buffer").textContent = state.buffer ? (bufferText(state.buffer) || "…") : "—";
+// ---------------------------------------------------------------- the record above the machine
+// Every premise played, as Jevons wrote it and in modern notation; the premise or query being played last.
+const isQuery = b => !b.copula && !b.pred.some(c => c.length);
+// the typed proposition, when it differs from what was played (a converted identity), not just by "is"/"="
+const norm = t => t.replace(/\s(?:is|je)\s|→/gi, " = ").replace(/\s+/g, " ").trim();
+const fromLabel = p => p.label && norm(p.label) !== norm(p.text);
+const modernHTML = m => `${esc(m.raw)}${m.simple ? ` <span class="eq">≡ ${esc(m.simple)}</span>` : ""}`;
+function renderRecord() {
+  const head = `<tr><th></th><th>${L("Jevons (1870)", "Jevons (1870)")}</th><th>${L("moderní zápis", "modern notation")}</th></tr>`;
+  const rows = state.premises.map((p, n) => `<tr><td class="n">${n + 1}.</td>
+    <td class="jev">${jevText(p.text)}${fromLabel(p) ? ` <span class="from">${esc(L("z", "from"))} ${jevText(p.label)}</span>` : ""}</td>
+    <td class="mod">${modernHTML(modern(p.subj, p.pred))}</td></tr>`);
+  const b = state.buffer;
+  if (b) {
+    const subj = sideText(b.subj);
+    rows.push(isQuery(b)
+      ? `<tr class="live"><td class="n">?</td><td class="jev">${jevText(subj || "…")} <span class="from">${L("dotaz", "query")}</span></td>
+          <td class="mod">${esc(L("dotaz", "query"))}: ${esc(b.subj.filter(c => c.length).map(conjM).join(" ∨ ") || "…")}</td></tr>`
+      : `<tr class="live"><td class="n">${state.premises.length + 1}.</td><td class="jev">${jevText(bufferText(b))}<span class="caret">▌</span></td>
+          <td class="mod">${esc(modern(b.subj, b.pred).raw)}</td></tr>`);
+  }
+  $("#record").innerHTML = head + (rows.length ? rows.join("")
+    : `<tr><td></td><td colspan="2" class="empty">${L("Záznam je prázdný: zahrajte premisu na klávesách, zadejte ji v panelu II nebo zvolte příklad.", "The record is empty: play a premise on the keys, type it in panel II or pick an example.")}</td></tr>`);
 }
 
 function renderPremises() {
   $("#premises").innerHTML = state.premises.length
-    ? state.premises.map((p, n) => `<li><span class="jev">${esc(p.text)}</span>${p.label && p.label !== p.text ? ` <span class="from">(${esc(L("z", "from"))} ${esc(p.label)})</span>` : ""}
+    ? state.premises.map((p, n) => `<li><span class="jev">${esc(p.text)}</span>${fromLabel(p) ? ` <span class="from">(${esc(L("z", "from"))} ${esc(p.label)})</span>` : ""}
         <span class="struck">${p.struck.length ? `${L("škrtá", "strikes out")}: ${p.struck.map(jev).join(", ")}` : L("nic neškrtá", "strikes out nothing")}</span></li>`).join("")
     : `<li class="empty">${L("Zatím žádné. Hrajte na klávesy, zadejte premisu nebo zvolte příklad.", "None yet. Play the keys, type a premise or pick an example.")}</li>`;
 }
@@ -238,6 +263,134 @@ function renderQueryStatus() {
   $("#q-status").innerHTML = inQuery
     ? L(`Dotaz ${jev(sideText(state.buffer.subj))}: na čele zůstal jeho popis. <b>Full Stop</b> čelo obnoví.`, `Query ${jev(sideText(state.buffer.subj))}: the face shows its description. <b>Full Stop</b> restores the face.`)
     : "";
+}
+
+// ---------------------------------------------------------------- reading the face automatically
+// What the operator did by eye: which columns show letters, what they share, what follows and from which
+// premises. Shown below the machine, drawn over the face, and kept up to date while it is switched on.
+const nameOf = l => {
+  const k = TERMS.indexOf(l.toUpperCase());
+  const n = state.names[k] || l.toUpperCase();
+  return l === l.toUpperCase() ? n : L(`ne-${n}`, `not-${n}`);
+};
+const conjWords = c => c.map(nameOf).join(L(" a ", " and "));
+function sayWords(term, cons) {
+  const subj = [...term].map(nameOf).join(L(" a ", " and "));
+  if (!cons.length) return L(`nic není ${subj}`, `nothing is ${subj}`);
+  const { common, alts } = factor(cons);
+  const many = alts.length > 1 && alts.some(a => a.length > 1);
+  const tail = alts.map(a => (many && a.length > 1 ? `(${conjWords(a)})` : conjWords(a))).join(L(" nebo ", " or "));
+  const what = !common.length ? tail
+    : !tail ? conjWords(common)
+      : `${conjWords(common)} ${L("a zároveň", "and also")} ${alts.length > 1 ? `(${tail})` : tail}`;
+  return L(`co je ${subj}, je ${what}`, `whatever is ${subj} is ${what}`);
+}
+const modernTerm = (term, cons) => (cons.length ? `${conjM([...term])} → ${factorM(cons)}` : notM([[...term]]));
+const listCombos = idx => idx.map(i => jev(COMBINATIONS[i].label)).join(", ");
+const settledNow = () => state.pos.map(p => p !== 4);
+const premiseFaces = () => state.premises.map(p => pressAll(p.keys).map(q => q !== 4));
+const splitDesc = d => d.simple.split(" ·|· ").map(c => [...c]);
+const jevDesc = d => d.simple.split(" ·|· ").map(jev).join(" ·|· ");
+
+function renderReadout() {
+  const box = $("#readout"), ov = document.getElementById("read-ov");
+  if (!state.readOn) { box.hidden = true; if (ov) ov.innerHTML = ""; return; }
+  box.hidden = false;
+  if (state.playing) { if (ov) ov.innerHTML = ""; box.classList.add("stale"); return; }
+  box.classList.remove("stale");
+  const r = readFace(state.pos, state.buffer);
+  if (ov) ov.innerHTML = faceReadSVG(r, state.struckBy, L);
+  const hide = L("Skrýt čtení", "Hide the reading");
+  box.innerHTML = `<button type="button" class="close" id="read-close" title="${hide}" aria-label="${hide}">×</button>`
+    + (r.mode === "open" ? readOpen() : r.mode === "query" ? readQuery(r) : readWhole(r));
+  $("#read-close").onclick = () => { state.readOn = false; renderReadout(); };
+  $$("#readout [data-q]").forEach(b => b.onclick = () => query(b.dataset.q));
+  $$("#readout [data-stop]").forEach(b => b.onclick = () => enqueue(["stop"]));
+}
+
+function readOpen() {
+  const p = jevText(bufferText(state.buffer) || "…");
+  return `<h3>${L("Premisa se právě hraje", "A premise is being played")}</h3>
+    <p>${L(`Na klávesách je rozehraná premisa <b>${p}</b>. Tyče v polohách 2 a 3 jsou dočasně mimo štěrbiny, takže čelo teď neukazuje výsledek.`,
+    `A premise is half played on the keys: <b>${p}</b>. The rods in positions 2 and 3 are out of the slits for the moment, so the face shows no result now.`)}</p>
+    <p><button type="button" class="btn sm" data-stop>Full Stop</button> ${L("premisu ukončí; čtení se pak obnoví samo.", "ends the premise; the reading then comes back by itself.")}</p>`;
+}
+
+function readWhole(r) {
+  const settled = settledNow();
+  const n = r.visible.length, m = r.struck.length;
+  let h = `<h3>${L("Co je vidět na čele", "What the face shows")}</h3>`;
+  h += `<p>${L(`Písmena ukazuje <b>${n} z 16</b> sloupců (orámované, ▼): `, `<b>${n} of 16</b> columns show letters (framed, ▼): `)}<span class="combos">${listCombos(r.visible)}</span>. ${L(
+    "Každý z nich je jeden druh věcí — kombinace čtyř termínů —, který premisy připouštějí.",
+    "Each of them is one kind of thing — a combination of the four terms — that the premises allow.")}</p>`;
+  if (m) {
+    const by = new Map();
+    r.struck.forEach(i => { const k = state.struckBy[i]; if (!by.has(k)) by.set(k, []); by.get(k).push(i); });
+    h += `<p>${L(`<b>${m}</b> sloupců je prázdných: tyto kombinace premisy vylučují. Číslo nad sloupcem říká, která premisa ho vyřadila:`,
+      `<b>${m}</b> columns are blank: the premises exclude these combinations. The number above a column tells which premise struck it out:`)}</p><ul class="struck-by">`
+      + [...by].sort((a, b) => (a[0] ?? 99) - (b[0] ?? 99)).map(([k, idx]) => `<li><span class="num">${k == null ? "×" : k + 1}</span> ${
+        k != null && state.premises[k] ? jevText(state.premises[k].text) : L("bez premisy", "no premise")}: ${listCombos(idx)}</li>`).join("") + `</ul>`;
+  } else {
+    h += `<p>${L("Žádný sloupec není prázdný: premisy zatím nic nevylučují, možná je každá kombinace.", "No column is blank: the premises exclude nothing yet, every combination is possible.")}</p>`;
+  }
+  const gone = vanished(settled);
+  if (gone.length) h += `<p class="warn">${L(
+    `Písmeno ${gone.map(jev).join(", ")} nezůstalo v žádném sloupci (vpravo u štěrbiny je jen jeho protějšek): premisy si odporují, nebo takový termín vylučují (Principles 1877, s. 111).`,
+    `The letter ${gone.map(jev).join(", ")} is left in no column (right of the slit only its contrary): the premises contradict each other or exclude such a term (Principles 1877, p. 111).`)}</p>`;
+  const rs = readings(settled);
+  const faces = premiseFaces();
+  h += `<h4>${L("Co z toho plyne — čtení termínů (§42)", "What follows — reading the terms (§42)")}</h4>`;
+  if (!rs.length) h += `<p class="hint">${L("Premisy zatím žádný termín neomezují.", "The premises do not restrict any term yet.")}</p>`;
+  else {
+    h += `<div class="tscroll"><table class="concl"><tr><th>Jevons</th><th>${L("moderně", "modern")}</th><th>${L("slovy", "in words")}</th><th>${L("z premis", "from premises")}</th></tr>`
+      + rs.map(({ letter }) => {
+        const d = describe(settled, letter);
+        const cons = d.empty ? [] : consequent(letter, splitDesc(d));
+        const sup = support(faces, sameUnder(settled, letter));
+        const isNew = sup && sup.length > 1;
+        return `<tr class="${isNew ? "new" : ""}${d.empty ? " gone" : ""}"><td class="jev"><button type="button" class="qbtn" data-q="${letter}" title="${L("dotaz", "query")} ${letter}">${jev(letter)}</button> = ${d.empty ? "0" : jevDesc(d)}</td>
+          <td class="mod">${esc(cons ? modernTerm(letter, cons) : litM(letter))}</td>
+          <td class="words">${esc(cons ? sayWords(letter, cons) : "")}</td>
+          <td class="src">${sup ? sup.map(j => j + 1).join(", ") : "—"}${isNew ? ` <span class="tag">${L("nový závěr", "new conclusion")}</span>` : ""}</td></tr>`;
+      }).join("") + `</table></div>`;
+    h += `<p class="hint small">${L(
+      "„Nový závěr“ neříká žádná premisa sama: plyne teprve z jejich spojení — to je inference, kterou stroj provedl. „0“ = takový termín nemůže existovat. Písmeno v prvním sloupci položí na stroji dotaz.",
+      "A “new conclusion” is said by no premise alone: it follows only from them together — this is the inference the machine has made. “0” = no such term can exist. The letter in the first column puts the query on the machine.")}</p>`;
+  }
+  const free = TERMS.filter((T, k) => freeTerm(settled, k));
+  if (free.length && free.length < 4 && m) h += `<p class="hint small">${L(
+    `O ${free.length > 1 ? "termínech" : "termínu"} ${free.join(", ")} premisy nic neříkají (ke každému sloupci s ním je vidět i týž sloupec s jeho záporem), proto v tabulce chybí.`,
+    `The premises say nothing of ${free.join(", ")} (every column with it has the same column with its negative beside it on the face), so it is not in the table.`)}</p>`;
+  return h;
+}
+
+function readQuery(r) {
+  const settled = settledNow();
+  const q = r.query.join("");
+  let h = `<h3>${L(`Dotaz ${jev(q)} — co je vidět`, `Query ${jev(q)} — what the face shows`)}</h3>`;
+  h += `<p>${L(`Klávesa podmětu ${jev(q)} odsunula do polohy 2 všechny tyče, které ${jev(q)} nemají (nad sloupcem ·). Na čele zůstaly jen kombinace s ${jev(q)}, které premisy připouštějí`,
+    `The subject key ${jev(q)} sent every rod without ${jev(q)} to position 2 (· above the column). The face keeps only the combinations with ${jev(q)} that the premises allow`)}: ${r.visible.length ? `<span class="combos">${listCombos(r.visible)}</span>` : "—"}.</p>`;
+  if (!r.visible.length) {
+    h += `<p class="warn">${L(`Pod ${jev(q)} nezůstal žádný sloupec: podle premis nic takového nemůže existovat (${jev(q)} = 0).`, `No column is left under ${jev(q)}: by the premises there can be no such thing (${jev(q)} = 0).`)}</p>`;
+  } else {
+    h += `<p>${L("Čtěte štěrbinu po štěrbině; vpravo od okna je, co mají všechny viditelné sloupce společné:", "Read slit by slit; right of the window is what all the visible columns share:")}</p><ul class="rowread">`
+      + TERMS.map((T, k) => {
+        const v = r.rows[k];
+        if (r.query.some(l => l.toUpperCase() === T)) return `<li><b>${jev(v)}</b> — ${L("klávesa dotazu", "the query key")}</li>`;
+        if (v) return `<li><b>${jev(v)}</b> — ${L(`ve všech viditelných sloupcích ${jev(v)}`, `${jev(v)} in every visible column`)}: ${esc(sayWords(q, [[v]]))} <span class="mod">(${esc(`${conjM([...q])} → ${litM(v)}`)})</span></li>`;
+        return `<li><b>?</b> — ${L(`jednou ${T}, jindy ${jev(T.toLowerCase())}: o ${T} u ${jev(q)} tento řádek sám nic neříká`, `${T} in some, ${jev(T.toLowerCase())} in others: this slit alone says nothing of ${T} for ${jev(q)}`)}</li>`;
+      }).join("") + `</ul>`;
+    const d = describe(settled, q);
+    const cons = consequent(q, splitDesc(d));
+    h += `<p class="sum">${L("Popis", "Description")}: <b>${jev(q)} = ${jevDesc(d)}</b>`
+      + (cons ? ` · <span class="mod">${esc(modernTerm(q, cons))}</span> · <i>${esc(sayWords(q, cons))}</i>`
+        : ` · ${L(`o ${jev(q)} z premis nic dalšího neplyne`, `nothing more follows of ${jev(q)} from the premises`)}`) + `</p>`;
+    if (cons && cons.length > 1) h += `<p class="hint small">${L(
+      "Kde se viditelné sloupce liší, dává čtení alternativy ·|· (nebo): sloupce se seskupí podle toho, co mají společné.",
+      "Where the visible columns differ, the reading gives alternatives ·|· (or): the columns group by what they share.")}</p>`;
+  }
+  h += `<p><button type="button" class="btn sm" data-stop>Full Stop</button> ${L("vrátí skryté sloupce (§42).", "brings the hidden columns back (§42).")}</p>`;
+  return h;
 }
 
 function query(text) {
@@ -347,6 +500,14 @@ function init() {
   });
   $("#q-form").onsubmit = e => { e.preventDefault(); const t = $("#q").value.trim(); if (t) query(t); };
   $("#restore").onclick = () => enqueue(["stop"]);
+  $("#read-btn").onclick = () => {
+    state.readOn = true;
+    const b = state.buffer;
+    // "run the computation": a premise left open is finished with Full Stop first (§41); a query stays
+    if (b && !state.playing && (b.copula || b.pred.some(c => c.length))) enqueue(["stop"]);
+    else renderReadout();
+    $("#readout").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
   renderQueryButtons(); renderExamples(); renderNames(); renderFontes();
   applyLang();
   renderMachines("logic-piano", "../");

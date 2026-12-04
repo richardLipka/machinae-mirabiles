@@ -12,6 +12,7 @@ import { renderModern } from "./modern.js";
 import { composeFloridus, floridAvailable, floridColumn, floridTones, getFloridPerm, METRA_FLORIDA } from "./florid.js";
 import { FLORIDI } from "./data/florid.js";
 import { EXEMPLA as PRAESETS } from "./data/exempla.js";
+import { qm, initHelp } from "./help.js";
 
 const $ = id => document.getElementById(id);
 const RODS = [
@@ -240,8 +241,8 @@ function legalTones() {
 function renderTones() {
   const legal = legalTones();
   let h = "<thead><tr><th></th>" + TONES.map(t =>
-    `<th class="${t.n === state.tone ? "sel" : ""}${legal.includes(t.n) ? "" : " ill"}" data-t="${t.n}" title="${t.name} — ${t.la}" style="cursor:${legal.includes(t.n) ? "pointer" : "default"}">${ROMAN[t.n - 1]}</th>`).join("") + "</tr></thead><tbody>";
-  h += `<tr class="sys"><th></th>` + TONES.map(t => `<td class="${t.n === state.tone ? "sel" : ""}" title="${t.system}">${t.system === "mollis" ? "♭" : "♮"}</td>`).join("") + "</tr>";
+    `<th class="${t.n === state.tone ? "sel" : ""}${legal.includes(t.n) ? "" : " ill"}" data-t="${t.n}" title="Tonus ${ROMAN[t.n - 1]} · ${t.name} — ${t.la} (${t[state.lang]})${legal.includes(t.n) ? L(" — klepnutím zvolíš", " — click to choose") : L(" — tyč jej nepovoluje", " — not allowed by the rod")}" style="cursor:${legal.includes(t.n) ? "pointer" : "default"}">${ROMAN[t.n - 1]}</th>`).join("") + "</tr></thead><tbody>";
+  h += `<tr class="sys"><th></th>` + TONES.map(t => `<td class="${t.n === state.tone ? "sel" : ""}" title="${t.system === "mollis" ? L("mollis — s bé v předznamenání", "mollis — with a flat in the signature") : L("durus — bez předznamenání", "durus — no signature")}">${t.system === "mollis" ? "♭" : "♮"}</td>`).join("") + "</tr>";
   for (let d = 1; d <= 8; d++) {
     h += `<tr><th>${d}</th>` + TONES.map(t => {
       const name = t.scale[(d - 1) % 7];
@@ -272,7 +273,7 @@ function renderRack() {
   $("syntagma-tag").textContent = florid() ? "Syntagma II · Floridus" : "Syntagma I · Simplex";
   $("rack").innerHTML = rods.map(([n, lab, shown]) => {
     const on = rodExists(n);
-    return `<div class="rod${n === pinax ? " pulled" : ""}${on ? "" : " off"}" tabindex="${on ? 0 : -1}" role="option" aria-selected="${n === pinax}" data-n="${n}" title="${on ? "" : L("v další fázi", "later phase")}"><span class="lab">${lab}</span><span class="rn">${shown}</span></div>`;
+    return `<div class="rod${n === pinax ? " pulled" : ""}${on ? "" : " off"}" tabindex="${on ? 0 : -1}" role="option" aria-selected="${n === pinax}" data-n="${n}" title="${on ? `Pinax ${shown}${florid() ? " floridus" : ""} — ${lab}. ${L("Klepnutím tyč vytáhneš a prohlédneš si její tabulky.", "Click to pull the rod out and see its tables.")}` : L("v další fázi", "later phase")}"><span class="lab">${lab}</span><span class="rn">${shown}</span></div>`;
   }).join("");
   $("rack").querySelectorAll(".rod").forEach(r => {
     const go = () => {
@@ -314,11 +315,11 @@ function renderPinax() {
   const prose = pinax === "I" || pinax === "II";
   const ph = S.phrases.find(p => p.index === state.active);
   const cur = ph && ph.pinax === pinax && ph.col === col;
-  let h = `<h3>Pinax <span class="r">${pinax}</span> — <i style="font-family:var(--f-body);letter-spacing:0;font-size:14px">${info.la}</i> <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">(MU II, p. ${info.page})</span></h3>`;
+  let h = `<h3>${qm("pinax")} Pinax <span class="r">${pinax}</span> — <i style="font-family:var(--f-body);letter-spacing:0;font-size:14px">${info.la}</i> <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">(MU II, p. ${info.page})</span></h3>`;
   h += `<div class="bar"><div class="cols">` + PINAKES[pinax].map((c, i) =>
-    `<button type="button" class="colbtn${i === col ? " sel" : ""}${ph && ph.pinax === pinax && ph.col === i ? " cur" : ""}" data-col="${i}">${prose ? "Col." : "Stropha"} ${ROMAN[i]} (${c.syllables})</button>`).join("") +
-    `</div><span class="sp"></span><button type="button" class="btn sm${state.scan ? " on" : ""}" id="scanbtn" title="${L("Výřez z tisku 1650 (e-rara, IIIF)", "Crop from the 1650 print (e-rara, IIIF)")}">Originale</button></div>`;
-  h += `<p class="browse-note">${cur
+    `<button type="button" class="colbtn${i === col ? " sel" : ""}${ph && ph.pinax === pinax && ph.col === i ? " cur" : ""}" data-col="${i}" title="${prose ? L(`Columna — sloupec pro frázi o ${c.syllables} slabikách`, `Columna — the column for a phrase of ${c.syllables} syllables`) : L(`Stropha ${ROMAN[i]} — sloupec pro ${i + 1}. verš sloky (${c.syllables} slabik)`, `Stropha ${ROMAN[i]} — the column for line ${i + 1} of the strophe (${c.syllables} syllables)`)}">${prose ? "Col." : "Stropha"} ${ROMAN[i]} (${c.syllables})</button>`).join("") +
+    `</div><span class="sp"></span><button type="button" class="btn sm${state.scan ? " on" : ""}" id="scanbtn" title="${L("Originale — výřez téhož sloupce z tisku 1650 (e-rara, volné dílo); klepnutím na obrázek celá strana", "Originale — a crop of this column from the 1650 print (e-rara, public domain); click the image for the whole page")}">Originale</button></div>`;
+  h += `<p class="browse-note">${qm("permutatio")} ${cur
     ? L(`Fráze „${esc(phraseText(ph))}“: klepnutím na permutaci nebo rytmus volíš rukou (manu); <b>Sors nova</b> vrátí los.`,
       `Phrase “${esc(phraseText(ph))}”: click a permutation or rhythm to choose by hand (manu); <b>Sors nova</b> returns to lots.`)
     : L("Prohlížíš sloupec mimo zvolenou frázi — volba rukou platí jen pro její sloupec.", "Browsing a column outside the chosen phrase — hand choice works only in its own column.")}
@@ -330,7 +331,7 @@ function renderPinax() {
     const diss = new Set(checkPerm(shown).map(x => x.pos));
     const sel = cur && ph.v === v;
     const bad = isCorrupt(pinax, col, v);
-    return `<div class="perm${sel ? " sel" : ""}${cur ? " pick" : ""}${bad ? " corrupt" : ""}" data-v="${v}">${errata.length ? `<span class="flag" title="errata">err.</span>` : ""}${bad ? `<span class="flag" title="${L("Tisk porušen (bas z jiné permutace) — vynecháno z losu u opravených tabulek", "Print corrupt (bass from another permutation) — left out of the lot in the emended tables")}">corr.</span>` : ""}<div class="pn">Permutatio ${v}</div><table>` +
+    return `<div class="perm${sel ? " sel" : ""}${cur ? " pick" : ""}${bad ? " corrupt" : ""}" data-v="${v}"${cur ? ` title="${L(`Permutatio ${v} — klepnutím ji zvolíš pro tuto frázi`, `Permutatio ${v} — click to choose it for this phrase`)}"` : ""}>${errata.length ? `<span class="flag" title="errata">err.</span>` : ""}${bad ? `<span class="flag" title="${L("Tisk porušen (bas z jiné permutace) — vynecháno z losu u opravených tabulek", "Print corrupt (bass from another permutation) — left out of the lot in the emended tables")}">corr.</span>` : ""}<div class="pn">Permutatio ${v}</div><table>` +
       shown.map((row, vi) => `<tr><td class="v">${VOICES[vi]}</td>` + row.map((d, pos) => {
         const e = errata.find(x => x.voice === VOICES[vi] && x.pos === pos);
         const t = e ? ` title="${L("tisk", "print")} ${e.print} → ${L("oprava", "emend.")} ${e.emend}"` : "";
@@ -340,7 +341,7 @@ function renderPinax() {
   h += `<div class="rperms"><span class="pn" style="font-family:var(--f-caps);color:var(--rubric)">${MENSURAE[S.mensura].sign}</span>` + (C.rperms[S.mensura] ?? []).map((_, i) => {
     const R = getRperm(pinax, col, S.mensura, i, state.emend), vals = parseRperm(R.text), w = vals.length * 22 + 8;
     const tt = R.errata.length ? `${L("tisk", "print")}: ${R.print} → ${L("oprava", "emend.")}: ${R.errata[0].emend}` : R.text;
-    return `<div class="rperm${cur && ph.r === i ? " sel" : ""}${cur ? " pick" : ""}${R.errata.length ? " err" : ""}" data-r="${i}" title="${tt}">${R.errata.length ? `<span class="flag" title="errata">err.</span>` : ""}<span class="pn">R ${i}</span><svg width="${w}" height="34" style="color:var(--ink)">` +
+    return `<div class="rperm${cur && ph.r === i ? " sel" : ""}${cur ? " pick" : ""}${R.errata.length ? " err" : ""}" data-r="${i}" title="${L("Rytmus", "Rhythm")} R ${i}: ${tt}${cur ? L(" — klepnutím jej zvolíš", " — click to choose it") : ""}">${R.errata.length ? `<span class="flag" title="errata">err.</span>` : ""}<span class="pn">R ${i}</span><svg width="${w}" height="34" style="color:var(--ink)">` +
       vals.map((d, k) => mensuralGlyph(d, 12 + k * 22, 22)).join("") + `</svg></div>`;
   }).join("") + `</div></div>`;
   if (state.scan && C.box) {
@@ -387,12 +388,12 @@ function renderPinaxFloridus() {
   const { pinax: key, col } = viewOf(), pinax = key.slice(1), R = FLORIDI[pinax], C = R.columns[col];
   const ph = S.phrases.find(p => p.index === state.active);
   const cur = ph && ph.pinax === pinax && ph.col === col;
-  let h = `<h3>Pinax <span class="r">${pinax}</span> <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">Syntagma II · stylus floridus</span>${R.la ? ` — <i style="font-family:var(--f-body);letter-spacing:0;font-size:14px">${esc(R.la)}</i>` : ""} <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">(MU II, p. ${R.pages.join("–")})</span></h3>`;
+  let h = `<h3>${qm("pinax")} Pinax <span class="r">${pinax}</span> <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">Syntagma II · stylus floridus</span>${R.la ? ` — <i style="font-family:var(--f-body);letter-spacing:0;font-size:14px">${esc(R.la)}</i>` : ""} <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">(MU II, p. ${R.pages.join("–")})</span></h3>`;
   h += `<div class="bar"><div class="cols">` + R.columns.map((c, i) =>
-    `<button type="button" class="colbtn${i === col ? " sel" : ""}${ph && ph.pinax === pinax && ph.col === i ? " cur" : ""}" data-col="${i}">${esc(c.label)}</button>`).join("") +
-    `</div><span class="sp"></span><button type="button" class="btn sm${state.scan ? " on" : ""}" id="scanbtn" title="${L("Výřez z tisku 1650 (e-rara, IIIF)", "Crop from the 1650 print (e-rara, IIIF)")}">Originale</button></div>`;
+    `<button type="button" class="colbtn${i === col ? " sel" : ""}${ph && ph.pinax === pinax && ph.col === i ? " cur" : ""}" data-col="${i}" title="${L(`${esc(c.label)} — sloupec pro ${i + 1}. verš sloky`, `${esc(c.label)} — the column for line ${i + 1} of the strophe`)}${c.tones?.length ? ` · Toni ${c.tones.map(t => ROMAN[t - 1]).join(", ")}` : ""}">${esc(c.label)}</button>`).join("") +
+    `</div><span class="sp"></span><button type="button" class="btn sm${state.scan ? " on" : ""}" id="scanbtn" title="${L("Originale — výřez téhož sloupce z tisku 1650 (e-rara, volné dílo); klepnutím na obrázek celá strana", "Originale — a crop of this column from the 1650 print (e-rara, public domain); click the image for the whole page")}">Originale</button></div>`;
   const tones = C.tones?.length ? `Toni ${C.tones.map(t => ROMAN[t - 1]).join(". ")}.` : "";
-  h += `<p class="browse-note">${tones ? `<b>${tones}</b> ` : ""}${cur
+  h += `<p class="browse-note">${qm("permutatio")} ${tones ? `<b>${tones}</b> ` : ""}${cur
     ? L(`Verš „${esc(phraseText(ph))}“: klepnutím na permutaci ji zvolíš rukou (manu); <b>Sors nova</b> vrátí los. Každý hlas má vlastní rytmus — hlasy nastupují postupně a zdobí melismaty.`,
       `Line “${esc(phraseText(ph))}”: click a permutation to choose it by hand (manu); <b>Sors nova</b> returns to lots. Every voice has its own rhythm — the voices enter one after another and ornament with melismas.`)
     : L("Prohlížíš sloupec mimo zvolený verš — volba rukou platí jen pro jeho sloupec.", "Browsing a column outside the chosen line — hand choice works only in its own column.")}
@@ -406,7 +407,7 @@ function renderPinaxFloridus() {
       const rowErr = pos => errs.find(e => e.pos === pos) ?? errs.find(e => e.digits || e.rhythm);
       return `<tr><td class="v">${V}</td><td>${floridVoiceSvg(shown, P.rhythms[vi], vi, rowErr)}</td></tr>`;
     }).join("");
-    return `<div class="perm${sel ? " sel" : ""}${cur ? " pick" : ""}${bad ? " corrupt" : ""}" data-v="${v}">${P.errata.length ? `<span class="flag" title="errata">${bad ? "corr." : "err."}</span>` : ""}<div class="pn">Permutatio ${v}</div><table>${rows}</table></div>`;
+    return `<div class="perm${sel ? " sel" : ""}${cur ? " pick" : ""}${bad ? " corrupt" : ""}" data-v="${v}"${cur ? ` title="${L(`Permutatio ${v} — klepnutím ji zvolíš pro tento verš`, `Permutatio ${v} — click to choose it for this line`)}"` : ""}>${P.errata.length ? `<span class="flag" title="errata">${bad ? "corr." : "err."}</span>` : ""}<div class="pn">Permutatio ${v}</div><table>${rows}</table></div>`;
   }).join("") + `</div>`;
   if (state.scan && C.box) {
     h += `<figure class="scan"><a href="${SCAN.iiif(C.scanId, "full", 2000)}" target="_blank" rel="noopener"><img loading="lazy" alt="Pinax ${pinax} floridus, ${esc(C.label)} — 1650" src="${SCAN.iiif(C.scanId, C.box.join(","), 300)}"></a>` +
@@ -427,7 +428,7 @@ function renderPinaxFloridus() {
 /* ------------------------------------------------------------------ III. musica */
 
 const CLEF_REF = { C: stepOf(["c", 4]), F: stepOf(["f", 3]), G: stepOf(["g", 4]) };
-let modernToken = 0;
+let modernToken = 0, scoreX = new Map(), scoreW = 0;
 function renderScore() {
   document.querySelectorAll("#notatio .btn").forEach(b => b.classList.toggle("on", b.dataset.n === state.notation));
   renderMensural();
@@ -462,7 +463,10 @@ function renderMensural() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", "100%");
   svg.style.maxWidth = Math.round(W * 1.45) + "px"; svg.style.minWidth = W + "px"; svg.style.display = "block";
   const T = TONES[state.tone - 1];
-  let s = `<g style="color:#2a1c13" fill="none" stroke="currentColor">`;
+  scoreX = xOf; scoreW = W;
+  // playback cursor: a gilt band behind the notes sounding now (moved by highlight())
+  let s = `<rect id="cursor" class="cursor" x="0" y="${sysTop - 30}" width="22" height="${H - sysTop + 30}" visibility="hidden"/>`;
+  s += `<g style="color:#2a1c13" fill="none" stroke="currentColor">`;
   VOICES.forEach((V, vi) => {
     const top = sysTop + vi * vSpace, bottom = top + staffH, clef = CLEFS[state.clefs][V];
     const ly = bottom - (clef.line - 1) * gap, ref = CLEF_REF[clef.shape];
@@ -569,9 +573,11 @@ function highlight(t) {
   if (!sounding.length) return;
   const phrase = Math.min(...sounding.map(x => x.n.phrase));
   if (phrase !== state.active || state.view) { state.active = phrase; state.view = null; renderLines(); renderRack(); renderPinax(); }
-  document.querySelectorAll(".score .nh.now, .perm .now").forEach(e => e.classList.remove("now"));
+  document.querySelectorAll(".score .nh.now, .perm .now, .modern .now").forEach(e => e.classList.remove("now"));
+  moveCursor(Math.max(...sounding.map(x => x.n.start)));
   for (const { V, k, n } of sounding) {
     document.querySelectorAll(`.score .nh[data-v="${V}"][data-k="${k}"]`).forEach(e => e.classList.add("now"));
+    document.querySelectorAll(`.modern [id^="n-${V}-${k}-"]`).forEach(e => e.classList.add("now"));
     if (n.phrase !== state.active) continue;
     const vi = VOICES.indexOf(V);
     if (florid()) document.querySelectorAll(`.perm.sel text[data-vi="${vi}"][data-pos="${n.pos}"]`).forEach(e => e.classList.add("now"));
@@ -579,8 +585,18 @@ function highlight(t) {
   }
   flashDigits(sounding.map(x => x.n.digit), S.phrases.find(p => p.index === phrase)?.tone ?? state.tone);
 }
+// Move the gilt band to the latest onset and keep it in view inside the score's own scroll box (not the page).
+function moveCursor(t) {
+  const cur = $("cursor"), x = scoreX.get(t);
+  if (!cur || x == null) return;
+  cur.setAttribute("x", x - 11); cur.setAttribute("visibility", "visible");
+  const paper = $("score").parentElement, scale = $("score").getBoundingClientRect().width / scoreW, px = x * scale;
+  if (px < paper.scrollLeft + 40 || px > paper.scrollLeft + paper.clientWidth - 60)
+    paper.scrollTo({ left: Math.max(0, px - paper.clientWidth * 0.3), behavior: "smooth" });
+}
 function clearHighlight() {
   document.querySelectorAll(".now").forEach(e => e.classList.remove("now"));
+  $("cursor")?.setAttribute("visibility", "hidden");
   flashDigits([]);
 }
 function stop() {
@@ -629,10 +645,11 @@ function init() {
   readHash();
   $("txt").value = state.text;
   applyLang(); renderFontes();
+  const help = initHelp(() => state.lang);
   initCylinder({ getScore: () => S, L });
   let deb = null;
   $("txt").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { state.text = $("txt").value; recompute(); }, 180); });
-  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { state.lang = b.dataset.lang; applyLang(); writeHash(); renderAll(); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { help.close(); state.lang = b.dataset.lang; applyLang(); writeHash(); renderAll(); });
   $("tonus").onchange = e => { state.tone = +e.target.value; state.toneB = null; recompute(); };
   $("tonusB").onchange = e => { state.toneB = e.target.value ? +e.target.value : null; recompute(); };
   $("ambitus").onchange = e => { state.range = e.target.value; recompute(); };

@@ -29,7 +29,7 @@ export function splitTicks(ticks) {
 export function barsOf(score) {
   const bar = BAR[score.mensura], total = score.totalTicks, nBars = Math.max(1, Math.ceil(total / bar - 1e-9));
   const bars = Array.from({ length: nBars }, () => Object.fromEntries(VOICES.map(V => [V, []])));
-  for (const V of VOICES) for (const n of score.voices[V].notes) {
+  for (const V of VOICES) for (const [k, n] of score.voices[V].notes.entries()) {
     let t = n.start, left = n.ticks;
     const pieces = [];
     while (left > 0.0001) {
@@ -37,7 +37,7 @@ export function barsOf(score) {
       for (const [ticks, dur, dots] of splitTicks(take)) pieces.push({ b, ticks, dur, dots });
       t += take; left -= take;
     }
-    pieces.forEach((p, i) => bars[p.b][V].push({ ...p, n, first: i === 0, tie: n.rest || pieces.length === 1 ? null : i === 0 ? "i" : i === pieces.length - 1 ? "t" : "m" }));
+    pieces.forEach((p, i) => bars[p.b][V].push({ ...p, n, k, piece: i, first: i === 0, tie: n.rest || pieces.length === 1 ? null : i === 0 ? "i" : i === pieces.length - 1 ? "t" : "m" }));
   }
   return { bars, bar };
 }
@@ -80,7 +80,8 @@ export function toMEI(score, opts = {}) {
         let inner = "";
         if (n.ficta != null && ficta && n.acc !== sig) inner += `<accid accid="${ACC[n.acc]}" func="edit" place="above"/>`;
         if (p.first && n.text != null && n.lyric !== false) inner += `<verse n="1"><syl${wordpos(score, n)}>${xmlEsc(n.text)}</syl></verse>`;
-        body += `<note xml:id="${nid("n")}" dur="${p.dur}"${dots} pname="${pname}" oct="${oct}"${acc}${tie}${inner ? `>${inner}</note>` : "/>"}`;
+        // id = voice, index of the note in the score, piece of a tied note: the player lights the note up by it
+        body += `<note xml:id="n-${V}-${p.k}-${p.piece}" dur="${p.dur}"${dots} pname="${pname}" oct="${oct}"${acc}${tie}${inner ? `>${inner}</note>` : "/>"}`;
       }
       body += `</layer></staff>`;
     });

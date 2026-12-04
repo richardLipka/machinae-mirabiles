@@ -28,7 +28,9 @@ jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
 * **Cylindrus phonotacticus** (jiný dobový pramen, kniha IX, s. 312–315): výstup Arcy nebo Kircherova
   vlastní čtyřhlasá ukázka napíchaná na jeho hudební válec a přehraná; ukázka je ověřena proti mřížce
   kolíků vytištěné na s. 315.
-* Rozhraní česky a anglicky, dobový styl (eben, slonovina, písma IM Fell).
+* Rozhraní česky a anglicky, dobový styl (eben, slonovina, písma IM Fell); „?“ u každého ovládacího prvku
+  vysvětlí jeho latinský název, co dělá s hudbou, a odkáže na stranu pramene. Při přehrávání se rozsvěcují
+  znějící noty v osnově a zároveň číslice na tyči i na víku.
 
 ## Spuštění
 

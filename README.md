@@ -29,7 +29,9 @@ the voices in their ranges. Every step is shown with its source page.
 * **Cylindrus phonotacticus** (another period source, book IX, pp. 312–315): the ark's output, or
   Kircher's own four-voice example, pinned onto his music cylinder and played; the example is checked
   against the pinned grid printed on p. 315.
-* Czech and English interface, period style (ebony, ivory, IM Fell types).
+* Czech and English interface, period style (ebony, ivory, IM Fell types); a "?" beside every control explains
+  its Latin name, what it does to the music, and links to the page of the source. Playback lights up the
+  sounding notes in the score and the digits on the rod and the lid together.
 
 ## Run locally
 

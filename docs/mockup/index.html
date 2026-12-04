@@ -15,20 +15,20 @@
 
 <header class="title">
   <div class="lang" role="group" aria-label="Jazyk / Language">
-    <button class="btn sm on" data-lang="cs">CS</button>
-    <button class="btn sm" data-lang="en">EN</button>
+    <button class="btn sm on" data-lang="cs" title="Česky">CS</button>
+    <button class="btn sm" data-lang="en" title="English">EN</button>
   </div>
   <h1>ARCA <span class="r">MUSARITHMICA</span></h1>
   <div class="rule"><span>❦</span></div>
   <div class="sub">Athanasii Kircheri e Societate Iesu · <i>Musurgia universalis</i>, Romae MDCL</div>
-  <div class="sub" style="letter-spacing:.06em"><i data-cs="Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby" data-en="The box that composes four-part music without knowing music">Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby</i></div>
+  <div class="sub" style="letter-spacing:.06em"><i data-cs="Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby" data-en="The box that composes four-part music without knowing music">Skříň, která skládá čtyřhlasou hudbu bez znalosti hudby</i> <button type="button" class="qm wide" data-help="arca" aria-expanded="false">Quid est Arca?</button></div>
 </header>
 
 <main class="grid">
 
   <!-- I. TEXTUS -->
   <section class="panel text-panel" aria-labelledby="h-textus">
-    <h2 id="h-textus"><span class="num">I.</span> Textus</h2>
+    <h2 id="h-textus"><span class="num">I.</span> Textus <button type="button" class="qm" data-help="textus" aria-label="Nápověda / Help" aria-expanded="false">?</button></h2>
     <p class="gloss" data-cs="Text k zhudebnění — slabiky, délka předposlední slabiky, metrum" data-en="Text to be set — syllables, length of the penultimate, metre">Text k zhudebnění — slabiky, délka předposlední slabiky, metrum</p>
     <textarea id="txt" aria-label="Text" spellcheck="false">Lau-da-te `Do-mi-num,
 `om-nes `gen-tes.</textarea>
@@ -36,67 +36,67 @@
     <ul class="lines" id="lines"></ul>
 
     <div class="controls">
-      <label for="exempla">Exempla</label>
+      <span class="lab"><label for="exempla">Exempla</label><button type="button" class="qm" data-help="exempla" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <select id="exempla" data-cs-title="Hotové nastavení: text, metrum, tón, sloh a menzura (Kircherovy vlastní příklady s udáním strany)" data-en-title="Ready-made settings: text, metre, tone, style and mensuration (Kircher's own examples with their page)"></select>
       <span></span>
       <div class="affect" id="exempla-note"></div>
-      <label>Stylus</label>
+      <span class="lab"><label>Stylus</label><button type="button" class="qm" data-help="stylus" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="stylus">
         <button class="btn sm on" type="button" data-st="simplex" data-cs-title="Syntagma I — prostý sloh: nota proti notě, Pinax I–XI" data-en-title="Syntagma I — simple style: note against note, Pinax I–XI">Simplex</button>
         <button class="btn sm" type="button" data-st="floridus" data-cs-title="Syntagma II — florid sloh: postupné nástupy, melismata, Pinax I–VI (MU II, s. 103–121)" data-en-title="Syntagma II — florid style: staggered entries, melismas, Pinax I–VI (MU II, pp. 103–121)">Floridus</button>
       </div>
-      <label id="underlay-lab" hidden data-cs="Textus" data-en="Underlay">Textus</label>
+      <span class="lab" id="underlay-lab" hidden><label data-cs="Textus" data-en="Underlay">Textus</label><button type="button" class="qm" data-help="underlay" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="underlay" hidden>
         <button class="btn sm" type="button" data-u="syllabatim" data-cs-title="Slabika po slabice, poslední slabika na poslední notu, mezi nimi melisma (pravidlo doplněno — Kircher žádné nedává)" data-en-title="Syllable by syllable, the last syllable on the last note, a melisma between (our rule — Kircher gives none)">Syllabatim</button>
         <button class="btn sm" type="button" data-u="incipit" data-cs-title="Celý verš pod první notou — jak Kircher tiskne své paradigmy" data-en-title="The whole line under the first note — as Kircher prints his paradigms">Incipit</button>
       </div>
-      <label for="metrum">Metrum</label>
+      <span class="lab"><label for="metrum">Metrum</label><button type="button" class="qm" data-help="metrum" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <select id="metrum"></select>
       <span></span>
-      <div><button class="btn sm" type="button" id="exemplum" data-cs-title="Vložit ukázkový text pro toto metrum" data-en-title="Load a sample text for this metre">Exemplum</button></div>
-      <label for="tonus">Tonus</label>
+      <div><button class="btn sm" type="button" id="exemplum" data-cs-title="Exemplum — příklad: vložit ukázkový text pro toto metrum" data-en-title="Exemplum — example: load a sample text for this metre">Exemplum</button></div>
+      <span class="lab"><label for="tonus">Tonus</label><button type="button" class="qm" data-help="tonus" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <select id="tonus"></select>
       <div class="affect" id="affect"></div>
-      <label for="tonusB" id="tonusB-lab" hidden data-cs-title="Druhý tón pro řádky ve sloupcích jiné skupiny tónů (Pinax IV, Stropha III–IV)" data-en-title="Second tone for lines in columns of the other group of tones (Pinax IV, Strophae III–IV)">Tonus B</label>
+      <span class="lab" id="tonusB-lab" hidden><label for="tonusB" data-cs-title="Druhý tón pro řádky ve sloupcích jiné skupiny tónů (Pinax IV, Stropha III–IV)" data-en-title="Second tone for lines in columns of the other group of tones (Pinax IV, Strophae III–IV)">Tonus B</label><button type="button" class="qm" data-help="tonusB" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <select id="tonusB" hidden></select>
-      <label>Mensura</label>
+      <span class="lab"><label>Mensura</label><button type="button" class="qm" data-help="mensura" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="mensura">
-        <button class="btn sm" type="button" data-m="duple" title="tempus imperfectum">C</button>
-        <button class="btn sm" type="button" data-m="tripleMajor" title="proportio tripla maior">¢3</button>
-        <button class="btn sm" type="button" data-m="tripleMinor" title="proportio tripla minor">C3</button>
+        <button class="btn sm" type="button" data-m="duple" data-cs-title="Tempus imperfectum — nedokonalý (dvoudobý) čas: klidný dvoudobý pohyb" data-en-title="Tempus imperfectum — imperfect (duple) time: calm duple motion">C</button>
+        <button class="btn sm" type="button" data-m="tripleMajor" data-cs-title="Proportio tripla maior — trojná proporce větší: tři semibrevis na brevis" data-en-title="Proportio tripla maior — greater triple proportion: three semibreves to a breve">¢3</button>
+        <button class="btn sm" type="button" data-m="tripleMinor" data-cs-title="Proportio tripla minor — trojná proporce menší: tři minimy na semibrevis" data-en-title="Proportio tripla minor — lesser triple proportion: three minims to a semibreve">C3</button>
       </div>
-      <label for="ambitus">Ambitus</label>
+      <span class="lab"><label for="ambitus">Ambitus</label><button type="button" class="qm" data-help="ambitus" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <select id="ambitus"></select>
-      <label>Claves</label>
+      <span class="lab"><label>Claves</label><button type="button" class="qm" data-help="claves" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="claves">
-        <button class="btn sm" type="button" data-c="naturalis">Naturales</button>
-        <button class="btn sm" type="button" data-c="metabolicus">Metabolicae</button>
+        <button class="btn sm" type="button" data-c="naturalis" data-cs-title="Claves naturales — přirozené klíče C1 C3 C4 F4, běžné polohy hlasů" data-en-title="Claves naturales — natural clefs C1 C3 C4 F4, the ordinary voice ranges">Naturales</button>
+        <button class="btn sm" type="button" data-c="metabolicus" data-cs-title="Claves metabolicae — proměněné klíče G2 C2 C3 F3 (chiavette): všechny hlasy asi o tercii výš" data-en-title="Claves metabolicae — changed clefs G2 C2 C3 F3 (chiavette): every voice about a third higher">Metabolicae</button>
       </div>
-      <label>Tabulae</label>
+      <span class="lab"><label>Tabulae</label><button type="button" class="qm" data-help="tabulae" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="editio">
         <button class="btn sm" type="button" data-e="0" data-cs-title="Číslice přesně podle tisku 1650 včetně tiskových chyb" data-en-title="Digits exactly as printed in 1650, misprints included">Editio 1650</button>
         <button class="btn sm" type="button" data-e="1" data-cs-title="Tiskové chyby opravené podle testu konsonance" data-en-title="Misprints corrected by the consonance test">Emendatae</button>
       </div>
-      <label>Ficta</label>
+      <span class="lab"><label>Ficta</label><button type="button" class="qm" data-help="ficta" aria-label="Nápověda / Help" aria-expanded="false">?</button></span>
       <div class="seg" id="ficta">
-        <button class="btn sm" type="button" data-f="1">Cum ficta</button>
-        <button class="btn sm" type="button" data-f="0">Sine ficta</button>
+        <button class="btn sm" type="button" data-f="1" data-cs-title="S fiktou: zahrát posuvky, které tabulka tónu uvádí mimo předznamenání (např. zvýšený citlivý tón)" data-en-title="With ficta: play the accidentals the tone table gives outside the signature (e.g. a raised leading note)">Cum ficta</button>
+        <button class="btn sm" type="button" data-f="0" data-cs-title="Bez fikty: jen podle předznamenání — kadence zní archaičtěji" data-en-title="Without ficta: the key signature only — cadences sound more archaic">Sine ficta</button>
       </div>
     </div>
   </section>
 
   <!-- II. ARCA -->
   <section class="panel arca-panel" aria-labelledby="h-arca">
-    <h2 id="h-arca"><span class="num" style="color:var(--gilt-hi)">II.</span> Arca</h2>
+    <h2 id="h-arca"><span class="num" style="color:var(--gilt-hi)">II.</span> Arca <button type="button" class="qm" data-help="arcaPanel" aria-label="Nápověda / Help" aria-expanded="false">?</button></h2>
     <p class="gloss" data-cs="Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I (prostý sloh) nebo II (florid). Vytažená tyč = zobrazený pinax; řádek permutace lze zvolit rukou, jak to dělal Kircherův uživatel." data-en="The lid with the tone table; below it the rods (pinakes) of Syntagma I (simple style) or II (florid). The pulled rod is the one shown; a permutation can be chosen by hand, as Kircher's user did.">Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I nebo II.</p>
     <div class="cabinet">
       <div class="inlay">
-        <h3>Tabula <span class="r">Tonorum</span> <span style="font-family:var(--f-ui);font-style:italic;font-size:13px;letter-spacing:0" data-cs="— vnitřní strana víka (Iconismus XIV)" data-en="— inside of the lid (Iconismus XIV)">— vnitřní strana víka (Iconismus XIV)</span></h3>
+        <h3><button type="button" class="qm" data-help="tabula" aria-label="Nápověda / Help" aria-expanded="false">?</button> Tabula <span class="r">Tonorum</span> <span style="font-family:var(--f-ui);font-style:italic;font-size:13px;letter-spacing:0" data-cs="— vnitřní strana víka (Iconismus XIV)" data-en="— inside of the lid (Iconismus XIV)">— vnitřní strana víka (Iconismus XIV)</span></h3>
         <div class="tonorum-wrap"><table class="tonorum" id="tonorum"></table></div>
       </div>
       <div class="rack-wrap">
         <div>
-          <div class="syntagma-tag" id="syntagma-tag">Syntagma I · Simplex</div>
+          <div class="syntagma-tag"><span id="syntagma-tag">Syntagma I · Simplex</span> <button type="button" class="qm" data-help="syntagma" aria-label="Nápověda / Help" aria-expanded="false">?</button></div>
           <div class="rack" id="rack" role="listbox" aria-label="Pinakes"></div>
         </div>
         <div class="inlay pinax" id="pinax"></div>
@@ -106,42 +106,42 @@
 
   <!-- IV. RATIO -->
   <section class="panel ratio-panel" aria-labelledby="h-ratio">
-    <h2 id="h-ratio"><span class="num">IV.</span> Ratio</h2>
+    <h2 id="h-ratio"><span class="num">IV.</span> Ratio <button type="button" class="qm" data-help="ratio" aria-label="Nápověda / Help" aria-expanded="false">?</button></h2>
     <p class="gloss" data-cs="Proč to vyšlo takto — každé rozhodnutí stroje s odkazem na pramen" data-en="Why it came out this way — every decision of the machine, with its source">Proč to vyšlo takto — každé rozhodnutí stroje s odkazem na pramen</p>
     <ol class="ratio" id="ratio"></ol>
   </section>
 
   <!-- III. MUSICA -->
   <section class="panel score-panel" aria-labelledby="h-musica">
-    <h2 id="h-musica"><span class="num">III.</span> Musica</h2>
+    <h2 id="h-musica"><span class="num">III.</span> Musica <button type="button" class="qm" data-help="musica" aria-label="Nápověda / Help" aria-expanded="false">?</button></h2>
     <p class="gloss" data-cs="Výsledek v bílé menzurální notaci, přehrání a export" data-en="The result in white mensural notation, playback and export">Výsledek v bílé menzurální notaci, přehrání a export</p>
     <div class="score-tools">
-      <button class="btn" id="play" type="button">▶ Lege</button>
-      <button class="btn" id="stop" type="button">■ Siste</button>
-      <button class="btn" id="again" type="button" data-cs-title="Nový los (zruší ruční volby)" data-en-title="New lot (clears hand choices)">⚄ Sors nova</button>
+      <button class="btn" id="play" type="button" data-cs-title="Lege! — „čti!“: přehrát na malých varhanách; znějící noty se rozsvítí v osnově i v Arce" data-en-title="Lege! — “read!”: play on a small organ; the sounding notes light up on the staff and in the ark">▶ Lege</button>
+      <button class="btn" id="stop" type="button" data-cs-title="Siste! — „zastav!“" data-en-title="Siste! — “stop!”">■ Siste</button>
+      <button class="btn" id="again" type="button" data-cs-title="Sors nova — nový los: jiné permutace a rytmy (zruší ruční volby)" data-en-title="Sors nova — a new lot: other permutations and rhythms (clears hand choices)">⚄ Sors nova</button>
       <span class="sp"></span>
       <div class="seg" id="notatio"><button class="btn sm" type="button" data-n="mensural" data-cs-title="Bílá menzurální notace jako v tisku 1650" data-en-title="White mensural notation as in the 1650 print">Mensuralis</button><button class="btn sm" type="button" data-n="modern" data-cs-title="Moderní notace (sazba Verovio, hodnoty zkrácené na polovinu)" data-en-title="Modern notation (engraved by Verovio, values halved)">Moderna</button></div>
       <button class="btn sm" id="midi" type="button" data-cs-title="Stáhnout MIDI (4 stopy, varhany, slabiky jako lyrics)" data-en-title="Download MIDI (4 tracks, organ, syllables as lyrics)">MIDI ⤓</button>
-      <button class="btn sm" id="mei" type="button" data-cs-title="Stáhnout MEI 5 (moderní notace, slabiky, ficta jako redakční posuvky)" data-en-title="Download MEI 5 (modern notation, syllables, ficta as editorial accidentals)">MEI ⤓</button>
+      <button class="btn sm" id="mei" type="button" data-cs-title="Stáhnout MEI 5 (moderní notace, slabiky, ficta jako redakční posuvky)" data-en-title="Download MEI 5 (modern notation, syllables, ficta as editorial accidentals)">MEI ⤓</button><button type="button" class="qm" data-help="exportus" aria-label="Nápověda / Help" aria-expanded="false">?</button>
     </div>
     <p class="warn" id="warn"></p>
     <div class="paper"><svg id="score" class="score" role="img" aria-label="Partitura / score"></svg><div id="modern" class="modern" hidden></div></div>
-    <p class="sors" id="sors"></p>
+    <p class="sors"><span id="sors"></span> <button type="button" class="qm" data-help="sors" aria-label="Nápověda / Help" aria-expanded="false">?</button></p>
   </section>
 
   <!-- V. CYLINDRUS (another period source, not the ark) -->
   <section class="panel cyl-panel" aria-labelledby="h-cyl">
     <div class="appendix" data-cs="Jiný dobový pramen — není součástí Arcy" data-en="Another period source — not part of the ark">Jiný dobový pramen — není součástí Arcy</div>
-    <h2 id="h-cyl"><span class="num">V.</span> Cylindrus phonotacticus</h2>
+    <h2 id="h-cyl"><span class="num">V.</span> Cylindrus phonotacticus <button type="button" class="qm" data-help="cylindrus" aria-label="Nápověda / Help" aria-expanded="false">?</button></h2>
     <p class="gloss" data-cs="Kircherův válec s kolíky (MU II, kn. IX, s. 312–316): co Arca složí, lze „napíchat“ na válec, který otáčením tiskne 36 kláves varhanního abaku. Takt = jeden řádek mřížky, rozdělený na čtyři tištěné a v duchu na osm dílků; kolík končí kousek před další notou." data-en="Kircher's pinned cylinder (MU II, book IX, pp. 312–316): what the ark composes can be “pricked” onto a cylinder that, as it turns, presses the 36 keys of an organ abacus. One tactus = one row of the grid, divided into four printed and, in the mind, eight parts; a pin ends a little before the next note.">Kircherův válec s kolíky</p>
     <div class="score-tools">
       <div class="seg" id="cylSrc">
-        <button class="btn sm" type="button" data-src="arca" data-cs="Ex Arca" data-en="Ex Arca">Ex Arca</button>
-        <button class="btn sm" type="button" data-src="kircher" data-cs="Exemplum Kircheri (s. 313)" data-en="Kircher's exemplum (p. 313)">Exemplum Kircheri (s. 313)</button>
+        <button class="btn sm" type="button" data-src="arca" data-cs-title="Ex Arca — z Arky: napíchat na válec skladbu, kterou právě složila Arca" data-en-title="Ex Arca — from the ark: pin the piece the ark has just composed" data-cs="Ex Arca" data-en="Ex Arca">Ex Arca</button>
+        <button class="btn sm" type="button" data-src="kircher" data-cs-title="Exemplum Kircheri — Kircherův vlastní čtyřhlasý příklad pro válec (MU II, s. 313)" data-en-title="Exemplum Kircheri — Kircher's own four-part example for the cylinder (MU II, p. 313)" data-cs="Exemplum Kircheri (s. 313)" data-en="Kircher's exemplum (p. 313)">Exemplum Kircheri (s. 313)</button>
       </div>
       <span class="sp"></span>
-      <button class="btn" id="cylPlay" type="button">▶ Volve</button>
-      <button class="btn" id="cylStop" type="button">■ Siste</button>
+      <button class="btn" id="cylPlay" type="button" data-cs-title="Volve! — „otáčej!“: roztočit válec a přehrát napíchané kolíky" data-en-title="Volve! — “turn!”: set the cylinder turning and play the pins">▶ Volve</button>
+      <button class="btn" id="cylStop" type="button" data-cs-title="Siste! — „zastav!“" data-en-title="Siste! — “stop!”">■ Siste</button>
     </div>
     <p class="sors" id="cylInfo"></p>
     <div class="drum-box"><svg id="cylDrum" class="drum" role="img" aria-label="Cylindrus"></svg></div>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eureka — Clark's Latin verse machine</title>
+<meta name="description" content="John Clark's Eureka (Bridgwater 1830–1845), a machine that composes Latin hexameters, simulated from the reports of 1845: drums, staves, kaleidoscope and anthem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <div class="lang" role="group" aria-label="Jazyk / Language">
+    <button class="chip on" type="button" data-lang="cs" title="Česky">CS</button>
+    <button class="chip" type="button" data-lang="en" title="English">EN</button>
+  </div>
+  <p class="over" data-cs="John Clark · Bridgwater · 1830–1845" data-en="John Clark · Bridgwater · 1830–1845">John Clark · Bridgwater · 1830–1845</p>
+  <h1>EUREKA</h1>
+  <p class="sub" data-cs="Stroj na skládání latinských hexametrů. Šest bubnů vybere šest slov, dřevěné lišty je vyskládají písmeno po písmenu, válec hraje hymnu — a za minutu je verš hotov."
+     data-en="A machine for composing Latin hexameters. Six drums choose six words, wooden staves spell them out letter by letter, a cylinder plays the anthem — and in a minute the verse is made.">Stroj na skládání latinských hexametrů.</p>
+</header>
+
+<main>
+  <!-- I. MACHINA -->
+  <section class="stage" aria-labelledby="h-machina">
+    <h2 id="h-machina" class="sr-only" data-cs="Stroj" data-en="The machine">Stroj</h2>
+    <div class="front-scroll"><div id="front" class="front"></div></div>
+    <div class="console">
+      <figure class="kaleido">
+        <canvas id="kaleido" width="360" height="360" aria-label="Kaleidoskop / Kaleidoscope"></canvas>
+        <figcaption data-cs="Kaleidoskop uvnitř stroje: obrazec vznikne „v přesný okamžik, kdy je verš pojat“ (ILN 1845). Obrazec je náš, odvozený z čísla verše."
+           data-en="The kaleidoscope inside the machine: its figure forms “at the precise time when the line of verse is conceived” (ILN 1845). The figure is ours, drawn from the verse number.">Kaleidoskop.</figcaption>
+      </figure>
+      <div class="controls">
+        <div class="buttons">
+          <button class="btn primary" type="button" id="compose" data-cs="Sestavit verš" data-en="Compose a verse">Sestavit verš</button>
+          <button class="btn ghost" type="button" id="abort" hidden data-cs="Přerušit" data-en="Interrupt">Přerušit</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="continuous"> <span data-cs="Vytáhnout stop: skládat bez přestání" data-en="Withdraw the stop: compose continually">Vytáhnout stop</span></label>
+        <label class="switch"><input type="checkbox" id="sound" checked> <span data-cs="Zvuk (hymna jen při skutečné rychlosti)" data-en="Sound (the anthem only at true speed)">Zvuk</span></label>
+        <label class="switch"><input type="checkbox" id="cutaway"> <span data-cs="Sejmout přední desku (vidět lišty)" data-en="Take the front panel off (see the staves)">Sejmout přední desku</span></label>
+        <label class="field"><span data-cs="Rychlost" data-en="Speed">Rychlost</span>
+          <select id="speed">
+            <option value="1" data-cs="jako r. 1845 — verš za minutu" data-en="as in 1845 — a verse a minute">jako r. 1845</option>
+            <option value="4" selected data-cs="4× rychleji" data-en="4× faster">4×</option>
+            <option value="15" data-cs="15× rychleji" data-en="15× faster">15×</option>
+          </select>
+        </label>
+        <ol class="phases" id="phases"></ol>
+        <div class="progress"><div id="progress"></div></div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. VERSUS -->
+  <section class="card verse-card" aria-labelledby="h-verse">
+    <h2 id="h-verse"><span class="num">II</span> <span data-cs="Verš" data-en="The verse">Verš</span></h2>
+    <div id="verse"></div>
+  </section>
+
+    <!-- III. TYMPANA -->
+    <section class="card" aria-labelledby="h-drums">
+      <h2 id="h-drums"><span class="num">III</span> <span data-cs="Bubny a lišty" data-en="Drums and staves">Bubny a lišty</span></h2>
+      <p class="hint" data-cs="Šest dřevěných bubnů, jeden pro každé místo ve verši. Na bubnu je každé slovo řada drátů různé délky. Západka poháněná závažím bubnem pootočí a hvězdicové kolo ho zastaví u jednoho slova. Šipkami můžete bubny nastavit ručně a pak verš sestavit."
+         data-en="Six wooden drums, one for each place in the verse. On a drum every word is a row of wires of different lengths. A weight-driven pawl kicks the drum round and a star-wheel stops it at one word. Set the drums by hand with the arrows, then compose the verse.">Šest bubnů.</p>
+      <div class="reels" id="reels"></div>
+      <div class="stave-box">
+        <div id="stave" class="stave-diagram"></div>
+        <div class="stave-text">
+          <h3 data-cs="Jak lišta najde písmeno" data-en="How a stave finds its letter">Jak lišta najde písmeno</h3>
+          <p data-cs="Za oknem visí 47 svislých lišt (zde 44 — tolik jich stačí na slova z roku 1845). Na každé je abeceda A–Z s Æ a Œ. Lišta padá vlastní vahou, dokud nedosedne na drát slova, které buben nastavil. Délka drátu tak určí, které písmeno se objeví v okně. Kratší slovo nechá zbylé lišty prázdné."
+             data-en="Behind the window hang 47 upright staves (44 here — enough for the words of 1845), each lettered A–Z with Æ and Œ. A stave falls under its own weight until it rests on the wire of the word the drum has set. The length of the wire decides which letter shows in the window. A shorter word leaves the remaining staves blank.">Lišty.</p>
+          <p class="note" data-cs="Že jde o dráty různé délky a padající lišty, popisuje Sharples (2023) podle dochovaného stroje. Přesné rozměry (o kolik lišta padá) jsou naše rekonstrukce."
+             data-en="That there are wires of different lengths and falling staves is Sharples’s account (2023) of the surviving machine. The exact geometry (how far a stave falls) is our reconstruction.">Rekonstrukce.</p>
+          <p id="stave-now" class="status"></p>
+        </div>
+      </div>
+      <details class="more">
+        <summary data-cs="Písmena, nebo slova? Clark proti Nuttallovi (1845)" data-en="Letters or words? Clark against Nuttall (1845)">Písmena, nebo slova?</summary>
+        <div data-cs="&lt;p&gt;P. A. Nuttall napsal do Athenaea (28. 6. 1845), že stroj je „jen hříčka“: každý verš má šest slov, každé se hodí jen na své místo a stejně dobře je lze losovat z lístečků — „ne z písmen, jak se tvrdí“. Clark odpověděl o týden později, že skládání „není ze slov už hotových, ale z jednotlivých písmen“, vybíraných „prostřednictvím čísel, vyjádřených zářezy na soukolí“.&lt;/p&gt;&lt;p&gt;Pravdu mají oba. Náhoda vybírá celé slovo na každém bubnu (Nuttall), ale v okně se slovo skládá písmeno po písmenu z abecedy na lištách (Clark). Simulace ukazuje obojí: bubny nahoře, lišty v okně stroje.&lt;/p&gt;"
+             data-en="&lt;p&gt;P. A. Nuttall wrote to the Athenæum (28 June 1845) that the machine was “little better than a mere puzzle”: every verse has six words, each fits only its own place, and slips of paper drawn by hand would do as well — “not by letters, as affirmed”. Clark answered a week later that composition “is not by words already formed, but from separate letters”, selected “through the medium of numbers, rendered tangible by being expressed by indentures on wheelwork”.&lt;/p&gt;&lt;p&gt;Both are right. Chance picks a whole word on each drum (Nuttall), but the window builds it letter by letter from the alphabet on the staves (Clark). The simulation shows both: the drums above, the staves in the machine’s window.&lt;/p&gt;"></div>
+      </details>
+    </section>
+
+    <!-- IV. FORMULA -->
+    <section class="card" aria-labelledby="h-formula">
+      <h2 id="h-formula"><span class="num">IV</span> <span data-cs="Šablona verše" data-en="The pattern of the verse">Šablona verše</span></h2>
+      <p class="hint" data-cs="Všechny verše mají „tutéž gramatickou formuli a skandování“ (Athenaeum 1845). Šest míst a jejich slova popsal Nuttall. Daktylský hexametr má stopy D D S S D S. Slovo 2 a první slabika slova 3 tvoří druhý daktyl, konec slova 3 a začátek slovesa třetí stopu. Za slovem 3 tak vždy padne hlavní přestávka verše (penthemimeres)."
+         data-en="All the verses share “the same grammatical formula and scansion” (Athenæum 1845); Nuttall described the six places and their words. The dactylic hexameter runs D D S S D S. Word 2 with the first syllable of word 3 makes the second dactyl, the end of word 3 with the start of the verb the third foot. So the main pause of the verse (the penthemimeral caesura) always falls after word 3.">Šablona.</p>
+      <div id="formula"></div>
+    </section>
+
+  <!-- V. EXEMPLA -->
+  <section class="card" aria-labelledby="h-ex">
+    <h2 id="h-ex"><span class="num">V</span> <span data-cs="Verše z roku 1845" data-en="The verses of 1845">Verše z roku 1845</span></h2>
+    <p class="hint" data-cs="Třináct veršů, které stroj složil v Londýně a které tisk otiskl. Jsou jediným volným zdrojem jeho slovníku; slova bubnů v této simulaci pocházejí právě z nich. Kliknutím nastavíte bubny a verš složíte znovu."
+       data-en="Thirteen verses the machine made in London and the press printed. They are the only public-domain record of its vocabulary, and the drums of this simulation hold exactly their words. Click one to set the drums and compose it again.">Třináct veršů.</p>
+    <ol class="exempla" id="exempla"></ol>
+    <figure class="plate-fig">
+      <a href="https://archive.org/details/sim_illustrated-london-news_1845-07-19_7_168/page/n4/mode/1up" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/The_eureka_machine_1845.jpg" alt="The Eureka, Illustrated London News 1845" loading="lazy"></a>
+      <figcaption data-cs="Eureka na rytině z Illustrated London News, 19. 7. 1845, s. 37 (volné dílo). Fotografie dochovaného stroje (Alfred Gillett Trust, Street) jsou chráněné, proto je jen odkazujeme."
+         data-en="The Eureka engraved in the Illustrated London News, 19 July 1845, p. 37 (public domain). Photographs of the surviving machine (Alfred Gillett Trust, Street) are copyrighted and only linked.">Rytina ILN 1845.</figcaption>
+    </figure>
+  </section>
+
+  <div class="cols">
+    <!-- VI. NUMERI -->
+    <section class="card" aria-labelledby="h-num">
+      <h2 id="h-num"><span class="num">VI</span> <span data-cs="Kolik veršů?" data-en="How many verses?">Kolik veršů?</span></h2>
+      <div id="numbers"></div>
+    </section>
+    <!-- VII. TRANSCRIPTIO -->
+    <section class="card" aria-labelledby="h-rec">
+      <h2 id="h-rec"><span class="num">VII</span> <span data-cs="Opis veršů" data-en="Transcribed verses">Opis veršů</span></h2>
+      <p class="hint"><i>“Transcribe each line composed by this machine, / ‘Record the fleeting thoughts as they arise’”</i> — <span data-cs="nápis na stroji" data-en="the tablet on the machine">nápis na stroji</span></p>
+      <ol class="record" id="record"></ol>
+      <div class="buttons">
+        <button class="btn small" type="button" id="copy" data-cs="Kopírovat" data-en="Copy">Kopírovat</button>
+        <button class="btn small ghost" type="button" id="clear" data-cs="Vymazat" data-en="Clear">Vymazat</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="fontes">
+  <h2 data-cs="Prameny" data-en="Sources">Prameny</h2>
+  <ul id="fontes"></ul>
+  <p class="credit">
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/machinae-mirabiles/tree/main/eureka" rel="noopener">GitHub</a>
+    <span id="machines"></span>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT" data-en="code: MIT licence">kód: licence MIT</span>
+    <span aria-hidden="true">·</span>
+    <a class="kiv" href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs-title="Katedra informatiky a výpočetní techniky, Fakulta aplikovaných věd, Západočeská univerzita v Plzni" data-en-title="Department of Computer Science and Engineering, Faculty of Applied Sciences, University of West Bohemia"><span data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</span></a>
+  </p>
+</footer>
+</div>
+</body>
+</html>

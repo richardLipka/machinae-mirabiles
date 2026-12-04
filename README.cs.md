@@ -14,6 +14,7 @@ Každý stroj ukazuje, co počítá, i to, jak to dělají jeho pohyblivé čás
 | Rok | Stroj | Autor | Druh | Složka |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Řím | hudba | [arca-musarithmica/](arca-musarithmica/README.cs.md) |
+| 1845 | [Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poezie | [eureka/](eureka/README.cs.md) |
 | 1869 | [Logické piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logika | [logic-piano/](logic-piano/README.cs.md) |
 
 ### Arca musarithmica (Řím 1650)
@@ -31,6 +32,22 @@ Simulace obsahuje:
 * Kircherův kolíčkový válec z knihy IX.
 
 Podrobnosti: [arca-musarithmica/README.cs.md](arca-musarithmica/README.cs.md).
+
+### Eureka (Bridgwater 1845)
+
+Stroj Johna Clarka na latinské verše, vystavený roku 1845 v Londýně. Asi za minutu složí daktylský hexametr
+podle pevné gramatické šablony. Šest bubnů vybere šest slov a dřevěné lišty je vyskládají v okně průčelí
+písmeno po písmenu. Mezitím kaleidoskop vytvoří obrazec a válec hraje hymnu.
+
+Simulace obsahuje:
+
+* Průčelí podle rytiny z *Illustrated London News* a celý minutový cyklus stroje.
+* Bubny nastavitelné ručně a lištu s drátem, která ukazuje, jak se volí písmeno.
+* Skandování, glosu a šablonu verše podle Nuttalla (1845).
+* Všech třináct veršů otištěných roku 1845; slova bubnů pocházejí jen z nich.
+* Výpočet, kolik veršů stroj dokáže a kdy se začne opakovat.
+
+Podrobnosti: [eureka/README.cs.md](eureka/README.cs.md).
 
 ### Logické piano (Manchester 1869)
 

@@ -26,5 +26,19 @@
       "en": "The first machine to draw logical conclusions mechanically. Premises are played on 21 keys, rods and pins strike out the combinations of four terms that contradict them, and the face keeps what follows. Key by key after the 1870 Phil. Trans. paper, with a section of the mechanism and Jevons's examples."
     },
     "source": "Phil. Trans. R. Soc. 160 (1870) 497–518"
+  },
+  {
+    "id": "eureka",
+    "path": "eureka/",
+    "title": { "cs": "Eureka", "en": "The Eureka" },
+    "maker": "John Clark",
+    "place": "Bridgwater",
+    "year": 1845,
+    "kind": { "cs": "poezie", "en": "poetry" },
+    "summary": {
+      "cs": "Skříň, která za minutu složí latinský hexametr. Šest bubnů vybere šest slov, dřevěné lišty je vyskládají písmeno po písmenu, kaleidoskop „pojme“ verš a válec hraje hymnu. Podle zpráv z roku 1845, se slovy třinácti tehdy otištěných veršů, skandováním a glosou.",
+      "en": "A cabinet that composes a Latin hexameter in a minute. Six drums choose six words, wooden staves spell them out letter by letter, a kaleidoscope “conceives” the verse and a cylinder plays the anthem. After the reports of 1845, with the words of the thirteen verses printed then, scansion and gloss."
+    },
+    "source": "The Athenæum, 21 and 28 June 1845; Illustrated London News, 19 July 1845"
   }
 ]

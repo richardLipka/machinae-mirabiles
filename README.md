@@ -14,6 +14,7 @@ inventor printed. Each machine shows both what it computes and how its moving pa
 | Year | Machine | Maker | Kind | Folder |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Rome | music | [arca-musarithmica/](arca-musarithmica/README.md) |
+| 1845 | [The Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poetry | [eureka/](eureka/README.md) |
 | 1869 | [The Logic Piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logic | [logic-piano/](logic-piano/README.md) |
 
 ### Arca musarithmica (Rome 1650)
@@ -32,6 +33,23 @@ The simulation contains:
 * Kircher's pinned cylinder from book IX.
 
 Details: [arca-musarithmica/README.md](arca-musarithmica/README.md).
+
+### The Eureka (Bridgwater 1845)
+
+John Clark's Latin verse machine, shown in London in 1845. In about a minute it composes a dactylic hexameter
+to a fixed grammatical pattern. Six drums choose six words, and wooden staves spell them out letter by letter
+in a window across the front. Meanwhile a kaleidoscope forms a figure and a cylinder plays the National
+Anthem.
+
+The simulation contains:
+
+* The front after the *Illustrated London News* engraving, and the machine's whole one-minute cycle.
+* Drums that can be set by hand, and a stave with its wire showing how a letter is chosen.
+* Scansion, a gloss, and the pattern of the verse after Nuttall (1845).
+* All thirteen verses printed in 1845; the words on the drums come only from them.
+* How many verses the machine can make, and when it starts to repeat itself.
+
+Details: [eureka/README.md](eureka/README.md).
 
 ### The Logic Piano (Manchester 1869)
 

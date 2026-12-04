@@ -32,12 +32,42 @@ jobs:
         working-directory: docs/mockup
         run: npm test
 
-      # The mockup has no build step: publish the folder as it is, without the tests.
+      # Every further machine is a top-level folder <machine>/app (see "Adding a machine" in README.md).
+      - name: Check that every machine is listed in machines.json
+        run: |
+          for d in */app; do
+            [ -f "$d/index.html" ] || continue
+            m="${d%/app}"
+            jq -e --arg p "$m/" 'any(.[]; .path == $p)' machines.json > /dev/null \
+              || { echo "::error::$m/app is not listed in machines.json"; exit 1; }
+          done
+
+      - name: Run the tests of every machine
+        run: |
+          for d in */app; do
+            [ -f "$d/package.json" ] || continue
+            echo "::group::$d"
+            (cd "$d" && { [ ! -f package-lock.json ] || npm ci; } && npm test) || exit 1
+            echo "::endgroup::"
+          done
+
+      # No build step: publish the folders as they are, without tests and node tooling.
+      # The Arca stays at the root; every other machine goes to /<machine>/.
       - name: Assemble site
         run: |
           mkdir -p _site
           cp -r docs/mockup/. _site/
           rm -rf _site/tests _site/package.json _site/package-lock.json _site/node_modules
+          cp machines.json _site/
+          for d in */app; do
+            [ -f "$d/index.html" ] || continue
+            m="${d%/app}"
+            if [ -e "_site/$m" ]; then echo "::error::the path /$m/ is already taken"; exit 1; fi
+            mkdir -p "_site/$m"
+            cp -r "$d/." "_site/$m/"
+            rm -rf "_site/${m:?}/tests" "_site/${m:?}/package.json" "_site/${m:?}/package-lock.json" "_site/${m:?}/node_modules"
+          done
+          ls -R _site | head -50
 
       - uses: actions/upload-pages-artifact@v3
         with:

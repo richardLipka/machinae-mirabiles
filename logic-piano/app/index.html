@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Piano — Jevons 1869</title>
+<meta name="description" content="Jevons's logical machine (1869): the 21-key logic piano simulated key by key, with its rods, pins and levers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <div class="lang" role="group" aria-label="Jazyk / Language">
+    <button class="btn sm on" type="button" data-lang="cs" title="Česky">CS</button>
+    <button class="btn sm" type="button" data-lang="en" title="English">EN</button>
+  </div>
+  <p class="over" data-cs="W. Stanley Jevons · Manchester · 1869" data-en="W. Stanley Jevons · Manchester · 1869">W. Stanley Jevons · Manchester · 1869</p>
+  <h1 data-cs="Logické piano" data-en="The Logic Piano">Logické piano</h1>
+  <div class="rule"><span>✦</span></div>
+  <p class="sub" data-cs="První stroj, který mechanicky vyvozoval logické závěry: premisy se „hrají“ na 21 klávesách, tyče s kolíky vyřadí kombinace, které jim odporují, a na čele zůstane to, co z premis plyne."
+     data-en="The first machine to draw logical conclusions mechanically: premises are “played” on 21 keys, rods and pins strike out the combinations that contradict them, and the face keeps what follows from the premises.">První stroj, který mechanicky vyvozoval logické závěry.</p>
+</header>
+
+<main>
+
+  <!-- I. MACHINA -->
+  <section class="panel machine-panel" aria-labelledby="h-machina">
+    <h2 id="h-machina"><span class="num">I.</span> <span data-cs="Stroj" data-en="The machine">Stroj</span></h2>
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="cutaway"> <span data-cs="Sejmout dvířka (vidět posun lišt)" data-en="Take the door off (see the slips move)">Sejmout dvířka</span></label>
+      <label><span data-cs="Rychlost" data-en="Speed">Rychlost</span>
+        <select id="speed">
+          <option value="1200" data-cs="pomalu" data-en="slow">pomalu</option>
+          <option value="650" selected data-cs="středně" data-en="medium">středně</option>
+          <option value="250" data-cs="rychle" data-en="fast">rychle</option>
+        </select>
+      </label>
+    </div>
+    <div class="svg-scroll"><div id="face" class="face"></div></div>
+    <p class="caption" data-cs="Čelo stroje: šestnáct sloupců je šestnáct kombinací čtyř termínů (velké písmeno = termín, malé kurzivou = jeho zápor). Čtyři štěrbiny ve dvířkách ukazují písmena na lištách. Vyřazená kombinace se neztmaví — její tyč sjede o půl palce a ve štěrbinách je prázdný papír (Phil. Trans. 1870, tab. XXXIII, obr. 5). Klávesy: vlevo podmět (zrcadlově, A u kopuly), uprostřed kopula „Is“, vpravo přísudek; Or = „nebo“, Full Stop = konec premisy, Finis = vymazat vše."
+       data-en="The face: the sixteen columns are the sixteen combinations of four terms (capital = the term, small italic = its negative). Four slits in the door show the letters on the slips. A rejected combination is not dimmed: its rod slides half an inch and the slits show blank paper (Phil. Trans. 1870, pl. XXXIII, fig. 5). Keys: subject on the left (mirrored, A next to the copula), the copula “Is” in the middle, predicate on the right; Or = “or”, Full Stop = end of the premise, Finis = clear everything.">Čelo stroje.</p>
+    <p class="trace" id="trace" aria-live="polite"></p>
+  </section>
+
+  <div class="cols">
+    <!-- II. PROPOSITIO -->
+    <section class="panel" aria-labelledby="h-prop">
+      <h2 id="h-prop"><span class="num">II.</span> <span data-cs="Zadání premis" data-en="Entering premises">Zadání premis</span></h2>
+      <div class="buffer" aria-live="polite"><span class="lab" data-cs="Právě hraná premisa" data-en="Premise being played">Právě hraná premisa</span><output id="buffer">—</output></div>
+      <form id="prop-form" class="prop-form" autocomplete="off">
+        <input id="prop" type="text" spellcheck="false" placeholder="A = AB ·|· AC" aria-label="Premisa / Premise">
+        <button class="btn" type="submit" data-cs="Zahrát" data-en="Play">Zahrát</button>
+      </form>
+      <div class="insert" role="group" aria-label="·|·">
+        <button type="button" class="btn sm" data-ins=" ·|· ">·|·</button>
+        <button type="button" class="btn sm" data-ins=" = ">=</button>
+        <button type="button" class="btn sm" data-ins=" is ">is</button>
+      </div>
+      <p class="err" id="prop-err" hidden></p>
+      <details class="howto" open>
+        <summary data-cs="Jak zadávat" data-en="How to enter">Jak zadávat</summary>
+        <div data-cs="&lt;p&gt;Termíny jsou písmena &lt;b&gt;A B C D&lt;/b&gt;, jejich zápor malá písmena &lt;i&gt;a b c d&lt;/i&gt;; vedle sebe = „a zároveň“ (AB). &lt;b&gt;·|·&lt;/b&gt; je Jevonsovo „nebo“ (nevylučovací). &lt;b&gt;A = AB&lt;/b&gt; čti „A je totéž co A, které je B“, tj. „každé A je B“. Zápor: „A není B“ = &lt;b&gt;A = Ab&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;Na klávesách se premisa hraje: písmena podmětu (levá půlka), &lt;b&gt;Is&lt;/b&gt;, písmena přísudku (pravá půlka), &lt;b&gt;Full Stop&lt;/b&gt;. Stroj čte premisu jen jedním směrem — „podmět je přísudek“. Rovnost, která říká něco i obráceně (A = B), proto stránka zahraje dvakrát, jak stojí a obráceně, stejně jako Jevons (§50). Tvar &lt;b&gt;A is B&lt;/b&gt; se zahraje jen jednou.&lt;/p&gt;"
+             data-en="&lt;p&gt;The terms are the letters &lt;b&gt;A B C D&lt;/b&gt;, their negatives the small letters &lt;i&gt;a b c d&lt;/i&gt;; side by side = “and” (AB). &lt;b&gt;·|·&lt;/b&gt; is Jevons's “or” (unexclusive). &lt;b&gt;A = AB&lt;/b&gt; reads “A is the same as A that is B”, i.e. “every A is B”. A negative: “A is not B” = &lt;b&gt;A = Ab&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;On the keys a premise is played: the subject letters (left half), &lt;b&gt;Is&lt;/b&gt;, the predicate letters (right half), &lt;b&gt;Full Stop&lt;/b&gt;. The machine reads a premise one way only — “subject is predicate”. An identity that also says something the other way round (A = B) is therefore played twice, as it stands and converted, as Jevons did (§50). The form &lt;b&gt;A is B&lt;/b&gt; is played once.&lt;/p&gt;"></div>
+      </details>
+      <h3 data-cs="Zadané premisy" data-en="Premises entered">Zadané premisy</h3>
+      <ol id="premises" class="premises"></ol>
+      <h3 data-cs="Význam termínů (nepovinné)" data-en="Meaning of the terms (optional)">Význam termínů</h3>
+      <div class="names" id="names"></div>
+    </section>
+
+    <!-- III. LECTIO -->
+    <section class="panel" aria-labelledby="h-lectio">
+      <h2 id="h-lectio"><span class="num">III.</span> <span data-cs="Odečítání výsledku" data-en="Reading the result">Odečítání výsledku</span></h2>
+      <p class="hint" data-cs="Dotaz se na stroji klade klávesami podmětu: stisk A schová všechno, co není A, a zbylé sloupce jsou „popis“ termínu A. Full Stop čelo obnoví (§42)."
+         data-en="On the machine a query is put with the subject keys: pressing A hides everything that is not A, and the columns left are the “description” of A. Full Stop restores the face (§42).">Dotaz klávesami podmětu.</p>
+      <div class="query" role="group" aria-label="Dotaz / Query" id="query"></div>
+      <form id="q-form" class="prop-form small" autocomplete="off">
+        <input id="q" type="text" spellcheck="false" placeholder="Ab" aria-label="Dotaz / Query">
+        <button class="btn" type="submit" data-cs="Dotaz" data-en="Query">Dotaz</button>
+        <button class="btn" type="button" id="restore">Full Stop</button>
+      </form>
+      <p class="status" id="q-status" aria-live="polite"></p>
+      <h3 data-cs="Čtení obsluhy" data-en="The operator's reading">Čtení obsluhy</h3>
+      <p class="hint" data-cs="Stroj sám závěr nevysloví — ukáže jen zbylé kombinace (to mu vytýkali Venn i Bradley). Převést je na větu musí člověk (§52). Tady to stránka udělá za vás: pro každé písmeno zbylé kombinace a jejich zjednodušení."
+         data-en="The machine does not state a conclusion — it only shows the combinations left (Venn and Bradley held this against it). Turning them into a proposition is the operator's work (§52). Here the page does it for you: for every letter, the combinations left and their simplification.">Čtení obsluhy.</p>
+      <p class="warn" id="vanished" hidden></p>
+      <table class="reading" id="reading"></table>
+    </section>
+  </div>
+
+  <!-- IV. MECHANISMUS -->
+  <section class="panel plate-panel" aria-labelledby="h-mech">
+    <h2 id="h-mech"><span class="num">IV.</span> <span data-cs="Mechanismus" data-en="The mechanism">Mechanismus</span></h2>
+    <p class="hint" data-cs="Zjednodušený řez podle tabule XXXII (obr. 1–2) a XXXIV: každá kombinace je dvojice tyčí přes válec spojená šňůrou — když jedna jde nahoru, druhá klesá. Zadní tyč nese kolíky podmětu, přední kolíky přísudku. Vodorovné čáry jsou páky; každá klávesa táhne drátem jednu páku, která zachytí kolíky ve své řadě. Kolíky písmen jsou osazené „záporně“: tyč kombinace AbCd má kolíky u a, B, c, D — u písmen, která jí chybějí. Proto klávesa X pohne právě tyčemi bez X."
+       data-en="A simplified section after plate XXXII (figs. 1–2) and XXXIV: each combination is a pair of rods slung over a bar by a cord — when one goes up the other goes down. The back rod carries the subject pins, the front rod the predicate pins. The horizontal lines are the levers; each key pulls one lever by a wire, and the lever catches the pins in its row. Letter pins are set “negatively”: the rods of AbCd have pins at a, B, c, D — at the letters it lacks. That is why the key X moves exactly the rods without X.">Mechanismus.</p>
+    <div class="svg-scroll"><div id="mech" class="mech"></div></div>
+    <div class="legend">
+      <div><span class="pos p1">1</span> <span data-cs="výchozí poloha — písmena ve štěrbinách, kolíky písmen proti pákám" data-en="neutral — letters in the slits, letter pins facing the levers">výchozí poloha</span></div>
+      <div><span class="pos p2">2</span> <span data-cs="odhozena klávesou podmětu — mimo sféru premisy (Pure Logic: „vyloučená“)" data-en="thrown by a subject key — outside the premise (Pure Logic: “excluded”)">odhozena klávesou podmětu</span></div>
+      <div><span class="pos p3">3</span> <span data-cs="odhozena opačně klávesou přísudku — v podmětu, ale (zatím) ne v přísudku" data-en="thrown the other way by a predicate key — in the subject, (so far) not in the predicate">odhozena klávesou přísudku</span></div>
+      <div><span class="pos p4">4</span> <span data-cs="o další půl palce dál — „protiřečí“, vyřazena natrvalo; vrátí ji jen Finis" data-en="half an inch further — “contradictory”, struck out for good; only Finis brings it back">vyřazena natrvalo</span></div>
+    </div>
+    <details class="howto">
+      <summary data-cs="Co dělá která klávesa (Phil. Trans. §§37–49)" data-en="What each key does (Phil. Trans. §§37–49)">Co dělá která klávesa</summary>
+      <table class="keys-table">
+        <tr><th data-cs="klávesa" data-en="key">klávesa</th><th data-cs="pohyb tyčí" data-en="rods moved">pohyb tyčí</th><th data-cs="proč" data-en="why">proč</th></tr>
+        <tr><td data-cs="písmeno podmětu X" data-en="subject letter X">písmeno podmětu X</td><td>1 → 2</td><td data-cs="tyče bez X nepatří do podmětu; premisa o nich nic neříká" data-en="rods without X are not in the subject; the premise says nothing of them">tyče bez X nepatří do podmětu</td></tr>
+        <tr><td data-cs="písmeno přísudku X" data-en="predicate letter X">písmeno přísudku X</td><td>1 → 3</td><td data-cs="v podmětu, ale bez X: zatím v rozporu s přísudkem; tyče v poloze 2 mají kolíky mimo páku" data-en="in the subject but without X: so far against the predicate; rods in 2 have their pins off the lever">v podmětu, ale bez X</td></tr>
+        <tr><td>Is (copula)</td><td>3 → 1</td><td data-cs="potřebná u disjunktivního podmětu, jinak nic" data-en="needed for a disjunctive subject, otherwise idle">u disjunktivního podmětu</td></tr>
+        <tr><td>Or <span data-cs="(přísudek)" data-en="(predicate)">(přísudek)</span></td><td>3 → 1, 1 → 2</td><td data-cs="kdo už vyhověl jedné možnosti, je odložen; ostatní dostanou novou šanci" data-en="those that satisfied one alternative are parked; the others get a new chance">nová šance</td></tr>
+        <tr><td>Or <span data-cs="(podmět)" data-en="(subject)">(podmět)</span></td><td>2 → 1, 1 → 3</td><td data-cs="přepne na další možnost podmětu; kopula pak vrátí 3 → 1" data-en="switches to the next alternative of the subject; the copula then returns 3 → 1">další možnost podmětu</td></tr>
+        <tr><td>Full Stop</td><td>2 → 1, 3 → 4</td><td data-cs="kolíky α a β: odložené se vrátí, protiřečící padnou natrvalo" data-en="pins α and β: the parked return, the contradictory fall for good">konec premisy</td></tr>
+        <tr><td>Finis</td><td>* → 1</td><td data-cs="obyčejná a široká páka přes kladku: tabula rasa" data-en="the ordinary and the broad lever over a pulley: tabula rasa">tabula rasa</td></tr>
+      </table>
+      <p class="hint" data-cs="Zjednodušení: provozní kolíky (Or, Is, Full Stop, Finis) jsou na obou tyčích kresleny jednou značkou; u Jevonse mají různé výšky, aby je páka zachytila jen v určité poloze (tab. XXXIV, obr. 7–13). Tady to zastupuje pravidlo v tabulce."
+         data-en="Simplification: the operation pins (Or, Is, Full Stop, Finis) are drawn as one mark on each rod; in Jevons's machine they stand at different heights so that a lever catches them only in a given position (pl. XXXIV, figs. 7–13). Here the rule in the table stands for that.">Zjednodušení.</p>
+    </details>
+  </section>
+
+  <div class="cols">
+    <!-- V. TABULA LOGICA -->
+    <section class="panel" aria-labelledby="h-slate">
+      <h2 id="h-slate"><span class="num">V.</span> <span data-cs="Logická tabulka" data-en="The logical slate">Logická tabulka</span></h2>
+      <p class="hint" data-cs="Táž metoda na papíře: Jevonsova „logická abeceda“ (Pure Logic 1864) — všech 16 kombinací, z nichž se škrtají ty, které odporují některé premise. Stroj dělá přesně tohle, jen tyčemi místo tužky."
+         data-en="The same method on paper: Jevons's “logical alphabet” (Pure Logic 1864) — all 16 combinations, from which those contradicting a premise are struck out. The machine does exactly this, with rods instead of a pencil.">Táž metoda na papíře.</p>
+      <table class="slate" id="slate"></table>
+    </section>
+
+    <!-- VI. EXEMPLA -->
+    <section class="panel" aria-labelledby="h-ex">
+      <h2 id="h-ex"><span class="num">VI.</span> <span data-cs="Jevonsovy příklady" data-en="Jevons's examples">Jevonsovy příklady</span></h2>
+      <ul class="examples" id="examples"></ul>
+      <figure class="plates">
+        <a href="https://archive.org/download/philtrans01714956/page/n22.jpg" target="_blank" rel="noopener"><img src="https://archive.org/download/philtrans01714956/page/n22_w400.jpg" alt="Plate XXXII" loading="lazy"></a>
+        <a href="https://archive.org/download/philtrans01714956/page/n23.jpg" target="_blank" rel="noopener"><img src="https://archive.org/download/philtrans01714956/page/n23_w400.jpg" alt="Plate XXXIII" loading="lazy"></a>
+        <a href="https://archive.org/download/philtrans01714956/page/n24.jpg" target="_blank" rel="noopener"><img src="https://archive.org/download/philtrans01714956/page/n24_w400.jpg" alt="Plate XXXIV" loading="lazy"></a>
+        <a href="https://archive.org/download/principlesofscie01jevouoft/page/n5.jpg" target="_blank" rel="noopener"><img src="https://archive.org/download/principlesofscie01jevouoft/page/n5_w400.jpg" alt="Frontispiece, Principles of Science 1874" loading="lazy"></a>
+        <figcaption data-cs="Tabule XXXII–XXXIV z Phil. Trans. 160 (1870): tyče a kolíky, klávesnice a čelo, páky v plné velikosti; frontispis The Principles of Science (1874). Volné dílo, Internet Archive. Fotografie dochovaného stroje (History of Science Museum, Oxford, inv. 18230) najdete v katalogu muzea."
+           data-en="Plates XXXII–XXXIV from Phil. Trans. 160 (1870): rods and pins, keyboard and face, the levers at full size; frontispiece of The Principles of Science (1874). Public domain, Internet Archive. Photographs of the surviving machine (History of Science Museum, Oxford, inv. 18230) are in the museum's catalogue.">Tabule z Phil. Trans. 1870.</figcaption>
+      </figure>
+    </section>
+  </div>
+</main>
+
+<footer class="fontes">
+  <h2 data-cs="Prameny" data-en="Sources">Prameny</h2>
+  <ul id="fontes"></ul>
+  <p class="credit">
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/arca-musarithmica/tree/main/logic-piano" rel="noopener">GitHub</a>
+    <span id="machines"></span>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT" data-en="code: MIT licence">kód: licence MIT</span>
+    <span aria-hidden="true">·</span>
+    <a class="kiv" href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs-title="Katedra informatiky a výpočetní techniky, Fakulta aplikovaných věd, Západočeská univerzita v Plzni" data-en-title="Department of Computer Science and Engineering, Faculty of Applied Sciences, University of West Bohemia"><span data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</span></a>
+  </p>
+</footer>
+</div>
+</body>
+</html>

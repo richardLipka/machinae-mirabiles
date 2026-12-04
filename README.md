@@ -10,6 +10,8 @@ the voices in their ranges. Every step is shown with its source page.
 
 **Live:** <https://richardlipka.github.io/arca-musarithmica/>
 
+**Also in this repository:** [the Logic Piano](logic-piano/README.md), Jevons's logical machine of 1869, key by key with its rods and pins — <https://richardlipka.github.io/arca-musarithmica/logic-piano/>
+
 * **Syntagma I complete** — prose (Pinax I–II) and the ten metres (Pinax III–XI), all twelve tones, three
   mensurations with mensural perfection, *musica ficta*, voice ranges from the plate (Iconismus XIV).
 * **Syntagma II, the florid style** (Pinax I–VI, pp. 103–121): staggered entries, melismas, every voice
@@ -42,6 +44,31 @@ python -m http.server 8000 --directory docs/mockup
 ```
 
 and open <http://localhost:8000/>. Tests (Node 22+): `cd docs/mockup && npm test`.
+
+## Machines in this repository
+
+The repository is a small collection of period machines, each simulated from its own sources:
+
+| Machine | Folder | Live |
+|---|---|---|
+| Arca musarithmica (Kircher, 1650) | [docs/mockup](docs/mockup) | <https://richardlipka.github.io/arca-musarithmica/> |
+| The Logic Piano (Jevons, 1869) | [logic-piano](logic-piano/README.md) | <https://richardlipka.github.io/arca-musarithmica/logic-piano/> |
+
+### Adding a machine
+
+1. Create a top-level folder `<machine>/` with `app/` (the page: `index.html`, plain ES modules, no build step)
+   and `docs/` (sources and design), plus `README.md` and `README.cs.md`.
+2. Put tests in `app/tests/*.test.js` and an `app/package.json` whose `npm test` runs them
+   (`node --test "tests/*.test.js"`). A `package-lock.json` makes the workflow run `npm ci` first.
+3. Add an entry to [machines.json](machines.json) (`id`, `path: "<machine>/"`, `title` in cs/en, `maker`,
+   `year`). The footer of every page lists the other machines from this file; the workflow fails if a folder
+   with `app/index.html` is missing from it.
+4. Give the footer of the new page a `<span id="machines">` and call `renderMachines("<id>", "../")` (copy the
+   function from `logic-piano/app/app.js`).
+5. Add a preview server on a free port to the local launch config, and a row to the table above.
+
+On a push to `main` the Pages workflow runs the tests of the Arca and of every `*/app`, then publishes the
+Arca at the root and each machine at `/<machine>/`. Nothing else needs changing.
 
 ## Documents
 

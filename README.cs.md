@@ -10,6 +10,8 @@ jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
 
 **Online:** <https://richardlipka.github.io/arca-musarithmica/>
 
+**V tomto repozitáři také:** [Logické piano](logic-piano/README.cs.md), Jevonsův logický stroj z roku 1869, klávesa po klávese i s tyčemi a kolíky — <https://richardlipka.github.io/arca-musarithmica/logic-piano/>
+
 * **Celé Syntagma I** — próza (Pinax I–II) a deset meter (Pinax III–XI), všech dvanáct tónů, tři menzury
   včetně menzurální perfekce, *musica ficta*, rozsahy hlasů podle rytiny (Iconismus XIV).
 * **Syntagma II, florid sloh** (Pinax I–VI, s. 103–121): postupné nástupy, melismata, každý hlas
@@ -41,6 +43,19 @@ python -m http.server 8000 --directory docs/mockup
 ```
 
 a otevřít <http://localhost:8000/>. Testy (Node 22+): `cd docs/mockup && npm test`.
+
+## Stroje v tomto repozitáři
+
+Repozitář je malá sbírka dobových strojů, každý simulovaný podle vlastních pramenů:
+
+| Stroj | Složka | Online |
+|---|---|---|
+| Arca musarithmica (Kircher, 1650) | [docs/mockup](docs/mockup) | <https://richardlipka.github.io/arca-musarithmica/> |
+| Logické piano (Jevons, 1869) | [logic-piano](logic-piano/README.cs.md) | <https://richardlipka.github.io/arca-musarithmica/logic-piano/> |
+
+Postup přidání dalšího stroje (složka `<stroj>/app` a `<stroj>/docs`, testy, záznam v `machines.json`)
+popisuje [anglické README](README.md#adding-a-machine). Workflow pak stroj sám otestuje a publikuje na
+`/<stroj>/`.
 
 ## Dokumenty
 

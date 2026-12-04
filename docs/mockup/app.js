@@ -640,11 +640,28 @@ function renderAll() {
   renderControls(); renderLines(); renderTones(); renderRack(); renderPinax(); renderScore(); renderRatio(); renderCylinder();
 }
 
+// The other machines of the collection, from machines.json at the site root (absent when this folder is
+// served on its own: then the footer simply has no list).
+async function renderMachines(self, base) {
+  const box = document.getElementById("machines");
+  if (!box) return;
+  try {
+    const r = await fetch(`${base}machines.json`);
+    if (!r.ok) return;
+    const others = (await r.json()).filter(m => m.id !== self);
+    if (!others.length) return;
+    const lang = document.documentElement.lang === "en" ? "en" : "cs";
+    const q = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    box.innerHTML = `<span aria-hidden="true">·</span> <span data-cs="další stroje:" data-en="other machines:">${lang === "cs" ? "další stroje:" : "other machines:"}</span> ` +
+      others.map(m => `<a href="${base}${q(m.path)}" data-cs="${q(m.title.cs)} (${m.year})" data-en="${q(m.title.en)} (${m.year})">${q(m.title[lang])} (${m.year})</a>`).join(", ");
+  } catch { /* no list */ }
+}
+
 function init() {
   state.text = $("txt").value;
   readHash();
   $("txt").value = state.text;
-  applyLang(); renderFontes();
+  applyLang(); renderFontes(); renderMachines("arca", "");
   const help = initHelp(() => state.lang);
   initCylinder({ getScore: () => S, L });
   let deb = null;

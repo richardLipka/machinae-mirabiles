@@ -14,6 +14,7 @@ doi:10.3931/e-rara-26092, Public Domain Mark). Findings and procedure: `../sourc
 | `check.py` | self-check of one rod file (structure, note counts, consonance) |
 | `cylinder-p313.json` | Kircher's cylinder *cantilena* (MU II p. 313): voices, measures, doubtful notes; feeds `docs/mockup/data/cylinder.js` |
 | `cylinder_verify.py` | looks for every predicted pin on the p. 315 grid (needs the full-resolution scan of e-rara id 8404361) |
+| `florid/` | Syntagma II (florid style, Pinax I–VI): provisional first reading, its self-check and the generator of `docs/mockup/data/florid.js` — see `florid/README.md` |
 | `BRIEF.md`, `RECHECK.md` | the instructions the readers worked from (paths point to the working scratch folder) |
 
 Cashner's data served only as an oracle that pointed at places to re-read; nothing from it is stored here.

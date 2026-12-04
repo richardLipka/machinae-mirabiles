@@ -12,10 +12,15 @@ the voices in their ranges. Every step is shown with its source page.
 
 * **Syntagma I complete** — prose (Pinax I–II) and the ten metres (Pinax III–XI), all twelve tones, three
   mensurations with mensural perfection, *musica ficta*, voice ranges from the plate (Iconismus XIV).
+* **Syntagma II, the florid style** (Pinax I–VI, pp. 103–121, *provisional*): staggered entries, melismas,
+  every voice with its own rhythm; underlay syllable by syllable or as an incipit (Kircher gives no rule).
+  The transcription is a first reading — some permutations still fail the self-check (notes ≠ digits or
+  voices of unequal length) and are left out of the lot until they are re-read.
 * **Our own transcription** of every table from the 1650 print (e-rara, UB Basel, public domain), read
   twice, with a blind third reading where readings differed; misprints are kept and corrected by an
   errata layer that cites its evidence (consonance test, parallel copies).
-* **Output:** white mensural notation, organ playback, MIDI (four tracks, syllables as lyrics), a trace
+* **Output:** white mensural notation or modern notation (engraved by [Verovio](https://www.verovio.org/),
+  LGPL, loaded from a CDN), organ playback, MIDI (four tracks, syllables as lyrics), MEI 5 download, a trace
   "why it came out this way".
 * **Cylindrus phonotacticus** (another period source, book IX, pp. 312–315): the ark's output, or
   Kircher's own four-voice example, pinned onto his music cylinder and played; the example is checked

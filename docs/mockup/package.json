@@ -1,1 +1,1 @@
-{ "name": "arca-mockup", "private": true, "type": "module", "scripts": { "test": "node --test \"tests/*.test.js\"" } }
+{"name":"arca-mockup","private":true,"type":"module","scripts":{"test":"node --test \"tests/*.test.js\""},"devDependencies":{"verovio":"6.3.0"}}

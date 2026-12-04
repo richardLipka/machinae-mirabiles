@@ -24,6 +24,10 @@ jobs:
         with:
           node-version: 24
 
+      - name: Install test dependencies (Verovio, for the MEI tests)
+        working-directory: docs/mockup
+        run: npm ci
+
       - name: Run tests
         working-directory: docs/mockup
         run: npm test
@@ -33,7 +37,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r docs/mockup/. _site/
-          rm -rf _site/tests _site/package.json
+          rm -rf _site/tests _site/package.json _site/package-lock.json _site/node_modules
 
       - uses: actions/upload-pages-artifact@v3
         with:

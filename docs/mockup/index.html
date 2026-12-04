@@ -37,9 +37,14 @@
 
     <div class="controls">
       <label>Stylus</label>
-      <div class="seg">
-        <button class="btn sm on" type="button">Simplex</button>
-        <button class="btn sm" type="button" disabled data-cs-title="Syntagma II — v další fázi" data-en-title="Syntagma II — later phase">Floridus</button>
+      <div class="seg" id="stylus">
+        <button class="btn sm on" type="button" data-st="simplex" data-cs-title="Syntagma I — prostý sloh: nota proti notě, Pinax I–XI" data-en-title="Syntagma I — simple style: note against note, Pinax I–XI">Simplex</button>
+        <button class="btn sm" type="button" data-st="floridus" data-cs-title="Syntagma II — florid sloh: postupné nástupy, melismata, Pinax I–VI (MU II, s. 103–121)" data-en-title="Syntagma II — florid style: staggered entries, melismas, Pinax I–VI (MU II, pp. 103–121)">Floridus</button>
+      </div>
+      <label id="underlay-lab" hidden data-cs="Textus" data-en="Underlay">Textus</label>
+      <div class="seg" id="underlay" hidden>
+        <button class="btn sm" type="button" data-u="syllabatim" data-cs-title="Slabika po slabice, poslední slabika na poslední notu, mezi nimi melisma (pravidlo doplněno — Kircher žádné nedává)" data-en-title="Syllable by syllable, the last syllable on the last note, a melisma between (our rule — Kircher gives none)">Syllabatim</button>
+        <button class="btn sm" type="button" data-u="incipit" data-cs-title="Celý verš pod první notou — jak Kircher tiskne své paradigmy" data-en-title="The whole line under the first note — as Kircher prints his paradigms">Incipit</button>
       </div>
       <label for="metrum">Metrum</label>
       <select id="metrum"></select>
@@ -77,7 +82,7 @@
   <!-- II. ARCA -->
   <section class="panel arca-panel" aria-labelledby="h-arca">
     <h2 id="h-arca"><span class="num" style="color:var(--gilt-hi)">II.</span> Arca</h2>
-    <p class="gloss" data-cs="Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I. Vytažená tyč = zobrazený pinax; řádek permutace lze zvolit rukou, jak to dělal Kircherův uživatel." data-en="The lid with the tone table; below it the rods (pinakes) of Syntagma I. The pulled rod is the one shown; a permutation can be chosen by hand, as Kircher's user did.">Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I.</p>
+    <p class="gloss" data-cs="Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I (prostý sloh) nebo II (florid). Vytažená tyč = zobrazený pinax; řádek permutace lze zvolit rukou, jak to dělal Kircherův uživatel." data-en="The lid with the tone table; below it the rods (pinakes) of Syntagma I (simple style) or II (florid). The pulled rod is the one shown; a permutation can be chosen by hand, as Kircher's user did.">Víko s tabulkou tónů, pod ním tyče (pinakes) Syntagmatu I nebo II.</p>
     <div class="cabinet">
       <div class="inlay">
         <h3>Tabula <span class="r">Tonorum</span> <span style="font-family:var(--f-ui);font-style:italic;font-size:13px;letter-spacing:0" data-cs="— vnitřní strana víka (Iconismus XIV)" data-en="— inside of the lid (Iconismus XIV)">— vnitřní strana víka (Iconismus XIV)</span></h3>
@@ -85,7 +90,7 @@
       </div>
       <div class="rack-wrap">
         <div>
-          <div class="syntagma-tag">Syntagma I · Simplex</div>
+          <div class="syntagma-tag" id="syntagma-tag">Syntagma I · Simplex</div>
           <div class="rack" id="rack" role="listbox" aria-label="Pinakes"></div>
         </div>
         <div class="inlay pinax" id="pinax"></div>
@@ -109,12 +114,12 @@
       <button class="btn" id="stop" type="button">■ Siste</button>
       <button class="btn" id="again" type="button" data-cs-title="Nový los (zruší ruční volby)" data-en-title="New lot (clears hand choices)">⚄ Sors nova</button>
       <span class="sp"></span>
-      <div class="seg"><button class="btn sm on" type="button">Mensuralis</button><button class="btn sm" type="button" disabled data-cs-title="Moderní notace (Verovio) — v implementaci" data-en-title="Modern notation (Verovio) — in the implementation">Moderna</button></div>
+      <div class="seg" id="notatio"><button class="btn sm" type="button" data-n="mensural" data-cs-title="Bílá menzurální notace jako v tisku 1650" data-en-title="White mensural notation as in the 1650 print">Mensuralis</button><button class="btn sm" type="button" data-n="modern" data-cs-title="Moderní notace (sazba Verovio, hodnoty zkrácené na polovinu)" data-en-title="Modern notation (engraved by Verovio, values halved)">Moderna</button></div>
       <button class="btn sm" id="midi" type="button" data-cs-title="Stáhnout MIDI (4 stopy, varhany, slabiky jako lyrics)" data-en-title="Download MIDI (4 tracks, organ, syllables as lyrics)">MIDI ⤓</button>
-      <button class="btn sm" type="button" disabled data-cs-title="MEI — v implementaci" data-en-title="MEI — in the implementation">MEI ⤓</button>
+      <button class="btn sm" id="mei" type="button" data-cs-title="Stáhnout MEI 5 (moderní notace, slabiky, ficta jako redakční posuvky)" data-en-title="Download MEI 5 (modern notation, syllables, ficta as editorial accidentals)">MEI ⤓</button>
     </div>
     <p class="warn" id="warn"></p>
-    <div class="paper"><svg id="score" class="score" role="img" aria-label="Partitura / score"></svg></div>
+    <div class="paper"><svg id="score" class="score" role="img" aria-label="Partitura / score"></svg><div id="modern" class="modern" hidden></div></div>
     <p class="sors" id="sors"></p>
   </section>
 
@@ -144,7 +149,7 @@
 <footer class="fontes">
   <h2>Fontes</h2>
   <ul id="fontes"></ul>
-  <p class="mock-note" data-cs="Funkční mockup: celé Syntagma I (Pinax I–XI, próza a deset meter) přepsané ze skenu tisku 1650; tabulka tónů, afekty a rozsahy hlasů z rytiny Iconismus XIV. Syntagma II až v implementaci." data-en="Working mockup: the whole of Syntagma I (Pinax I–XI, prose and ten metres) transcribed from a scan of the 1650 print; tone table, affects and voice ranges from the Iconismus XIV engraving. Syntagma II comes with the implementation.">Funkční mockup</p>
+  <p class="mock-note" data-cs="Funkční mockup: celé Syntagma I (Pinax I–XI, próza a deset meter) přepsané ze skenu tisku 1650; tabulka tónů, afekty a rozsahy hlasů z rytiny Iconismus XIV. Syntagma II (florid, Pinax I–VI) zatím jako předběžný první přepis." data-en="Working mockup: the whole of Syntagma I (Pinax I–XI, prose and ten metres) transcribed from a scan of the 1650 print; tone table, affects and voice ranges from the Iconismus XIV engraving. Syntagma II (florid, Pinax I–VI) as a provisional first reading.">Funkční mockup</p>
   <p class="credit">
     © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
     <span aria-hidden="true">·</span>

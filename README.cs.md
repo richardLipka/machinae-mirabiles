@@ -12,10 +12,15 @@ jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
 
 * **Celé Syntagma I** — próza (Pinax I–II) a deset meter (Pinax III–XI), všech dvanáct tónů, tři menzury
   včetně menzurální perfekce, *musica ficta*, rozsahy hlasů podle rytiny (Iconismus XIV).
+* **Syntagma II, florid sloh** (Pinax I–VI, s. 103–121, *předběžně*): postupné nástupy, melismata, každý
+  hlas s vlastním rytmem; text slabiku po slabice nebo jako incipit (Kircher pravidlo nedává). Přepis je
+  první čtení — některé permutace ještě neprojdou kontrolou (noty ≠ číslice nebo hlasy nestejně dlouhé)
+  a do losu se nedostanou, dokud nebudou přečteny znovu.
 * **Vlastní přepis** všech tabulek z tisku 1650 (e-rara, UB Basel, volné dílo), čtený dvakrát a tam, kde
   se čtení lišila, potřetí naslepo; tiskové chyby jsou zachovány a opravuje je vrstva errat, která uvádí
   důkaz (test konsonance, paralelní exempláře).
-* **Výstup:** bílá menzurální notace, přehrávání na varhany, MIDI (čtyři stopy, slabiky jako text),
+* **Výstup:** bílá menzurální notace nebo moderní notace (sazba [Verovio](https://www.verovio.org/), LGPL,
+  načítaná z CDN), přehrávání na varhany, MIDI (čtyři stopy, slabiky jako text), stažení MEI 5,
   zdůvodnění „proč to vyšlo takto“.
 * **Cylindrus phonotacticus** (jiný dobový pramen, kniha IX, s. 312–315): výstup Arcy nebo Kircherova
   vlastní čtyřhlasá ukázka napíchaná na jeho hudební válec a přehraná; ukázka je ověřena proti mřížce

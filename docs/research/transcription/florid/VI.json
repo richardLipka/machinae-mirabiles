@@ -1,0 +1,467 @@
+{
+ "pinax": "VI",
+ "pages": [
+  119,
+  120,
+  121
+ ],
+ "scanIds": [
+  8404155,
+  8404156,
+  8404157
+ ],
+ "title": "PINAX VI. Musarithmos Melothesias Floridae & artificiosae continens. Pro metris sapphicis quibuslibet Hendecasyllabis.",
+ "columns": [
+  {
+   "label": "Stropha I",
+   "tones": "Toni I. II. III. IV. IX. X.",
+   "page": 119,
+   "box": [
+    250,
+    1013,
+    1977,
+    2455
+   ],
+   "perms": [
+    {
+     "v": [
+      "3235434554342323",
+      "878875876567177",
+      "5533282382536545",
+      "85865345673"
+     ],
+     "r": [
+      "Sb Mn Sm Mn Fs Fs Mn Sb MnD Mn Mn Sm Sm Mn Sm Mn",
+      "Sb Mn Mn Sb Mn Sm SmD Fs Fs Fs Mn Mn Mn Sb Sb",
+      "SbD Sm Sm Mn Sm Sm Mn Sb Sm Mn Sm Sm Mn Sm Mn Sb",
+      "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "554323332344",
+      "7721788676567",
+      "55555551712",
+      "33715334541"
+     ],
+     "r": [
+      "Mn SmD Fs Mn Mn SmD Fs Sm Fs Fs Sb Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Mn Fs Fs Mn Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "8788735436545",
+      "55545556582323",
+      "323282887345677",
+      "15865345673"
+     ],
+     "r": [
+      "Sb Mn Mn Sb Mn Mn Mn Mn MnD Mn Sm Mn Sb",
+      "Sb Mn Sb Mn Mn MnD Sm Mn Mn Mn Sm Mn Sm Sb",
+      "Sb Mn Sb Sm Sm Mn Mn Sb Mn Sm Mn Fs Fs Mn Sb",
+      "Sb Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "33345432217671",
+      "5556517655455",
+      "88888778232123",
+      "14341556651"
+     ],
+     "r": [
+      "Mn Sm Sm Mn MnD Mn Sm Sm Sm MnD Fs Fs Mn Sb",
+      "Mn Sm Sm Mn Sm Fs Fs Mn Mn MnD Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm SmD Fs Sm Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "4453255422282332282347554321717",
+      "77587337777577777558766577171554345",
+      "44534554532833235543282",
+      "7758733758765443332151565"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn MnD Sm Mn MnD Sm Mn Mn Mn MnD Sm Mn Mn MnD Sm Sb Sb Mn Mn MnD Sm Mn Mn Mn Mn Sb Sb",
+      "MnR Mn MnD Sm Mn Mn MnD Sm Mn MnD Sm Mn Mn Mn MnD Sm Mn Mn Mn Mn Mn Mn MnD Sm Sb Mn Mn Mn Mn Sm Sm MnD Fs Fs Mn Sb",
+      "BrR BrR MnR Mn Mn Mn Mn Mn MnD Sm Mn Mn MnD Sm Mn Mn Mn Mn Sb MnR Mn MnD Sm Mn Mn Sb Sb",
+      "BrR BrR MnR Mn MnD Sm Mn Mn MnD Sm Mn Mn MnD Sm Mn Mn MnD Sm Mn Mn MnD Sm Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "88887447777",
+      "55555665545",
+      "33332328223332823",
+      "1111544345673"
+     ],
+     "r": [
+      "Mn Sm Sm Mn Mn MnD Sm Mn Mn Sb Sb",
+      "Mn Sm Sm Mn Mn MnD Sm Mn Mn Sb Sb",
+      "Mn Sm Sm Mn Sm Mn Fs Fs Sm Sm Mn Mn Sm Fs Fs Mn Sb",
+      "Mn Sm Sm Mn Mn MnD Sm Sm Sm Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "767878823323",
+      "565555565677",
+      "2223233834545",
+      "54515334173"
+     ],
+     "r": [
+      "SmR Sm Sm Sm Mn Sm SmR SmR Fs Fs Sm Sm Sm Sm Mn",
+      "SmR Sm Sm Sm Mn Sm Fs Fs Sm Fs Fs Sb Mn",
+      "SmR Sm Sm Sm Mn Sm Fs Fs Sm Sm Sm Sm Mn Mn",
+      "SmR Sm Sm Sm Mn Sm Fs Fs Sm Sm Sb Mn"
+     ]
+    },
+    {
+     "v": [
+      "232171712325434323",
+      "77755455576765655",
+      "5543283334543438287878",
+      "5371563332173451"
+     ],
+     "r": [
+      "MnD Sm Mn Mn Mn Sb Mn Mn Mn Sb Mn MnD Fs Fs MnD Sm Mn Sb",
+      "MnD Sm Mn Mn MnD Sm Mn MnD Sm Sb Mn MnD Fs Fs Sb Sb Sb",
+      "MnD Sm Mn Mn Mn Mn Mn Mn Mn Mn Mn Sm Sm Mn Mn MnD Fs Fs Sm Mn Sm Sb",
+      "MnD Sm Mn Mn Mn Mn Mn MnD Sm Mn Sb Mn Mn Sb Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "33321225842732115171",
+      "55171767167556555",
+      "8885653422844323",
+      "5147514551"
+     ],
+     "r": [
+      "MnR SmR Sm Sm Sm Sm Sm Mn Sm Mn Mn Sm Mn Mn MnD Fs Fs Sm Sm Sb Mn Sb",
+      "MnR SmR Sm Sm Sm Sm Mn Fs Fs Mn Mn Mn Mn MnD Sm Mn Sb Sb Sb",
+      "MnR SmR Sm Sm Sm Sm Sm Sb Mn MnD Mn Sm MnD Sm Mn Mn Sb Sb",
+      "BrR MnR Mn Mn Mn Mn Mn Mn Mn Sb Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "77712332717171",
+      "555545845543455",
+      "2221776566733282823",
+      "555321173651"
+     ],
+     "r": [
+      "Mn Sm Sm Mn Mn MnD Sm Mn Mn Sb Mn Sb Mn Sb",
+      "Mn Sm Sm Mn Mn Mn Mn Mn Mn Mn Sb Sm Sm Sb Sb",
+      "Mn Sm Sm MnD Sm Sm Fs Fs Sm Sm MnD Sm Mn Sm Sm Mn Mn Mn Sb",
+      "Mn Sm Sm Mn Mn Mn Mn Mn Mn Sb Br Sb"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Stropha II",
+   "tones": "Toni I. II. III. IV. IX. X.",
+   "page": 120,
+   "box": null,
+   "perms": [
+    {
+     "v": [
+      "5543212176667",
+      "77121554545",
+      "55675432822322",
+      "237867852125"
+     ],
+     "r": [
+      "Sb MnD Sm MnD Fs Fs Mn Sb Mn Mn Mn Sb Sb",
+      "Sb Sm Sm Mn Sb Sb Sb Mn Sb Mn Sb",
+      "Sb Sm Sm Mn Mn Sb MnD Fs Fs Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "233228766555",
+      "77877554443232",
+      "454443211717",
+      "756773344515"
+     ],
+     "r": [
+      "Mn Sm Sm Sm Sm SmD Fs Sm Sm Mn Sb Sb",
+      "Sb Sm Sm Sm Sm Sm Sm Sm Sm Sm Fs Fs Sb Mn",
+      "Mn Sm Sm Sm Sm SmD Fs Sm Sm Mn Sb Sb",
+      "Mn Sm Sm Sm Sm Sm Sm Sm Sm Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "712348824321717671",
+      "57654255455",
+      "271176712332823",
+      "543218651"
+     ],
+     "r": [
+      "SmD Fs Sm Sm Mn Sm Sm MnD Sm MnD Sm Sm Sm MnD Fs Fs Mn Sb",
+      "Mn Mn Mn Mn Mn Mn Sb MnD Sm Sb Sb",
+      "Mn Mn Mn MnD Fs Fs Mn Sm Sm Mn MnD Fs Fs Sb Sb",
+      "Sb Mn Mn Sb Mn Sb Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "332177111767",
+      "776555545545",
+      "55543222322",
+      "334551125125"
+     ],
+     "r": [
+      "Sb Mn Sm Sm Sm Sm Sm Sm Mn Mn Sb Sb",
+      "Sb Mn Mn Sm Sm Sm Sm Mn Mn Mn Mn Sb",
+      "Sb Sm Sm Sb Mn Sm Sm Mn Mn Mn Sb",
+      "Sb Mn Mn Sm Sm Sm Sm Mn Mn Mn Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "5554328233347",
+      "777756771765",
+      "3332345332823",
+      "33371736543"
+     ],
+     "r": [
+      "Sb Mn Mn Mn MnD Fs Fs Mn Mn Sb Mn Sb Sb",
+      "Sb Mn Mn Mn Sm Sm Sb Mn Sb Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Sb Mn Sb MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "23322554323282",
+      "77777776555",
+      "454443317151767",
+      "75677334515"
+     ],
+     "r": [
+      "SmR Sm SmD Fs Sm Sm Sm Sm Mn Sm Sm SbD Sm Sm Sb",
+      "SmR Sm SmD Fs Sm Sm Sm Sm Mn Mn Br Sb",
+      "SmR Sm SmD Fs Sm Sm Sm Sm Mn Mn Sm Sm Sb Sm Sm Sb",
+      "SmR Sm SmD Fs Sm Sm Sm Sm Mn Mn Sb Br"
+     ]
+    },
+    {
+     "v": [
+      "11217333545",
+      "55555771777",
+      "332325533323",
+      "11715336373"
+     ],
+     "r": [
+      "SmR Sm Sm Sm Mn Mn MnD Sm Sm Sm Mn Sb",
+      "SmR Sm Sm Sm Mn Mn MnD Sm Sm Sm Mn Sb",
+      "SmR Sm Sm Sm Mn Mn MnD Sm Sm Sm Sm Sm Sb",
+      "SmR Sm Sm Sm Mn Mn MnD Sm Sm Sm Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "888733271171",
+      "55455665555",
+      "33282884323",
+      "86653445151"
+     ],
+     "r": [
+      "Sb MnD Sm Mn Mn Mn Mn Mn Mn Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Sm Sm Mn Mn Mn Sb Mn Sb Sb",
+      "Sb MnD Sm Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "432824334543217171",
+      "217676765671132765455",
+      "4328255765432823",
+      "765444321112345651"
+     ],
+     "r": [
+      "MnR MnD Fs Fs Sm Sm Sb Mn Sm Sm Sm Sm Sm Fs Fs Sm Mn Sm Sb",
+      "MnD Fs Fs Sm Sm Sm Mn Fs Fs Sm Sm Mn Mn Sm Sm Sm Sm Sm Sm Mn Sb",
+      "SbR MnD Fs Fs MnD Sm Mn MnD Fs Fs Sm Fs Fs Sm Sm Mn Sb",
+      "MnD Fs Fs Mn Mn MnD Fs Fs Mn Mn Sm Sm Sm Sm Sm Sm Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "88278665555",
+      "56655444323",
+      "344431171171",
+      "84451445151"
+     ],
+     "r": [
+      "Mn Sm Sm Mn Mn Sm Sm Sm Sm Sb Sb",
+      "Mn Sm Sm Mn Mn Sm Sm Sm Sm Sb Sb",
+      "Mn Sm Sm Mn Mn Sm Sm Sm Sm Mn Mn Sb",
+      "Mn Sm Sm Mn Mn Sm Sm Sm Sm Sb Sb"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Stropha III",
+   "tones": "Toni I. II. III. IV. IX. X.",
+   "page": 121,
+   "box": null,
+   "perms": [
+    {
+     "v": [
+      "321716711171",
+      "77555443455",
+      "54323888232823",
+      "37853446651"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn SmD Fs Sm Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Sm Sm SmD Fs Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm SmD Fs Sm Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "34444327717671",
+      "56677165455",
+      "88822542823",
+      "14234556651"
+     ],
+     "r": [
+      "Sb Sm Sm Sm Sm MnD Sm Sm Sm MnD Fs Fs Mn Sb",
+      "Sb Sm Sm Sm Sm MnD Sm MnD Sm Sb Sb",
+      "Sb Sm Sm Sm Sm MnD Sm Mn Mn Sb Sb",
+      "Sb Mn Mn MnD Sm Sm Sm Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "23323555655",
+      "78887888887878",
+      "5555533344323",
+      "53151888451"
+     ],
+     "r": [
+      "Sb Mn Mn Sb Sb SmD Fs Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Sb SmD Fs Sm Sm Sm Mn Sm Sb",
+      "Sb Mn Mn Sb Sb SmD Fs Sm Sm Sm Sm Mn Sb",
+      "Sb Mn Mn Sb Sb SmD Fs Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "56535443323",
+      "11717665555",
+      "342838888878",
+      "14563441151"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "33287823655",
+      "7775555117171",
+      "554323284323",
+      "33785876451"
+     ],
+     "r": [
+      "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sm Mn Sm Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Mn Sm Mn Sb",
+      "Mn Sm Sm Mn Mn SmD Fs Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "3332171127171",
+      "77775556655",
+      "555432384323",
+      "33378534451"
+     ],
+     "r": [
+      "SmR Sm Sm Sm Sm Sm Mn Mn Sm Sm Sm Mn Sm Sb",
+      "SmR Sm Sm Sm Sm Sm Mn Mn Sm Sm Sb Sb",
+      "SmR Sm Sm Sm Sm Sm Mn Mn Sm Mn Sm Mn Sb",
+      "SmR Sm Sm Sm Sm Sm Mn Mn Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "3332234554323",
+      "55677176555",
+      "333448833171",
+      "88877634151"
+     ],
+     "r": [
+      "Sm Fs Fs Sm Sm SmD Fs SmD Fs Sm Sm Mn Sb",
+      "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb",
+      "Sm Fs Fs Sm Sm Sm Sm Sm Sm MnD Sm Sb",
+      "Sm Fs Fs Sm Sm Mn Mn Sm Sm Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "33328772228767117333217114323",
+      "5555455777654345457777555655",
+      "557112217655554323127171",
+      "8887655533378534451"
+     ],
+     "r": [
+      "SmR SmD Fs Sm Sm Sm Mn Sm SmD Fs Sm SmD Fs SmD Fs Mn Mn Sm SmD Fs Sm Sm Sm Sm Sm MnD Mn Sm Mn Sb",
+      "SmR SmD Fs Sm SmD Fs Mn Sm SmD Fs Sm Sm Mn Sm Fs Fs Mn Sm Sm SmD Fs Sm Sm Sm Sm Sm Sb Sb Sb",
+      "BrR SmR SmD Fs Sm Sm Sm Sm Sm SmD Fs Mn Sm SmD Fs Sm Sm Sm Sm Sm Mn Mn Sm Mn Sm Sb",
+      "SmR SmD Fs Sm Sm Sm SmD Fs Sb BrR SmR SmD Fs Sm Sm Sm Sm Sm Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "5654345484323",
+      "88888888888",
+      "343656566545",
+      "14841434411"
+     ],
+     "r": [
+      "MnR Mn Mn Mn Sb Mn Sb Mn Sm Sm Sb Sm Sm Sb",
+      "MnR Mn Mn Mn Sb Mn Mn Mn Mn Sb Sb Sb",
+      "MnR Mn Mn Mn Sb Mn Sb Mn Sb Mn Sm Sm Sb",
+      "MnR Mn Mn Mn Sb Mn Sb Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "332171176553543717327171",
+      "77755345432377755345655",
+      "55432883127171532328384323",
+      "3378566345133785663451"
+     ],
+     "r": [
+      "MnR Mn MnD Sm Mn Mn MnD Sm Mn Mn Sb Sb MnR Mn MnD Sm Mn Mn Sb Mn Sb Mn Mn Sb Mn Sb",
+      "MnR Mn MnD Sm Mn Mn MnD Sm MnD Mn Sm Mn Sb MnR Mn MnD Sm Mn Mn Mn Mn Sb Sb Br Sb",
+      "MnR Mn MnD Sm Mn Mn Mn Mn Mn Sm Sm Sm Mn Sm Sb MnR Mn MnD Sm Mn Mn Sb Mn Sb Sb Mn Sb Sb",
+      "MnR Mn MnD Sm Mn Mn MnD Sm Mn Mn Sb Sb MnR Mn MnD Sm Mn Mn MnD Sm Sb Sb Br Sb"
+     ]
+    }
+   ]
+  }
+ ],
+ "uncertain": [],
+ "notes": ""
+}

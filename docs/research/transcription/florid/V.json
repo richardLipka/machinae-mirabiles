@@ -1,0 +1,770 @@
+{
+ "pinax": "V",
+ "pages": [
+  116,
+  117
+ ],
+ "scanIds": [
+  8404152,
+  8404153
+ ],
+ "title": "PINAX V. Melothesias Floridæ & artificiosæ Musarithmos continens. Pro metris Enneasyllabis & Decasyllabis.",
+ "columns": [
+  {
+   "label": "Stropha I.",
+   "tones": "Toni I.II. III. IV. IX. X.",
+   "page": 116,
+   "box": [
+    770,
+    1040,
+    855,
+    2430
+   ],
+   "perms": [
+    {
+     "v": [
+      "7132212323",
+      "55554345655",
+      "211171117671",
+      "531518451"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm Mn Sb Sb",
+      "Sb Mn Mn MnD Sm Sm Sm Mn Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sm Fs Fs Mn Sb",
+      "Sb Mn Mn Sb MnD Sm Mn Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "34543217671",
+      "56517655455",
+      "111171232123",
+      "143415651"
+     ],
+     "r": [
+      "Sb Mn MnD Mn Sm Mn MnD Fs Fs Mn Sb",
+      "Sb Mn Sm Fs Fs Mn Mn MnD Sm Sb Sb",
+      "Sb Mn Mn Sb Mn Sm Sm Sm Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "117176717671",
+      "56543454555",
+      "342131234323",
+      "145634151"
+     ],
+     "r": [
+      "Sb Mn Mn MnD Sm Sm Sm MnD Fs Fs Mn Sb",
+      "Sb Mn Sm Sm Sm Sm Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Fs Fs Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "25432321171",
+      "71217176555",
+      "555554323",
+      "5678534151"
+     ],
+     "r": [
+      "Mn MnD Sm Mn Mn Mn Sm Sm Sb Mn Sb",
+      "MnD Sm Mn Mn Mn Sm Sm Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "MnD Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "347132171",
+      "56455455",
+      "112151712323",
+      "142345651"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Sb Mn Sb",
+      "Sb Mn Mn Sb MnD Sm Sb Sb",
+      "Sb Mn Mn Sm Sm Mn Mn Sm Sm Mn Mn Sb",
+      "Sb Mn Mn MnD Sm Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "344333223",
+      "56711117671",
+      "1125556655",
+      "142318451"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Sb Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "554543323",
+      "111177655",
+      "33213217171",
+      "866543451"
+     ],
+     "r": [
+      "Sb Mn Mn SbD Mn Sm Sm Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Sm Sm Mn Mn Sb Sm Mn Sm Sb",
+      "Sb Mn Mn MnD Sm Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "5651132171",
+      "345655455",
+      "1111712323",
+      "143415651"
+     ],
+     "r": [
+      "Sb Mn Sm Sm Mn Mn Mn Sb Mn Sb",
+      "Sb Mn Mn Mn Mn MnD Sm Sb Sb",
+      "Sb Mn Mn Sb Mn Sm Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "721716712323",
+      "5555543455",
+      "3232317171",
+      "371534151"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Sb Sm Mn Sm Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "7123411243455455",
+      "576542567171",
+      "27117671232123",
+      "543218651"
+     ],
+     "r": [
+      "Sm Sm Sm Sm Sm Mn Sm MnD Sm Sm Sm MnD Sm Mn Sb Sb",
+      "Mn Mn Mn Mn Mn Mn MnD Fs Fs SbD Mn Sb",
+      "Mn Mn Mn MnD Fs Fs Mn Sm Sm Sb Sm Sm Sb Sb",
+      "Sb Mn Mn Sb Mn Mn Sb Sb Sb"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Stropha II.",
+   "tones": "Toni I. II. III. IV. IX. X.",
+   "page": 116,
+   "box": [
+    1650,
+    1035,
+    960,
+    2435
+   ],
+   "perms": [
+    {
+     "v": [
+      "32117112345432123",
+      "1765655567765677",
+      "5432233432345",
+      "1234518737873"
+     ],
+     "r": [
+      "Mn Sm Sm Sm Mn Mn Mn Sm Fs Fs Mn Mn MnD Fs Fs Mn Sb",
+      "MnD Fs Fs Sm Sm Mn Mn Sm Sm Mn MnD Sm Sm Sm Sb Sb",
+      "MnD Sm Sm Sm Mn Mn Mn Mn Mn Mn Mn Sb Sb",
+      "MnD Sm Sm Sm Mn Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "713345555",
+      "5556711171",
+      "21123213323",
+      "531865551"
+     ],
+     "r": [
+      "Sb Mn Mn MnD Sm Sm Sm Mn Sb",
+      "Sb Mn MnD Fs Fs Mn Sm Sm Mn Sb",
+      "Sb Mn Sm Sm MnD Fs Fs Sm Sm Mn Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "7121776767",
+      "55554545545",
+      "23232122222",
+      "5876527125"
+     ],
+     "r": [
+      "Sb MnD Sm Sb Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Sb Mn Mn Mn Mn Sb",
+      "Sb MnD Sm Mn Sm Sm Mn Sb Mn Sb Sb",
+      "Sb MnD Sm Sb Sb Mn Sm Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "2355452322",
+      "7121776667",
+      "552321254545",
+      "587652125"
+     ],
+     "r": [
+      "MnR Mn Sm Sm Sm Sm MnD Mn Sm Mn Sb",
+      "Sb Sm Sm Mn MnD Sm Sm Sm Mn Sb",
+      "Sb Sm Sm Sm Fs Fs Mn Mn Sm Mn Sm Sb",
+      "Sb Sm Sm Mn Sb Sm Sm Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "1712323323",
+      "55567765677",
+      "323454345",
+      "1234518737173"
+     ],
+     "r": [
+      "SbD Mn Sb Mn Mn Mn Mn Mn Mn Sb",
+      "SbD Mn MnD Sm Mn MnD Sm Sm Sm Sb Sb",
+      "SbD Mn Sm Mn Mn Mn Mn Sb Sb",
+      "MnD Sm Sm Sm Mn Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "1712431171",
+      "555425455",
+      "3211712323",
+      "852221651"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb",
+      "Sb Mn Mn Mn Mn MnD Sm Sb Sb",
+      "Sb Mn Mn Mn Mn MnD Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "11717671656",
+      "5554545643234",
+      "342131111",
+      "845634414"
+     ],
+     "r": [
+      "Sb Mn Mn MnD Sm Sm Sm Sm Sm Sb Sb",
+      "Sb Mn MnD Sm Mn Sm Sm Sm Mn Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "23454576665",
+      "7121722327",
+      "533212545545",
+      "587652125"
+     ],
+     "r": [
+      "Sb Sm Sm Sb Mn MnD Sm Mn Mn Sb Sb",
+      "Sb MnD Sm Sb MnD Sm Mn Mn Sb Sb",
+      "MnR Sb Mn Mn Sm Sm Mn Mn Mn Mn Mn Mn Sb",
+      "Sb MnD Sm Sb Sb Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "7177677212",
+      "554445444",
+      "232127767",
+      "537423747"
+     ],
+     "r": [
+      "Sb Sm Sm Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Sb Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "1171767123434",
+      "56545456545656",
+      "342131111",
+      "8456343214"
+     ],
+     "r": [
+      "Sb Mn Mn MnD Sm Sm Sm Sm Sm Sm Mn Sm Sb",
+      "Sb Mn MnD Sm Mn Sm Sm Sm Fs Fs Sm Sm Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn MnD Fs Fs Sb Sb"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Stropha III.",
+   "tones": "Toni I.II. III.IV. IX.X.",
+   "page": 117,
+   "box": [
+    275,
+    805,
+    930,
+    2420
+   ],
+   "perms": [
+    {
+     "v": [
+      "71211722122",
+      "5555454545",
+      "2323212765767",
+      "587652325"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Sb Mn Sb Mn Sb",
+      "Sb Mn Mn Mn Sm Sm Mn Mn Mn Mn Mn Mn Sb",
+      "Sb Mn Mn Sb Sb Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "77217122323",
+      "5575545455655",
+      "234321767171",
+      "537123453253451"
+     ],
+     "r": [
+      "Mn Sb Mn Sb Mn Mn Sb Mn Mn Sb Sb",
+      "Mn Sb Mn Sb Sb Sm Mn Sm Mn Mn Mn Mn Sb",
+      "Mn Sb Mn Sb Mn MnD Sm Mn Mn Sb Mn Sb",
+      "Mn Sb Mn Sm Sm Sm Sm Mn Mn Sb Mn Mn Mn Mn Sb"
+     ]
+    },
+    {
+     "v": [
+      "1117167171",
+      "5545543455",
+      "33212312323",
+      "866534651"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm Sb Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Sm Sm Sb Sb",
+      "Sb Mn Sm Sm Mn Mn MnD Sm Mn Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "565354323",
+      "117176555",
+      "342111711",
+      "145634151"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn MnD Sm Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn SbD Mn Mn Mn",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "2345452322",
+      "711776717767",
+      "253212545545",
+      "586552125"
+     ],
+     "r": [
+      "Sb Sm Sm Sb Mn Mn Sb Mn Sb Sb",
+      "Sb Sb Sb Mn Mn Sm Sm Sm Sm Mn Mn Sb",
+      "Mn Sb Sb Sm Sm MnD Sm Mn Mn Mn Mn Sb",
+      "Sb Sb Sb Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "232127767",
+      "554445444",
+      "777677212",
+      "537423747"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Sb Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "733454317671",
+      "555625455",
+      "2171232123",
+      "533221651"
+     ],
+     "r": [
+      "Sb Mn Mn MnD Fs Fs Mn MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn MnD Sm Sb Sb",
+      "SbD Sb Mn MnD Sm Sm Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "34543232542323",
+      "1765655671777",
+      "54312717123436545",
+      "1234518736773"
+     ],
+     "r": [
+      "MnD Sm MnD Mn Sm Mn Sb Mn Sb Mn Mn Sb Mn Sb",
+      "MnD Mn Fs Fs Mn Sb MnD Sm Sb Sb Sb Sb Sb",
+      "Mn Sm Mn Sm Sm Sm Mn Sm Sm Sm Mn Mn Sb Sb Mn Sb Sb",
+      "MnD Sm Mn Mn Sb Mn Mn Mn Mn Sb Sb Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "565544323",
+      "117171171",
+      "342132123455",
+      "145665551"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Sb Mn Mn Mn Mn Sb",
+      "Sb Mn Mn Sm Sm Sm Sm Mn Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "232121776567",
+      "777675344",
+      "55444321712",
+      "537473547"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Sm Sm Sm Sm Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Stropha IV.",
+   "tones": "Toni I.II. III.IV.IX.X.",
+   "page": 117,
+   "box": [
+    1210,
+    785,
+    880,
+    2440
+   ],
+   "perms": [
+    {
+     "v": [
+      "777127171",
+      "555665555",
+      "333344323",
+      "333645551"
+     ],
+     "r": [
+      "Mn Sm Sm MnD Sm Mn Sb Mn Sb",
+      "Mn Sm Sm Mn Mn Mn Mn Sb Sb",
+      "Mn Sm Sm Mn Mn Mn Mn Sb Sb",
+      "Mn Sm Sm Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "555344323",
+      "7771171171",
+      "3333123455",
+      "333665551"
+     ],
+     "r": [
+      "Mn Sm Sm SbD Mn Mn Mn Sb Sb",
+      "Mn Sm Sm SbD Mn Mn Mn Mn Mn Sb",
+      "Mn Sm Sm SbD Mn Mn Sm Sm Sb Sb",
+      "Mn Sm Sm SbD Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "71217117671",
+      "565445455",
+      "267656232123",
+      "543221651"
+     ],
+     "r": [
+      "Sb Mn Sb Sb Mn Mn MnD Fs Fs Mn Sb",
+      "Sb Sb Sb Mn Mn MnD Sm Sb Sb",
+      "Sb Sb Mn Sm Sm Mn Mn MnD Fs Fs Sb Sb",
+      "SbD Mn Sb Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "56535434566545",
+      "117176567111",
+      "34211144323",
+      "845634141"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Mn Sm Sm MnD Sm Sm Sm Sb",
+      "Sb Mn Mn MnD Sm Mn Mn Sm Sm Sb Mn Sb",
+      "Sb Mn Mn Sb Sb MnD Mn Sm Sm Sm Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Br"
+     ]
+    },
+    {
+     "v": [
+      "344333217171",
+      "567111655",
+      "1125554323",
+      "142318451"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Sm Sm Sm Mn Sm Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn MnD Sm Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "721716717671",
+      "555554555",
+      "323231323",
+      "371534151"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Sm Sm MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "5653543414323",
+      "11717656545",
+      "342131111",
+      "845634141"
+     ],
+     "r": [
+      "Mn Mn Sm Mn Sm Mn Mn Sm Sm Sb Sm Sm Sb",
+      "Mn Mn Sm Mn Sm Mn Mn SbD Sm Sm Sb",
+      "Mn Mn Sm Mn Sm Sb Sb Sb Sb",
+      "Mn Mn Sm Mn Sm Mn Mn Sb Br"
+     ]
+    },
+    {
+     "v": [
+      "77217327171",
+      "557555655",
+      "2343214323",
+      "537153451"
+     ],
+     "r": [
+      "Mn Sb Mn Mn Sb Sb Mn Mn Sb Mn Sb",
+      "Mn Sb Mn Mn Sb Mn Sb Br Sb",
+      "Mn Sb Mn Mn Sb Sb Sb Mn Sb Sb",
+      "Mn Sb Mn Mn Sb Mn Sb Br Sb"
+     ]
+    },
+    {
+     "v": [
+      "3455443233",
+      "5876665455",
+      "888888888",
+      "163441111"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Mn Mn Sm Sm Mn Mn",
+      "Sb MnD Sm Mn Mn Mn Sm Sm Mn Mn",
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn",
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn"
+     ]
+    },
+    {
+     "v": [
+      "1177642323",
+      "5655455655",
+      "32212717671",
+      "845343451"
+     ],
+     "r": [
+      "Sb Mn Mn Mn Sm Sm Mn Mn Sb Sb",
+      "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb",
+      "Sb Mn Mn MnD Sm Mn MnD Fs Fs Mn Sb",
+      "Sb Mn Mn Mn Sb Mn Mn Mn Sb"
+     ]
+    }
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "B",
+   "pos": 0,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: 10 digits (5678534151) but only 9 notes printed (MnD, 6 Mn, Sb, Sb); sum 5.75 vs 6 in the other voices. A semiminim-length note (probably Sm after the dotted minim) seems to be missing. Printed reading kept."
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "C",
+   "pos": 6,
+   "rhythm": true,
+   "note": "7th glyph is an open diamond with only a short ragged stub below (blot?); read Sb (sum 6, same pattern as perm 5 Bassus). As Mn the voice would sum to 5.5."
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "C",
+   "pos": 0,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: sum 6.75 vs 7. Most likely a missing punctus after the first Mn (Tenor and Bassus begin MnD Sm Sm Sm in parallel). Printed reading (no dot) kept."
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "C",
+   "pos": 7,
+   "rhythm": true,
+   "note": "filled note with a hook at the upper right of the head (damaged sort?); read Sm, not Fs."
+  },
+  {
+   "col": 1,
+   "perm": 3,
+   "voice": "C",
+   "pos": 0,
+   "rhythm": true,
+   "note": "rest of unusual shape (horizontal bar with short downstrokes and a small T above); read MnR by the sum rule (needs 1/2)."
+  },
+  {
+   "col": 1,
+   "perm": 4,
+   "voice": "T",
+   "pos": 2,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: printed as a filled stemmed note (Sm); the voice then sums to 6.25 vs 7. A Sb here (as in the Cantus, SbD Mn Sb ...) would give 7. Printed Sm kept."
+  },
+  {
+   "col": 1,
+   "perm": 7,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "rest printed as a small horizontal squiggle/hook; read MnR by the sum rule (needs 1/2)."
+  },
+  {
+   "col": 1,
+   "perm": 7,
+   "voice": "A",
+   "pos": 6,
+   "rhythm": true,
+   "note": "broken head, dark on the left; read Mn (sum 7); as Sm the voice would be 6.75."
+  },
+  {
+   "col": 2,
+   "perm": 3,
+   "voice": "T",
+   "pos": 5,
+   "rhythm": true,
+   "note": "small mark after the Sb read as punctus (SbD, sum 6). This Tenor ends on minims, not on a Sb."
+  },
+  {
+   "col": 2,
+   "perm": 4,
+   "voice": "C",
+   "pos": 3,
+   "rhythm": true,
+   "note": "open diamond with a short stub below; read Sb (sum 7); as Mn the voice would be 6.5."
+  },
+  {
+   "col": 2,
+   "perm": 5,
+   "voice": "A",
+   "pos": 4,
+   "note": "digit faintly printed, looks like '+'; read 4 (top of the 4 not inked)."
+  },
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "C",
+   "pos": 2,
+   "rhythm": true,
+   "note": "third glyph very faint (head barely inked), followed by a dot; read MnD (sum 9)."
+  },
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: 17 notes, all clearly printed (Mn Sm Mn Sm Sm Sm Mn Sm Sm Sm Mn Mn Sb Sb Mn Sb Sb), sum 8.75 vs 9; one Sm probably should be Mn or a dot is missing. Printed reading kept."
+  },
+  {
+   "col": 2,
+   "perm": 8,
+   "voice": "T",
+   "pos": 1,
+   "note": "digit faintly printed, looks like '+'; read 4."
+  },
+  {
+   "col": 2,
+   "perm": 8,
+   "voice": "B",
+   "pos": 5,
+   "note": "digit almost not inked (gap between 66 and 551, faint trace of a 5); read 5, required by the 9 notes."
+  },
+  {
+   "col": 3,
+   "perm": 2,
+   "voice": "T",
+   "pos": 1,
+   "rhythm": true,
+   "note": "open diamond with a short stub stem; read Sb (sum 7); as Mn the voice would be 6.5."
+  },
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "C",
+   "pos": 7,
+   "rhythm": true,
+   "note": "head mostly filled with a small light spot; read Sm (sum 7); as Mn the voice would be 7.25."
+  },
+  {
+   "col": 3,
+   "perm": 6,
+   "voice": "C",
+   "pos": 12,
+   "rhythm": true,
+   "note": "last glyph blotted (dark head with a short tail); read Sb by the sum rule (needs 1)."
+  }
+ ],
+ "notes": "Layout: two pages, four strophe columns, 10 permutations each (40 total). p.116 (scan 8404152) holds the heading and Stropha I + II; p.117 (scan 8404153) has the running head 'Enneasyllaba, & Decasyllaba.' and Stropha III + IV. Sample text above the p.116 table: 'Amant venena parricidae.' (printed with ae-ligature). All four columns share the tones I. II. III. IV. IX. X. (spacing of the Toni strings recorded as printed). Each column is split into digits (left) and rhythm (right); rows C A T B; perms separated by rules. Phrase lengths vary per permutation (sums 5, 6, 7, 8 or 9 semibreves). Breves (open square with side bars) occur only in Stropha IV (perm 3 B, perm 6 B, perm 7 A and B). Fusae appear as pairs of filled notes joined by a bar at the stem foot (written Fs Fs). Col 3 perm 8: all four voices end on minims (no final Sb); col 2 perm 3 Tenor also ends on minims. Col 3 perm 8 Tenor is nine 8s. No sharps/flats noted. 36/40 permutations pass the sum rule; the 4 failures (col0 p3, col1 p0, col1 p4, col2 p7) are documented in 'uncertain' as print problems. Box values are approximate (+-15 px)."
+}

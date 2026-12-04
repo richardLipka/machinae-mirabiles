@@ -6,6 +6,10 @@ import {
 import { PINAKES } from "./data/tables.js";
 import { TONES, LEGAL_TONES, CLEFS, SCAN, PINAX_INFO, SOURCES } from "./data/meta.js";
 import { initCylinder, render as renderCylinder } from "./cylview.js";
+import { toMEI } from "./mei.js";
+import { renderModern } from "./modern.js";
+import { composeFloridus, floridAvailable, floridColumn, floridTones, getFloridPerm, METRA_FLORIDA } from "./florid.js";
+import { FLORIDI } from "./data/florid.js";
 
 const $ = id => document.getElementById(id);
 const RODS = [
@@ -23,14 +27,29 @@ const EXEMPLA = {
   phalaecium: "O `Vir-go glo-ri-`o-sa `Ma-ter `De-i",
   sapphicum: "Ut que-ant `la-xis re-so-`na-re `fi-bris\n`Mi-ra ge-`sto-rum `fa-mu-li tu-`o-rum,\n`Sol-ve pol-`lu-ti `la-bi-i re-`a-tum,\n`Sanc-te Io-`han-nes.",
 };
+// Syntagma II: the florid rods and the metres each one serves (MU II, pp. 103–121).
+const RODS_FLORIDI = [
+  ["I", "Adonium · Dactylicum"], ["II", "Iamb. Euripidaeum"], ["III", "Anacreonticum"], ["IV", "Iamb. Archilochicum"],
+  ["V", "Ennea- · Decasyllabum"], ["VI", "Phalaecium · Sapphicum"],
+];
 const acc = n => n.replace(/^([A-G])b$/, "$1♭").replace("#", "♯");
 const L = (cs, en) => (state.lang === "cs" ? cs : en);
 const plural = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
 
 const state = {
   lang: "cs", text: "", metrum: "prosa", tone: 1, mensura: "duple", seed: 0x5eed, range: "optimus", clefs: "naturalis",
-  emend: true, ficta: true, choices: [], active: 0, view: null, scan: true,
+  emend: true, ficta: true, choices: [], active: 0, view: null, scan: true, notation: "mensural",
+  style: "simplex", underlay: "syllabatim",
 };
+const florid = () => state.style === "floridus";
+// Rod key of a parsed line in the current style: Syntagma I keys as printed ("IV"), Syntagma II keys with "F" ("FII").
+function rodOf(ph) {
+  if (!florid()) return { pinax: ph.pinax, col: ph.col };
+  const r = floridColumn(state.metrum, ph, state.tone);
+  return { pinax: "F" + r.pinax, col: r.col };
+}
+const rodExists = key => (key[0] === "F" ? !!FLORIDI[key.slice(1)] : !!PINAKES[key]);
+const metrumOk = m => (florid() ? floridAvailable(m) : metrumAvailable(m));
 let S = null, lines = [];
 
 /* ------------------------------------------------------------------ state ↔ URL */
@@ -38,7 +57,10 @@ let S = null, lines = [];
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has("x")) state.text = h.get("x");
-  if (METRA[h.get("mt")] && metrumAvailable(h.get("mt"))) state.metrum = h.get("mt");
+  if (h.get("st") === "floridus") state.style = "floridus";
+  if (h.get("u") === "incipit") state.underlay = "incipit";
+  if (METRA[h.get("mt")] && metrumOk(h.get("mt"))) state.metrum = h.get("mt");
+  else if (florid() && !floridAvailable(state.metrum)) state.metrum = "archilochicum";
   const t = +h.get("t"); if (t >= 1 && t <= 12) state.tone = t;
   if (MENSURAE[h.get("m")]) state.mensura = h.get("m");
   if (/^[0-9a-f]{1,8}$/i.test(h.get("s") ?? "")) state.seed = parseInt(h.get("s"), 16);
@@ -47,18 +69,20 @@ function readHash() {
   if (h.has("e")) state.emend = h.get("e") !== "0";
   if (h.has("f")) state.ficta = h.get("f") !== "0";
   if (h.get("l") === "en") state.lang = "en";
+  if (h.get("n") === "modern") state.notation = "modern";
   state.choices = [];
   for (const item of (h.get("ch") ?? "").split("|").filter(Boolean)) {
     const [i, pinax, col, v, r] = item.split(":");
-    if (!PINAKES[pinax]) continue;
+    if (!rodExists(pinax)) continue;
     state.choices[+i] = { pinax, col: +col, v: v === "" ? undefined : +v, r: r === "" ? undefined : +r };
   }
 }
 function writeHash() {
   const h = new URLSearchParams({
     s: (state.seed >>> 0).toString(16), mt: state.metrum, t: state.tone, m: state.mensura, r: state.range, c: state.clefs,
-    e: state.emend ? 1 : 0, f: state.ficta ? 1 : 0, l: state.lang, x: state.text,
+    e: state.emend ? 1 : 0, f: state.ficta ? 1 : 0, l: state.lang, n: state.notation === "modern" ? "modern" : "mensural", x: state.text,
   });
+  if (florid()) { h.set("st", "floridus"); h.set("u", state.underlay); }
   const ch = state.choices.map((c, i) => (c ? [i, c.pinax, c.col, c.v ?? "", c.r ?? ""].join(":") : "")).filter(Boolean).join("|");
   if (ch) h.set("ch", ch);
   history.replaceState(null, "", "#" + h.toString());
@@ -69,14 +93,17 @@ function writeHash() {
 function effectiveChoices() {
   return lines.map((ph, i) => {
     const c = state.choices[i];
-    if (!c || ph.error || c.pinax !== ph.pinax || c.col !== ph.col) return undefined;
+    if (!c || ph.error) return undefined;
+    const rod = rodOf(ph);
+    if (c.pinax !== rod.pinax || c.col !== rod.col) return undefined;
     return { v: c.v, r: c.r };
   });
 }
 function recompute() {
   lines = parseText(state.text, state.metrum);
-  S = compose({ phrases: lines, metrum: state.metrum, tone: state.tone, mensura: state.mensura },
-    { range: state.range, clefs: state.clefs, emend: state.emend, ficta: state.ficta, choices: effectiveChoices() }, state.seed);
+  const input = { phrases: lines, metrum: state.metrum, tone: state.tone, mensura: state.mensura };
+  const opts = { range: state.range, clefs: state.clefs, emend: state.emend, ficta: state.ficta, choices: effectiveChoices() };
+  S = florid() ? composeFloridus(input, { ...opts, underlay: state.underlay }, state.seed) : compose(input, opts, state.seed);
   if (!S.phrases.some(p => p.index === state.active)) state.active = S.phrases[0]?.index ?? 0;
   writeHash();
   renderAll();
@@ -84,8 +111,9 @@ function recompute() {
 function setChoice(i, part) {
   const ph = S.phrases.find(p => p.index === i);
   if (!ph) return;
-  const prev = state.choices[i]?.pinax === ph.pinax && state.choices[i]?.col === ph.col ? state.choices[i] : {};
-  state.choices[i] = { pinax: ph.pinax, col: ph.col, v: part.v ?? prev.v, r: part.r ?? prev.r };
+  const key = florid() ? "F" + ph.pinax : ph.pinax;
+  const prev = state.choices[i]?.pinax === key && state.choices[i]?.col === ph.col ? state.choices[i] : {};
+  state.choices[i] = { pinax: key, col: ph.col, v: part.v ?? prev.v, r: part.r ?? prev.r };
   recompute();
 }
 
@@ -107,9 +135,11 @@ function renderLines() {
       const p = S.phrases.find(q => q.index === i);
       const man = p.manualV || p.manualR ? ` <span class="man">${L("manu", "manu")}</span>` : "";
       const colName = state.metrum === "prosa" ? "col." : "Stropha";
+      const fl = p.style === "floridus";
       const warn = ph.penultWarn ? ` <span class="man">${L(`metrum žádá ${ph.penultWarn === "long" ? "dlouhou" : "krátkou"} předposlední`, `the metre wants a ${ph.penultWarn} penultimate`)}</span>` : "";
       meta = verse + L(`${ph.n} ${plural(ph.n, "slabika", "slabiky", "slabik")} · předposlední`, `${ph.n} syllables · penultimate`) +
-        ` <b>${ph.penultLong ? "longa" : "brevis"}</b> → <b>Pinax ${p.pinax}</b>, ${colName} <b>${ROMAN[p.col]}</b> · perm. ${p.v}, R ${p.r}${man}${warn}`;
+        ` <b>${ph.penultLong ? "longa" : "brevis"}</b> → <b>Pinax ${p.pinax}</b>${fl ? " <i>floridus</i>" : ""}, ` +
+        (fl ? `${esc(FLORIDI[p.pinax].columns[p.col].label)} · perm. ${p.v}${man}` : `${colName} <b>${ROMAN[p.col]}</b> · perm. ${p.v}, R ${p.r}${man}${warn}`);
     }
     return `<li data-i="${i}" class="${i === state.active ? "active" : ""}${ph.error ? " bad" : ""}" tabindex="0">${syl}<div class="meta">${meta}</div></li>`;
   }).join("");
@@ -121,10 +151,15 @@ function renderLines() {
 }
 
 function renderControls() {
+  document.querySelectorAll("#stylus .btn").forEach(b => b.classList.toggle("on", b.dataset.st === state.style));
   $("metrum").innerHTML = Object.entries(METRA).map(([k, M]) => {
-    const ok = metrumAvailable(k);
-    return `<option value="${k}" ${k === state.metrum ? "selected" : ""} ${ok ? "" : "disabled"}>${M.la}${M.pinax ? ` — Pinax ${M.pinax}` : " — Pinax I/II"}${ok ? "" : L(" (data chybí)", " (no data)")}</option>`;
+    const ok = metrumOk(k);
+    const rod = florid() ? (METRA_FLORIDA[k] ? ` — Pinax ${METRA_FLORIDA[k]} (Synt. II)` : "") : M.pinax ? ` — Pinax ${M.pinax}` : " — Pinax I/II";
+    const why = florid() && !METRA_FLORIDA[k] ? L(" (Syntagma II nemá)", " (not in Syntagma II)") : L(" (data chybí)", " (no data)");
+    return `<option value="${k}" ${k === state.metrum ? "selected" : ""} ${ok ? "" : "disabled"}>${M.la}${rod}${ok ? "" : why}</option>`;
   }).join("");
+  $("underlay").hidden = $("underlay-lab").hidden = !florid();
+  document.querySelectorAll("#underlay .btn").forEach(b => b.classList.toggle("on", b.dataset.u === state.underlay));
   const legal = legalTones();
   $("tonus").innerHTML = TONES.map(t => {
     const ok = legal.includes(t.n);
@@ -136,7 +171,10 @@ function renderControls() {
   $("ambitus").innerHTML = [["optimus", L("Optimus — celá linka najednou", "Optimus — whole line at once")],
     ["proximus", L("Proximus — nejbližší k předchozímu", "Proximus — nearest to the previous")]]
     .map(([v, t]) => `<option value="${v}" ${v === state.range ? "selected" : ""}>${t}</option>`).join("");
-  document.querySelectorAll("#mensura .btn").forEach(b => b.classList.toggle("on", b.dataset.m === state.mensura));
+  document.querySelectorAll("#mensura .btn").forEach(b => {
+    b.classList.toggle("on", b.dataset.m === S.mensura);
+    b.disabled = florid() && b.dataset.m !== "duple";
+  });
   document.querySelectorAll("#claves .btn").forEach(b => b.classList.toggle("on", b.dataset.c === state.clefs));
   document.querySelectorAll("#editio .btn").forEach(b => b.classList.toggle("on", (b.dataset.e === "1") === state.emend));
   document.querySelectorAll("#ficta .btn").forEach(b => b.classList.toggle("on", (b.dataset.f === "1") === state.ficta));
@@ -146,6 +184,12 @@ function renderControls() {
 
 // Tones allowed by every rod the current text uses (Kircher prints the list at the head of each column).
 function legalTones() {
+  if (florid()) {
+    // a tone is legal if every rod in use has at least one column that allows it (the engine then uses those columns)
+    const rods = [...new Set(S.phrases.map(p => p.pinax))];
+    if (!rods.length && METRA_FLORIDA[state.metrum]) rods.push(METRA_FLORIDA[state.metrum]);
+    return TONES.map(t => t.n).filter(n => rods.every(r => floridTones(r).includes(n)));
+  }
   const rods = [...new Set(S.phrases.map(p => p.pinax))];
   if (!rods.length) rods.push(state.metrum === "prosa" ? "I" : METRA[state.metrum].pinax);
   return TONES.map(t => t.n).filter(n => rods.every(r => (LEGAL_TONES[r] ?? []).includes(n)));
@@ -173,18 +217,26 @@ function flashDigits(digits) {
 }
 
 function viewOf() {
-  if (state.view) return state.view;
+  if (state.view && (state.view.pinax[0] === "F") === florid()) return state.view;
   const p = S.phrases.find(q => q.index === state.active);
+  if (florid()) return p ? { pinax: "F" + p.pinax, col: p.col } : { pinax: "F" + (METRA_FLORIDA[state.metrum] ?? "I"), col: 0 };
   return p ? { pinax: p.pinax, col: p.col } : { pinax: state.metrum === "prosa" ? "II" : METRA[state.metrum].pinax, col: 0 };
 }
 function renderRack() {
   const { pinax } = viewOf();
-  $("rack").innerHTML = RODS.map(([n, lab]) => {
-    const on = !!PINAKES[n];
-    return `<div class="rod${n === pinax ? " pulled" : ""}${on ? "" : " off"}" tabindex="${on ? 0 : -1}" role="option" aria-selected="${n === pinax}" data-n="${n}" title="${on ? "" : L("v další fázi", "later phase")}"><span class="lab">${lab}</span><span class="rn">${n}</span></div>`;
+  const rods = florid() ? RODS_FLORIDI.map(([n, lab]) => ["F" + n, lab, n]) : RODS.map(([n, lab]) => [n, lab, n]);
+  $("rack").classList.toggle("florid", florid());
+  $("syntagma-tag").textContent = florid() ? "Syntagma II · Floridus" : "Syntagma I · Simplex";
+  $("rack").innerHTML = rods.map(([n, lab, shown]) => {
+    const on = rodExists(n);
+    return `<div class="rod${n === pinax ? " pulled" : ""}${on ? "" : " off"}" tabindex="${on ? 0 : -1}" role="option" aria-selected="${n === pinax}" data-n="${n}" title="${on ? "" : L("v další fázi", "later phase")}"><span class="lab">${lab}</span><span class="rn">${shown}</span></div>`;
   }).join("");
   $("rack").querySelectorAll(".rod").forEach(r => {
-    const go = () => { if (!PINAKES[r.dataset.n]) return; state.view = { pinax: r.dataset.n, col: viewOf().col }; renderRack(); renderPinax(); };
+    const go = () => {
+      const n = r.dataset.n; if (!rodExists(n)) return;
+      const cols = n[0] === "F" ? FLORIDI[n.slice(1)].columns.length : PINAKES[n].length;
+      state.view = { pinax: n, col: Math.min(viewOf().col, cols - 1) }; renderRack(); renderPinax();
+    };
     r.onclick = go;
     r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   });
@@ -213,6 +265,7 @@ function mensuralGlyph(d, x, y, gap = 8) {
 }
 
 function renderPinax() {
+  if (florid()) return renderPinaxFloridus();
   const { pinax, col } = viewOf(), C = PINAKES[pinax][col], info = PINAX_INFO[pinax];
   const prose = pinax === "I" || pinax === "II";
   const ph = S.phrases.find(p => p.index === state.active);
@@ -271,18 +324,96 @@ function renderPinax() {
   });
 }
 
+// Syntagma II: every permutation is four short staves of notes with their digits beneath, as Kircher prints them.
+function floridVoiceSvg(digits, rhythm, vi, rowErr) {
+  const w = rhythm.length * 17 + 10;
+  let s = `<svg width="${w}" height="44" style="color:var(--ink)" aria-hidden="true">`, d = 0;
+  rhythm.forEach((val, k) => {
+    const x = 9 + k * 17;
+    s += mensuralGlyph(val, x, 24, 8);
+    if (!val.rest) {
+      const e = rowErr(d);
+      s += `<text x="${x}" y="42" text-anchor="middle" data-vi="${vi}" data-pos="${d}" data-d="${digits[d]}" class="dg${e ? " err" : ""}">${e ? `<title>${L("tisk", "print")} ${e.print} → ${L("oprava", "emend.")} ${e.emend}</title>` : ""}${digits[d]}</text>`;
+      d++;
+    }
+  });
+  return s + "</svg>";
+}
+function renderPinaxFloridus() {
+  const { pinax: key, col } = viewOf(), pinax = key.slice(1), R = FLORIDI[pinax], C = R.columns[col];
+  const ph = S.phrases.find(p => p.index === state.active);
+  const cur = ph && ph.pinax === pinax && ph.col === col;
+  let h = `<h3>Pinax <span class="r">${pinax}</span> <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">Syntagma II · stylus floridus</span>${R.la ? ` — <i style="font-family:var(--f-body);letter-spacing:0;font-size:14px">${esc(R.la)}</i>` : ""} <span style="font-family:var(--f-ui);font-size:12px;letter-spacing:0">(MU II, p. ${R.pages.join("–")})</span></h3>`;
+  h += `<div class="bar"><div class="cols">` + R.columns.map((c, i) =>
+    `<button type="button" class="colbtn${i === col ? " sel" : ""}${ph && ph.pinax === pinax && ph.col === i ? " cur" : ""}" data-col="${i}">${esc(c.label)}</button>`).join("") +
+    `</div><span class="sp"></span><button type="button" class="btn sm${state.scan ? " on" : ""}" id="scanbtn" title="${L("Výřez z tisku 1650 (e-rara, IIIF)", "Crop from the 1650 print (e-rara, IIIF)")}">Originale</button></div>`;
+  const tones = C.tones?.length ? `Toni ${C.tones.map(t => ROMAN[t - 1]).join(". ")}.` : "";
+  h += `<p class="browse-note">${tones ? `<b>${tones}</b> ` : ""}${cur
+    ? L(`Verš „${esc(phraseText(ph))}“: klepnutím na permutaci ji zvolíš rukou (manu); <b>Sors nova</b> vrátí los. Každý hlas má vlastní rytmus — hlasy nastupují postupně a zdobí melismaty.`,
+      `Line “${esc(phraseText(ph))}”: click a permutation to choose it by hand (manu); <b>Sors nova</b> returns to lots. Every voice has its own rhythm — the voices enter one after another and ornament with melismas.`)
+    : L("Prohlížíš sloupec mimo zvolený verš — volba rukou platí jen pro jeho sloupec.", "Browsing a column outside the chosen line — hand choice works only in its own column.")}
+    ${L("Vlnovka = tisková chyba (", "Wavy underline = misprint (")}${state.emend ? L("zobrazena oprava", "emendation shown") : L("zobrazen tisk", "print shown")}).</p>`;
+  h += `<div class="pinax-body${state.scan && C.box ? "" : " noscan"}"><div class="perms florid">` + C.perms.map((_, v) => {
+    const P = getFloridPerm(pinax, col, v, state.emend);
+    const bad = P.errata.some(e => e.corrupt), sel = cur && ph.v === v;
+    const rows = VOICES.map((V, vi) => {
+      const shown = state.emend || P.print[vi].length !== P.rhythms[vi].filter(x => !x.rest).length ? P.digits[vi] : P.print[vi];
+      const errs = P.errata.filter(e => e.voice === V && !e.corrupt);
+      const rowErr = pos => errs.find(e => e.pos === pos) ?? errs.find(e => e.digits || e.rhythm);
+      return `<tr><td class="v">${V}</td><td>${floridVoiceSvg(shown, P.rhythms[vi], vi, rowErr)}</td></tr>`;
+    }).join("");
+    return `<div class="perm${sel ? " sel" : ""}${cur ? " pick" : ""}${bad ? " corrupt" : ""}" data-v="${v}">${P.errata.length ? `<span class="flag" title="errata">${bad ? "corr." : "err."}</span>` : ""}<div class="pn">Permutatio ${v}</div><table>${rows}</table></div>`;
+  }).join("") + `</div>`;
+  if (state.scan && C.box) {
+    h += `<figure class="scan"><a href="${SCAN.iiif(C.scanId, "full", 2000)}" target="_blank" rel="noopener"><img loading="lazy" alt="Pinax ${pinax} floridus, ${esc(C.label)} — 1650" src="${SCAN.iiif(C.scanId, C.box.join(","), 300)}"></a>` +
+      `<figcaption>${L("Originál", "Original")}: MU II, p. ${C.page}, ${esc(C.label)} · e-rara, PDM</figcaption></figure>`;
+  }
+  h += `</div>`;
+  const el = $("pinax");
+  el.innerHTML = h;
+  el.querySelectorAll(".colbtn").forEach(b => b.onclick = () => { state.view = { pinax: key, col: +b.dataset.col }; renderPinax(); });
+  $("scanbtn").onclick = () => { state.scan = !state.scan; renderPinax(); };
+  if (cur) el.querySelectorAll(".perm").forEach(p => p.onclick = () => setChoice(ph.index, { v: +p.dataset.v }));
+  el.querySelectorAll(".perm text.dg").forEach(t => {
+    t.onmouseenter = () => flashDigits([t.dataset.d]);
+    t.onmouseleave = () => flashDigits([]);
+  });
+}
+
 /* ------------------------------------------------------------------ III. musica */
 
 const CLEF_REF = { C: stepOf(["c", 4]), F: stepOf(["f", 3]), G: stepOf(["g", 4]) };
+let modernToken = 0;
 function renderScore() {
-  const svg = $("score"), gap = 8, staffH = 4 * gap, sysTop = 30, vSpace = 96, left = 92;
-  const skel = S.voices.C.notes; // all voices share onsets and rests in simple style
-  const xs = []; let x = left + 66, prevPhrase = skel[0]?.phrase;
-  const seps = [];
-  skel.forEach((n, k) => {
-    if (n.phrase !== prevPhrase) { seps.push(x - 4); x += 16; prevPhrase = n.phrase; }
-    xs.push(x); x += 22 + (n.ticks / 480) * 9;
+  document.querySelectorAll("#notatio .btn").forEach(b => b.classList.toggle("on", b.dataset.n === state.notation));
+  renderMensural();
+  const modern = state.notation === "modern" && S.phrases.length > 0, el = $("modern");
+  $("score").style.display = modern ? "none" : "block";
+  el.hidden = !modern;
+  if (!modern) return;
+  const token = ++modernToken;
+  if (!el.firstChild) el.innerHTML = `<p class="loading">${L("Načítám sazbu Verovio…", "Loading the Verovio engraver…")}</p>`;
+  renderModern(el, toMEI(S, { title: scoreTitle() })).catch(err => {
+    if (token === modernToken) el.innerHTML = `<p class="warn">${L("Moderní notaci se nepodařilo vysázet", "The modern notation could not be engraved")}: ${esc(err.message ?? err)}</p>`;
   });
+}
+function renderMensural() {
+  const svg = $("score"), gap = 8, staffH = 4 * gap, sysTop = 30, vSpace = 96, left = 92;
+  // One column per onset in any voice (in simple style all voices share them; in florid style they differ).
+  const starts = new Map();
+  for (const V of VOICES) for (const n of S.voices[V].notes) {
+    const e = starts.get(n.start) ?? { ticks: Infinity, phrase: n.phrase };
+    e.ticks = Math.min(e.ticks, n.ticks); e.phrase = Math.min(e.phrase, n.phrase);
+    starts.set(n.start, e);
+  }
+  const xOf = new Map(); let x = left + 66, prevPhrase = null;
+  const seps = [];
+  for (const t of [...starts.keys()].sort((a, b) => a - b)) {
+    const e = starts.get(t);
+    if (prevPhrase != null && e.phrase !== prevPhrase) { seps.push(x - 4); x += 16; }
+    prevPhrase = e.phrase;
+    xOf.set(t, x); x += 22 + (Math.min(e.ticks, 1920) / 480) * 9;
+  }
   const W = Math.max(x + 24, 420), H = sysTop + 4 * vSpace - 12;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", "100%");
   svg.style.maxWidth = Math.round(W * 1.45) + "px"; svg.style.minWidth = W + "px"; svg.style.display = "block";
@@ -303,41 +434,47 @@ function renderScore() {
       for (let o = 6; o >= 1 && by == null; o--) { const y = yOf(stepOf(["b", o])); if (y >= top - 0.1 && y <= bottom + 0.1) by = y; }
       if (by != null) s += `<text x="${left + 26}" y="${by + 4}" fill="currentColor" stroke="none" style="font:17px 'IM Fell English',serif">♭</text>`;
     }
-    s += `<text x="${left + 36}" y="${top + 21}" fill="currentColor" stroke="none" style="font:21px 'IM Fell English',serif">${MENSURAE[state.mensura].sign}</text>`;
+    s += `<text x="${left + 36}" y="${top + 21}" fill="currentColor" stroke="none" style="font:21px 'IM Fell English',serif">${MENSURAE[S.mensura].sign}</text>`;
     S.voices[V].notes.forEach((n, k) => {
-      const nx = xs[k];
+      const nx = xOf.get(n.start);
+      if (n.value.tok === "fill") return; // an implicit rest to the end of a florid phrase: not printed
       if (n.rest) { s += `<g fill="currentColor" stroke="none">${mensuralGlyph(n.value, nx, top + 2 * gap, gap)}</g>`; return; }
       const y = yOf(n.step);
       for (let ll = bottom + gap; ll <= y + 0.1; ll += gap) s += `<line x1="${nx - 8}" x2="${nx + 8}" y1="${ll}" y2="${ll}"/>`;
       for (let ll = top - gap; ll >= y - 0.1; ll -= gap) s += `<line x1="${nx - 8}" x2="${nx + 8}" y1="${ll}" y2="${ll}"/>`;
       const p = S.phrases.find(q => q.index === n.phrase);
-      const tip = `${VOICE_NAMES[V]} · ${n.digit} → ${pitchName(n.step, n.acc)} · Pinax ${p.pinax}/${ROMAN[p.col]} perm. ${p.v}${n.out ? " · extra ambitum" : ""}`;
-      s += `<g class="nh" data-k="${k}"><title>${tip}</title>${mensuralGlyph(n.value, nx, y)}</g>`;
+      const colName = p.style === "floridus" ? FLORIDI[p.pinax].columns[p.col].label : ROMAN[p.col];
+      const tip = `${VOICE_NAMES[V]} · ${n.digit} → ${pitchName(n.step, n.acc)} · Pinax ${p.pinax}${p.style === "floridus" ? " floridus" : ""}/${esc(colName)} perm. ${p.v}${n.out ? " · extra ambitum" : ""}`;
+      s += `<g class="nh" data-v="${V}" data-k="${k}"><title>${tip}</title>${mensuralGlyph(n.value, nx, y)}</g>`;
       if (n.ficta != null) {
         const sign = n.ficta < 0 ? "♭" : n.ficta > 0 ? "♯" : "♮";
         s += `<text x="${nx}" y="${Math.min(top - 10, y - 26)}" text-anchor="middle" fill="${state.ficta ? "#8e1f17" : "#9c8a72"}" stroke="none" style="font:13px 'IM Fell English',serif">${state.ficta ? sign : `(${sign})`}</text>`;
       }
       if (n.digit !== n.printDigit) s += `<text x="${nx + 7}" y="${y - 7}" fill="#8e1f17" stroke="none" style="font:12px 'IM Fell English',serif"><title>${L("tisk", "print")} ${n.printDigit} → ${n.digit}</title>*</text>`;
       if (n.out) s += `<circle cx="${nx}" cy="${y}" r="9" stroke="#8e1f17" stroke-dasharray="2 2" stroke-width=".8"/>`;
-      s += `<text x="${nx}" y="${bottom + 20}" text-anchor="middle" fill="currentColor" stroke="none" style="font:italic 13px 'IM Fell English',serif">${esc(n.text)}</text>`;
+      if (n.text != null) s += `<text x="${nx}" y="${bottom + 20}" text-anchor="${n.lyricAnchor ?? "middle"}" fill="currentColor" stroke="none" style="font:italic 13px 'IM Fell English',serif">${esc(n.text)}</text>`;
     });
     for (const sx of seps) s += `<line x1="${sx}" x2="${sx}" y1="${top}" y2="${bottom}" stroke-width=".7" stroke-dasharray="2 3"/>`;
   });
   svg.innerHTML = s + "</g>";
-  $("sors").innerHTML = `${L("Los", "Lot")}: <b>${hex(state.seed)}</b> · ` + S.phrases.map(p =>
-    `Pinax ${p.pinax}/${ROMAN[p.col]} perm. <b>${p.v}</b>${p.manualV ? "ᵐ" : ""} R <b>${p.r}</b>${p.manualR ? "ᵐ" : ""}`).join(" · ") +
-    ` · Tonus <b>${ROMAN[state.tone - 1]}</b> · Mensura ${MENSURAE[state.mensura].sign}`;
+  $("sors").innerHTML = `${L("Los", "Lot")}: <b>${hex(state.seed)}</b> · ` + S.phrases.map(p => p.style === "floridus"
+    ? `Pinax ${p.pinax}<i>fl.</i>/${ROMAN[p.col]} perm. <b>${p.v}</b>${p.manualV ? "ᵐ" : ""}`
+    : `Pinax ${p.pinax}/${ROMAN[p.col]} perm. <b>${p.v}</b>${p.manualV ? "ᵐ" : ""} R <b>${p.r}</b>${p.manualR ? "ᵐ" : ""}`).join(" · ") +
+    ` · Tonus <b>${ROMAN[state.tone - 1]}</b> · Mensura ${MENSURAE[S.mensura].sign}${florid() ? " · Stylus floridus" : ""}`;
   const w = [];
-  for (const e of S.errors) w.push(e.kind === "count"
+  for (const e of S.errors) w.push(e.kind === "nofloridus"
+    ? L(`Pro metrum ${METRA[e.metrum].la} nemá Syntagma II (florid) žádnou tyč — přepni na Simplex nebo zvol jiné metrum.`, `Syntagma II (florid) has no rod for ${METRA[e.metrum].la} — switch to Simplex or choose another metre.`)
+    : e.kind === "count"
     ? L(`Řádek ${e.phrase + 1} má ${e.n} slabik, sloupec žádá ${e.expected} — nezhudebněn.`, `Line ${e.phrase + 1} has ${e.n} syllables, the column needs ${e.expected} — not set.`)
     : L(`Řádek ${e.phrase + 1} se nezhudební (${e.kind === "short" ? "1 slabika" : `${e.n} slabik`}).`, `Line ${e.phrase + 1} is not set (${e.kind === "short" ? "1 syllable" : `${e.n} syllables`}).`));
   for (const x of S.warnings) {
     if (x.kind === "tone") w.push(L(`Tonus ${ROMAN[x.tone - 1]} Kircher pro Pinax ${x.pinax} nepovoluje.`, `Kircher does not allow tone ${ROMAN[x.tone - 1]} for Pinax ${x.pinax}.`));
-    if (x.kind === "mensura") w.push(L(`Pinax ${x.pinax} nemá rytmy pro ${MENSURAE[x.mensura].sign} — použita menzura C.`, `Pinax ${x.pinax} has no rhythms for ${MENSURAE[x.mensura].sign} — C used.`));
+    if (x.kind === "mensura" && x.pinax === "Syntagma II") w.push(L(`Florid sloh (Syntagma II) zná jen menzuru C — ${MENSURAE[x.mensura].sign} nepoužita.`, `The florid style (Syntagma II) has duple time only — ${MENSURAE[x.mensura].sign} not used.`));
+    else if (x.kind === "mensura") w.push(L(`Pinax ${x.pinax} nemá rytmy pro ${MENSURAE[x.mensura].sign} — použita menzura C.`, `Pinax ${x.pinax} has no rhythms for ${MENSURAE[x.mensura].sign} — C used.`));
   }
-  if (!S.phrases.length) w.push(L("Není co zhudebnit — napiš aspoň jednu frázi o 2–6 slabikách.", "Nothing to set — write at least one phrase of 2–6 syllables."));
+  if (!S.phrases.length && !S.errors.some(e => e.kind === "nofloridus")) w.push(L("Není co zhudebnit — napiš aspoň jednu frázi o 2–6 slabikách.", "Nothing to set — write at least one phrase of 2–6 syllables."));
   $("warn").textContent = w.join(" ");
-  $("midi").disabled = !S.phrases.length;
+  $("midi").disabled = $("mei").disabled = !S.phrases.length;
 }
 
 /* ------------------------------------------------------------------ IV. ratio, fontes */
@@ -373,16 +510,28 @@ function play() {
     }
   }
   const lead = (t0 - ctx.currentTime) * 1000;
-  S.voices.C.notes.forEach((n, k) => { if (!n.rest) timers.push(setTimeout(() => highlight(k), lead + n.start * sec * 1000)); });
+  const onsets = [...new Set(VOICES.flatMap(V => S.voices[V].notes.filter(n => !n.rest).map(n => n.start)))].sort((a, b) => a - b);
+  for (const t of onsets) timers.push(setTimeout(() => highlight(t), lead + t * sec * 1000));
   timers.push(setTimeout(clearHighlight, lead + S.totalTicks * sec * 1000 + 200));
 }
-function highlight(k) {
-  const n = S.voices.C.notes[k];
-  if (n.phrase !== state.active || state.view) { state.active = n.phrase; state.view = null; renderLines(); renderRack(); renderPinax(); }
-  document.querySelectorAll(".score .nh.now, .perm td.now").forEach(e => e.classList.remove("now"));
-  document.querySelectorAll(`.score .nh[data-k="${k}"]`).forEach(e => e.classList.add("now"));
-  document.querySelectorAll(`.perm.sel td[data-pos="${n.syl}"]`).forEach(e => e.classList.add("now"));
-  flashDigits(VOICES.map(V => S.voices[V].notes[k].digit));
+// Light up what sounds at time t: in simple style the four voices move together, in florid style each on its own.
+function highlight(t) {
+  const sounding = VOICES.map(V => {
+    const k = S.voices[V].notes.findIndex(n => !n.rest && n.start <= t && t < n.start + n.ticks);
+    return { V, k, n: S.voices[V].notes[k] };
+  }).filter(x => x.n);
+  if (!sounding.length) return;
+  const phrase = Math.min(...sounding.map(x => x.n.phrase));
+  if (phrase !== state.active || state.view) { state.active = phrase; state.view = null; renderLines(); renderRack(); renderPinax(); }
+  document.querySelectorAll(".score .nh.now, .perm .now").forEach(e => e.classList.remove("now"));
+  for (const { V, k, n } of sounding) {
+    document.querySelectorAll(`.score .nh[data-v="${V}"][data-k="${k}"]`).forEach(e => e.classList.add("now"));
+    if (n.phrase !== state.active) continue;
+    const vi = VOICES.indexOf(V);
+    if (florid()) document.querySelectorAll(`.perm.sel text[data-vi="${vi}"][data-pos="${n.pos}"]`).forEach(e => e.classList.add("now"));
+    else document.querySelectorAll(`.perm.sel tr:nth-child(${vi + 1}) td[data-pos="${n.syl}"]`).forEach(e => e.classList.add("now"));
+  }
+  flashDigits(sounding.map(x => x.n.digit));
 }
 function clearHighlight() {
   document.querySelectorAll(".now").forEach(e => e.classList.remove("now"));
@@ -391,6 +540,21 @@ function clearHighlight() {
 function stop() {
   voicesOn.forEach(o => { try { o.stop(); } catch { /* already stopped */ } });
   voicesOn = []; timers.forEach(clearTimeout); timers = []; clearHighlight();
+}
+
+function scoreTitle() {
+  return S.phrases.length ? S.phrases[0].syllables.map((s, i) => (i && s.wordStart ? " " : "") + s.text).join("") : "Arca musarithmica";
+}
+function save(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function downloadMei() {
+  save(new Blob([toMEI(S, { title: scoreTitle() })], { type: "application/mei+xml" }),
+    `arca-musarithmica-${ROMAN[state.tone - 1]}-${(state.seed >>> 0).toString(16)}.mei`);
 }
 
 function downloadMidi() {
@@ -425,6 +589,19 @@ function init() {
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { state.lang = b.dataset.lang; applyLang(); writeHash(); renderAll(); });
   $("tonus").onchange = e => { state.tone = +e.target.value; recompute(); };
   $("ambitus").onchange = e => { state.range = e.target.value; recompute(); };
+  document.querySelectorAll("#stylus .btn").forEach(b => b.onclick = () => {
+    if (state.style === b.dataset.st) return;
+    state.style = b.dataset.st; state.choices = []; state.view = null;
+    if (florid()) {
+      state.mensura = "duple";
+      if (!floridAvailable(state.metrum)) { state.metrum = "archilochicum"; state.text = EXEMPLA.archilochicum; $("txt").value = state.text; }
+    } else if (!metrumAvailable(state.metrum)) state.metrum = "prosa";
+    recompute();
+    // the florid and the simple rods allow different tones: move to the first legal one if needed
+    const legal = legalTones();
+    if (legal.length && !legal.includes(state.tone)) { state.tone = legal[0]; recompute(); }
+  });
+  document.querySelectorAll("#underlay .btn").forEach(b => b.onclick = () => { state.underlay = b.dataset.u; recompute(); });
   $("metrum").onchange = e => {
     state.metrum = e.target.value; state.choices = []; state.view = null;
     if (EXEMPLA[state.metrum] && parseText(state.text, state.metrum).some(p => p.error)) { state.text = EXEMPLA[state.metrum]; $("txt").value = state.text; }
@@ -442,6 +619,8 @@ function init() {
     state.seed = r[0]; state.choices = []; recompute();
   };
   $("midi").onclick = downloadMidi;
+  $("mei").onclick = downloadMei;
+  document.querySelectorAll("#notatio .btn").forEach(b => b.onclick = () => { state.notation = b.dataset.n; writeHash(); renderScore(); });
   recompute();
 }
 init();

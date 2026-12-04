@@ -12,10 +12,14 @@ the voices in their ranges. Every step is shown with its source page.
 
 * **Syntagma I complete** — prose (Pinax I–II) and the ten metres (Pinax III–XI), all twelve tones, three
   mensurations with mensural perfection, *musica ficta*, voice ranges from the plate (Iconismus XIV).
-* **Syntagma II, the florid style** (Pinax I–VI, pp. 103–121, *provisional*): staggered entries, melismas,
-  every voice with its own rhythm; underlay syllable by syllable or as an incipit (Kircher gives no rule).
-  The transcription is a first reading — some permutations still fail the self-check (notes ≠ digits or
-  voices of unequal length) and are left out of the lot until they are re-read.
+* **Syntagma II, the florid style** (Pinax I–VI, pp. 103–121): staggered entries, melismas, every voice
+  with its own rhythm; underlay syllable by syllable or as an incipit (Kircher gives no rule). All 230
+  permutations transcribed and re-read; 22 misprints emended, 6 corrupt ones left out of the lot. Where a
+  rod's column headers split the tones (Pinax IV), lines outside the main tone are sung in a second tone
+  (*Tonus B*).
+* **Exempla:** Kircher's own worked examples (pp. 78–122: *Nubibus atris*, *Vexilla Regis*, *Ave Regina*,
+  *Amant venena*, *Iam satis terris*, *Gaudia mundi* …) with their texts, tones and mensurations, the
+  musarithms he printed and how they relate to his tables; plus further settings of public-domain texts.
 * **Our own transcription** of every table from the 1650 print (e-rara, UB Basel, public domain), read
   twice, with a blind third reading where readings differed; misprints are kept and corrected by an
   errata layer that cites its evidence (consonance test, parallel copies).

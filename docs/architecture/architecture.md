@@ -204,9 +204,9 @@ mockup has no horizontal page scroll at 375 px.
 
 | Phase | Content | Done when |
 |---|---|---|
-| P0 | repo, transcription tool, tones + Pinax I–II transcribed and validated | data passes validation; double-checked against the scan — **tones, ranges and Syntagma I (Pinax I–XI) done in the mockup** (`docs/mockup`, 46 node tests incl. the pinned cylinder) |
+| P0 | repo, transcription tool, tones + Pinax I–II transcribed and validated | data passes validation; double-checked against the scan — **tones, ranges and Syntagma I (Pinax I–XI) done in the mockup** (`docs/mockup`, 65 node tests incl. the pinned cylinder and the florid style) |
 | P1 | core engine for Syntagma I prose, MEI + Verovio, MIDI export, organ playback | golden tests pass; MIDI round trip |
 | P2 | cabinet GUI, manual and automatic modes, trace panel, cs/en | mockup parity; keyboard-only run-through |
 | P3 | remaining Syntagma I rods and metres, errata layer, p. 51 comparison view | all Kircher paradigm texts compose |
-| P4 | Syntagma II (florid), toneB, underlay policy | florid paradigm texts compose |
+| P4 | Syntagma II (florid), toneB, underlay policy | florid paradigm texts compose — **done in the mockup**: florid Pinax I–VI with errata, *Tonus B*, *syllabatim*/*incipit*, and Kircher's worked examples of both Syntagmata (pp. 78–122) in the Exempla selector, checked by `tests/exempla.test.js` |
 | P5 | extras: Web MIDI out, MusicXML, sampled organ, Organum mathematicum variant; **pinned cylinder (MU II book IX) — first version in the mockup** | — |

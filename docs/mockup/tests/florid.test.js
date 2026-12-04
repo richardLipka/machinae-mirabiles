@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import createVerovioModule from "verovio/wasm";
 import { VerovioToolkit } from "verovio/esm";
 import { VOICES, parseRperm } from "../core.js";
-import { FLORIDI } from "../data/florid.js";
+import { FLORIDI, FLORID_ERRATA } from "../data/florid.js";
 import { composeFloridus, getFloridPerm, underlay, floridAvailable, METRA_FLORIDA } from "../florid.js";
 import { toMEI } from "../mei.js";
 
@@ -31,12 +31,30 @@ test("every florid rod has columns of four-voice permutations with parseable rhy
   }
 });
 
-test("almost every permutation is singable: as many notes as digits in each voice", () => {
-  let all = 0, ok = 0;
+test("with the errata applied every permutation that is not corrupt is singable and its voices end together", () => {
+  let all = 0, corrupt = 0;
   for (const [rod, R] of Object.entries(FLORIDI)) R.columns.forEach((C, ci) => C.perms.forEach((_, pi) => {
-    all++; if (getFloridPerm(rod, ci, pi).singable) ok++;
+    all++;
+    if (FLORID_ERRATA.some(e => e.corrupt && e.pinax === rod && e.col === ci && e.perm === pi)) { corrupt++; return; }
+    const P = getFloridPerm(rod, ci, pi, true);
+    assert.ok(P.singable, `${rod}/${ci}/${pi}`);
+    const len = P.rhythms.map(r => r.reduce((s, x) => s + x.ticks, 0));
+    assert.equal(new Set(len).size, 1, `${rod}/${ci}/${pi} ${len}`);
   }));
-  assert.ok(ok / all > 0.95, `${ok}/${all}`);
+  assert.ok(all >= 230 && corrupt <= 10, `${all} perms, ${corrupt} corrupt`);
+});
+
+test("every erratum quotes the print it corrects", () => {
+  for (const e of FLORID_ERRATA.filter(x => !x.corrupt)) {
+    const P = FLORIDI[e.pinax].columns[e.col].perms[e.perm], vi = VOICES.indexOf(e.voice);
+    assert.equal(e.rhythm ? P.r[vi] : P.v[vi], e.print, `${e.pinax}/${e.col}/${e.perm} ${e.voice}`);
+    assert.ok(e.why?.length > 10);
+  }
+});
+
+test("the semifusa (Sf) of Pinax III is read as half a fusa", () => {
+  assert.equal(parseRperm("Sf")[0].ticks * 2, parseRperm("Fs")[0].ticks);
+  assert.ok(FLORIDI.III.columns[3].perms[4].r[1].split(" ").includes("Sf"));
 });
 
 test("underlay: syllabatim puts the last syllable on the last note, incipit the whole line on the first", () => {

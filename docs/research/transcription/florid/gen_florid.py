@@ -6,7 +6,7 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 RODS = ["I", "II", "III", "IV", "V", "VI"]
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
-VAL = {"Br": F(2), "Sb": F(1), "Mn": F(1, 2), "Sm": F(1, 4), "Fs": F(1, 8)}
+VAL = {"Br": F(2), "Sb": F(1), "Mn": F(1, 2), "Sm": F(1, 4), "Fs": F(1, 8), "Sf": F(1, 16)}
 
 
 def tones(s):
@@ -40,6 +40,9 @@ def check(rod, d, errata):
                     continue
                 corrupt |= bool(e.get("corrupt"))
                 vi = "CATB".index(e["voice"]) if "voice" in e else None
+                # an erratum must quote the print it corrects
+                if e.get("rhythm") and r[vi] != e["print"] or e.get("digits") and v[vi] != e["print"]:
+                    bad.append(f"{rod} col {ci} perm {pi} {e['voice']}: erratum quotes {e['print']!r}, print is {(r if e.get('rhythm') else v)[vi]!r}")
                 if e.get("rhythm"):
                     r[vi] = e["emend"]
                 elif "digits" in e:

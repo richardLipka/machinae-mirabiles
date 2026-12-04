@@ -34,6 +34,14 @@ Status: rev. 1, checked 2026-12-02. **[O]** = opened and checked (for page locat
 | Pinax IX (Phalaecian hendecasyllabic; 9 permutations per column, no C3) | p. 93 | 8404129 |
 | Pinax X (Sapphic, 11 + 11 + 11 + 5) | p. 95 | 8404131 |
 | Pinax XI (dodecasyllabic) | p. 97 | 8404133 |
+| Kircher's worked examples, Syntagma I (*Nubibus atris* … *Maecenas atavis*; the "Exempla" selector) | pp. 78–96 | 8404114–8404132 |
+| Syntagma II, florid Pinax I (Adonic, Dactylic) | pp. 103–104 | 8404139–8404140 |
+| florid Pinax II (Euripidean, Iambic; no tone headers) | pp. 106–107 | 8404142–8404143 |
+| florid Pinax III (Anacreontic) | pp. 109–110 | 8404145–8404146 |
+| florid Pinax IV (Archilochian; tone headers split in two groups) | pp. 112–114 | 8404148–8404150 |
+| florid Pinax V (enneasyllabic) | pp. 116–117 | 8404152–8404153 |
+| florid Pinax VI (Sapphic; three columns) | pp. 119–121 | 8404155–8404157 |
+| florid examples (*Ave maris stella* p. 105, *Amant venena* p. 115, *Iam satis terris* p. 118, *Gaudia mundi* pp. 122–123) | pp. 105–123 | 8404141–8404159 |
 | **Iconismus XIV — the ark** (lid: tone table with affects; front: *Scala musica*, clefs and ranges) | "Tom. 2 fol. 185" | 8404221 |
 | Book IX: *Cylindrus phonotacticus* — construction (pp. 312, 314), four-voice *cantilena* (p. 313), the pinned grid (p. 315) | pp. 312–315 | 8404358–8404361 |
 
@@ -160,3 +168,24 @@ the scan in December 2026 and now give the print's dots):
 * **Grid, p. 315:** not transcribed pin by pin; instead every pin the cantilena predicts was measured on the scan
   (brightness along the key column, `transcription/cylinder_verify.py`): 127 of 132 present; the differences are
   listed in `comparison.md` §4 and in the data file.
+
+## 8. Our own transcription of Syntagma II and of Kircher's examples
+
+* **Florid tables, pp. 103–121** (`transcription/florid/`, details in its README): 230 permutations, each with
+  its own digits and rhythm per voice, read twice and re-read blind wherever a self-check failed (notes ≠ digits,
+  voices of unequal length). 22 misprints are emended in an errata layer that quotes the print and gives the
+  evidence (19 rhythm rows; 3 digit rows placed by a consonance test); 6 permutations stay corrupt and are left out
+  of the lot. One semifusa occurs (Pinax III).
+* **Tone headers.** Florid Pinax IV splits its columns into two tone groups (V–VIII, XI, XII / I–IV, IX, X), so
+  the mockup lets lines outside the main tone take a second tone (*Tonus B*); the default pairing is ours, not
+  Kircher's. Pinax II prints no headers at all ("omnibus tonis commoda"). Pinax VI has no column for the Adonic
+  line of a Sapphic strophe; we take it from Pinax I (our rule).
+* **Kircher's examples, pp. 55–128** (`transcription/examples.json`): 40 entries with texts, stresses, tones,
+  mensurations, the printed musarithms and remarks. Compared with our tables, Kircher's examples are mostly
+  **not** taken verbatim: he composes freshly, mixes tones ("promiscue", p. 105) or adapts single voices.
+  Exceptions: *Amant venena* (p. 115) uses florid Pinax V — Strophae III and IV verbatim, Stropha II with one
+  Cantus digit different (7121776267 against the table's 7121776767; kept as a discrepancy), Stropha I in three
+  voices; *Gaudia mundi* (p. 122) has Cantus and Bassus of florid Pinax I, perm. 0; *Ternos vetusti* (p. 92) and
+  *Maecenas atavis* (p. 96) agree with Pinax IX and XI in some voices. Kircher also chooses tones outside a rod's
+  header (*O ter quaterque* tone VIII on Pinax V, *Vexilla Regis* tone I on Pinax VI, *Ave Regina* tone VII on
+  Pinax VII); the mockup keeps his choice and shows the warning.

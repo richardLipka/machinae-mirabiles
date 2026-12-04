@@ -15,28 +15,32 @@ export const METRA_FLORIDA = {
 export const floridAvailable = metrum => !!FLORIDI[METRA_FLORIDA[metrum]];
 const plural = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
 
-// Columns of a rod that allow the tone (the header "Toni …" of each column; some rods, e.g. Pinax IV, have
-// columns for two different groups of tones). Falls back to all columns if none allows it.
-function columnsFor(pinax, toneN, filter = () => true) {
-  const all = FLORIDI[pinax].columns.filter(filter);
-  const ok = all.filter(c => !c.tones?.length || c.tones.includes(toneN));
-  return ok.length ? ok : all;
-}
-/** Tones that at least one column of the rod allows. */
-export const floridTones = pinax => [...new Set(FLORIDI[pinax].columns.flatMap(c => (c.tones?.length ? c.tones : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])))].sort((a, b) => a - b);
+const ALL_TONES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const colTones = c => (c.tones?.length ? c.tones : ALL_TONES);
+/** Tones that at least one column of the rod allows (the header "Toni …" of each column). */
+export const floridTones = pinax => [...new Set(FLORIDI[pinax].columns.flatMap(colTones))].sort((a, b) => a - b);
 
-/** Column for a verse: the place of the line in its strophe, cycling through the rod's columns that allow the tone.
- *  The short last line of a Sapphic strophe (5 syllables) is set from the Adonic rod (Pinax I) unless Pinax VI
- *  has a column of its own for it — our rule, Kircher does not say. */
-export function floridColumn(metrum, ph, toneN = 1) {
-  const pinax = METRA_FLORIDA[metrum];
-  if (metrum === "sapphicum" && ph.line % 4 === 3) {
-    const own = columnsFor("VI", toneN, c => c.adonic);
-    if (own.length) return { pinax: "VI", col: FLORIDI.VI.columns.indexOf(own[0]) };
-    return { pinax: "I", col: FLORIDI.I.columns.indexOf(columnsFor("I", toneN)[0]) };
-  }
-  const cols = columnsFor(pinax, toneN, c => !c.adonic);
-  return { pinax, col: FLORIDI[pinax].columns.indexOf(cols[ph.line % cols.length]) };
+// The two groups of tones in the column headers of Syntagma II: V–VIII, XI, XII and I–IV, IX, X. Pinax IV prints
+// Strophae I–II for the first group and III–IV for the second, so lines 3–4 of a quatrain are set in a second tone
+// ("tonus B"). Kircher names no pairing; ours takes the tone in the same place of the other group (V↔I, VI↔II, …).
+const GROUP_A = [5, 6, 7, 8, 11, 12], GROUP_B = [1, 2, 3, 4, 9, 10];
+export const pairedTone = t => (GROUP_A.includes(t) ? GROUP_B[GROUP_A.indexOf(t)] : GROUP_A[GROUP_B.indexOf(t)] ?? t);
+
+/** Column for a verse: the place of the line in its strophe, cycling through the rod's strophe columns (as in
+ *  Syntagma I). The short last line of a Sapphic strophe (5 syllables) has no column in Pinax VI and is set from
+ *  the Adonic rod, Pinax I — our rule, Kircher does not say which rod (MU II pp. 118–122). */
+export function floridColumn(metrum, ph) {
+  if (metrum === "sapphicum" && ph.line % 4 === 3) return { pinax: "I", col: 0 };
+  const pinax = METRA_FLORIDA[metrum], n = FLORIDI[pinax].columns.length;
+  return { pinax, col: ph.line % n };
+}
+
+/** Tone of one phrase: the chosen tone if its column allows it (or if no column of the rod does — then a warning);
+ *  otherwise the second tone (toneB), or the first tone its column allows. A borrowed rod always follows its headers. */
+export function phraseTone(pinax, col, toneN, toneB = pairedTone(toneN), borrowed = false) {
+  const ok = colTones(FLORIDI[pinax].columns[col]);
+  if (ok.includes(toneN) || (!borrowed && !floridTones(pinax).includes(toneN))) return toneN;
+  return ok.includes(toneB) ? toneB : ok[0];
 }
 
 /** Digits (4 arrays) and rhythms (4 parsed rows) of one florid permutation, with errata applied if emend. */
@@ -95,24 +99,23 @@ export function composeFloridus(input, opts = {}, seed = 1650) {
   parsed.forEach((ph, i) => {
     const u1 = rng(); rng(); // two draws per line, as in simple style, so lots stay comparable
     if (ph.error) { errors.push({ phrase: i, kind: ph.error, n: ph.n, ...(ph.expected ? { expected: ph.expected } : {}) }); return; }
-    const { pinax, col } = floridColumn(metrum, ph, toneN), C = FLORIDI[pinax].columns[col];
+    const { pinax, col } = floridColumn(metrum, ph), C = FLORIDI[pinax].columns[col];
     const ch = o.choices[i] ?? {};
     // Corrupt permutations (and any that cannot be sung: digits ≠ notes) are left out of the lot and of hand choice.
     const lot = C.perms.map((_, k) => k).filter(k => getFloridPerm(pinax, col, k, o.emend).singable &&
       !(o.emend && FLORID_ERRATA.some(e => e.corrupt && e.pinax === pinax && e.col === col && e.perm === k)));
     const v = ch.v != null && lot.includes(ch.v) ? ch.v : lot[Math.floor(u1 * lot.length)];
     const P = getFloridPerm(pinax, col, v, o.emend);
-    // Pinax IV: lines 3–4 of the quatrain may be set in a second tone (toneB), named in the column header.
     phrases.push({
       index: i, line: ph.raw, syllables: ph.syllables, n: ph.n, stanza: ph.stanza, lineInStanza: ph.line,
       pinax, col, v, manualV: ch.v != null, r: null, print: P.print, digits: P.digits, rtext: P.rtext, rhythms: P.rhythms,
-      errata: P.errata, style: "floridus",
+      errata: P.errata, style: "floridus", borrowed: pinax !== METRA_FLORIDA[metrum],
+      tone: phraseTone(pinax, col, toneN, o.toneB ?? pairedTone(toneN), pinax !== METRA_FLORIDA[metrum]),
     });
   });
-  for (const pinax of new Set(phrases.map(p => p.pinax))) for (const p of phrases.filter(q => q.pinax === pinax).slice(0, 1)) {
-    const legal = FLORIDI[pinax].columns[p.col].tones;
-    if (legal?.length && !legal.includes(toneN)) warnings.push({ kind: "tone", pinax: `${pinax} (floridus)`, tone: toneN });
-  }
+  // The chosen tone must be one that the rod's column headers allow (the lines in a second tone are fine).
+  for (const pinax of new Set(phrases.filter(p => !p.borrowed).map(p => p.pinax)))
+    if (!floridTones(pinax).includes(toneN)) warnings.push({ kind: "tone", pinax: `${pinax} (floridus)`, tone: toneN });
 
   // Phrases follow one another; each phrase lasts as long as its longest voice (they are equal in the print).
   const voices = {};
@@ -121,8 +124,8 @@ export function composeFloridus(input, opts = {}, seed = 1650) {
   for (const p of phrases) { starts.push(t0); t0 += Math.max(...p.rhythms.map(r => r.reduce((s, x) => s + x.ticks, 0))); }
   for (const [vi, V] of VOICES.entries()) {
     const range = rangeSteps(o.clefs, V);
-    const seq = phrases.flatMap(p => p.digits[vi]);
-    const steps = placeVoice(seq.map(d => digitClass(toneN, d)), range, o.range);
+    const seq = phrases.flatMap(p => p.digits[vi].map(d => digitClass(p.tone, d)));
+    const steps = placeVoice(seq, range, o.range);
     let k = 0;
     const notes = [];
     phrases.forEach((p, pi) => {
@@ -132,7 +135,7 @@ export function composeFloridus(input, opts = {}, seed = 1650) {
       for (const val of p.rhythms[vi]) {
         if (val.rest) { notes.push({ phrase: p.index, rest: true, value: val, start: t, ticks: val.ticks }); t += val.ticks; continue; }
         const digit = p.digits[vi][d], step = steps[k++];
-        const letter = letterOf(step), tAcc = accOf(tableName(toneN, digit)), sAcc = signatureAcc(toneN, letter);
+        const letter = letterOf(step), tAcc = accOf(tableName(p.tone, digit)), sAcc = signatureAcc(p.tone, letter);
         const acc = o.ficta ? tAcc : sAcc, L = lyr[d];
         notes.push({
           phrase: p.index, syl: L?.syl ?? undefined, text: L?.text, lyricAnchor: L?.incipit ? "start" : undefined,
@@ -167,6 +170,10 @@ function traceFloridus(S) {
     `Metrum ${METRA[S.metrum].la} → florid ${each(p => `Pinax ${p.pinax}/${FLORIDI[p.pinax].columns[p.col].label}`)}.`,
     `Metre ${METRA[S.metrum].la} → florid ${each(p => `Pinax ${p.pinax}/${FLORIDI[p.pinax].columns[p.col].label}`)}.`,
     `MU II, ${pages}`);
+  if (P.some(p => p.borrowed)) add("Adonium",
+    "Pinax VI má jen jedenáctislabičné sloupce; krátký čtvrtý (adonský) verš sapfické sloky proto bere z Pinaxu I, florid tyče pro adonský verš (s. 103–104); které tyče přesně míní pro sapfický adonský verš, Kircher neuvádí (s. 118–122).",
+    "Pinax VI has eleven-syllable columns only, so the short fourth (Adonic) line of a Sapphic strophe is taken from Pinax I, the florid rod for Adonic lines (pp. 103–104); which rod Kircher means for the Sapphic Adonic he does not say (pp. 118–122).",
+    "MU II, pp. 118–123; our rule");
   add("Permutatio",
     `${each(p => `řádek ${p.v} ${p.manualV ? "(zvolen rukou)" : "(los)"}`)}. Každý hlas má vlastní číslice i vlastní rytmus; hlasy nastupují postupně, s melismaty. Los ${hex(S.seed)}.`,
     `${each(p => `row ${p.v} ${p.manualV ? "(chosen by hand)" : "(by lot)"}`)}. Every voice has its own digits and its own rhythm; voices enter one after another, with melismas. Lot ${hex(S.seed)}.`,
@@ -185,6 +192,15 @@ function traceFloridus(S) {
     `Tonus ${ROMAN[S.tone - 1]} ${T.name}: ${T.scale.map((n, i) => `${i + 1}=${n.replace("b", "♭").replace("#", "♯")}`).join(", ")}. Afekt: <i>${T.la}</i> — ${T.cs}.${legal ? " <b>Pozor: tento tón hlavička sloupce nepovoluje.</b>" : ""}`,
     `Tone ${ROMAN[S.tone - 1]} ${T.name}: ${T.scale.map((n, i) => `${i + 1}=${n.replace("b", "♭").replace("#", "♯")}`).join(", ")}. Affect: <i>${T.la}</i> — ${T.en}.${legal ? " <b>Warning: the column header does not allow this tone.</b>" : ""}`,
     "Iconismus XIV; legal tones from the column headers, pp. 103–121");
+  const second = P.filter(p => p.tone !== S.tone);
+  if (second.length) {
+    const tb = [...new Set(second.map(p => p.tone))].map(t => `${ROMAN[t - 1]} ${tone(t).name}`).join(", ");
+    const where = second.map(p => p.index + 1).join(", ");
+    add("Tonus B",
+      `Řádky ${where} padly do sloupců, jejichž hlavička zvolený tón nepovoluje (např. Pinax IV: Stropha I–II pro tóny V–VIII, XI, XII, Stropha III–IV pro I–IV, IX, X) — zní proto v druhém tónu: ${tb}. Párování tónů je naše, Kircher uvádí jen hlavičky sloupců.`,
+      `Lines ${where} fall in columns whose header does not allow the chosen tone (e.g. Pinax IV: Strophae I–II for tones V–VIII, XI, XII, Strophae III–IV for I–IV, IX, X) — so they sound in a second tone: ${tb}. The pairing of tones is ours; Kircher prints only the column headers.`,
+      "MU II, column headers pp. 103–121; our pairing");
+  }
   const outN = VOICES.reduce((s, V) => s + S.voices[V].notes.filter(n => n.out).length, 0);
   add("Ambitus", `Oktávy: ${o.range}. Mimo rozsah: ${outN}.`, `Octaves: ${o.range}. Out of range: ${outN}.`, "Iconismus XIV, Scala musica; gap G2");
   const er = P.flatMap(p => p.errata).filter(e => !e.corrupt);

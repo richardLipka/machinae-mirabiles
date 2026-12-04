@@ -1134,6 +1134,160 @@ export const FLORIDI = {
       ]
      }
     ]
+   },
+   {
+    "label": "Stropha IV.",
+    "tones": [],
+    "page": 107,
+    "scanId": 8404143,
+    "box": [
+     1117,
+     880,
+     977,
+     2430
+    ],
+    "perms": [
+     {
+      "v": [
+       "32827171",
+       "175655",
+       "54384323",
+       "123451"
+      ],
+      "r": [
+       "SbD Mn MnD Sm Sm Mn Sm Sb",
+       "SbD Mn Mn Mn Sb Sb",
+       "SbD Mn Mn Sm Mn Sm Mn Sb",
+       "SbD Mn Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "54432343455",
+       "1776567171",
+       "54321712123",
+       "8765434515651"
+      ],
+      "r": [
+       "BrR SbR SbD Mn Mn Mn Sm Sm Sm Fs Fs Sb Sb",
+       "BrR SbD Mn Mn Mn MnD Sm Mn Sb Mn Sb",
+       "SbR SbD Mn Mn Mn Sb Mn Mn Mn Mn Sb Sb",
+       "SbD Mn Sb MnD Sm Mn Mn Mn Mn Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "5531215531321",
+       "8875567171",
+       "55382823453",
+       "8875658"
+      ],
+      "r": [
+       "MnD Sm Mn Mn Sb Sb MnD Sm Mn Mn Mn Mn Sb",
+       "SbR MnD Sm Mn Mn MnD Sm Sb SbD Mn Sb",
+       "BrR MnD Sm Mn Mn Sb Sm Sm Sm Sm Sb Sb",
+       "BrR SbR MnD Sm Mn Mn Sb Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "712341432217171",
+       "5765455",
+       "2711765676217323",
+       "54123451"
+      ],
+      "r": [
+       "Sm Sm Sm Sm Sm Sm Mn Sb Mn MnD Fs Fs Sb Mn Sb",
+       "Mn Mn Sb SbD Mn Br Sb",
+       "Mn Sm Sb Sm Fs Fs Sm Sm Sm Sm Sm Sm Mn Mn SbD Sb",
+       "Sb Sb Sb SbD Mn Sm Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "882323",
+       "6542555",
+       "21171171",
+       "432151"
+      ],
+      "r": [
+       "Mn Mn Mn Mn Sb Sb",
+       "Mn Mn Sm Sm Mn Sb Sb",
+       "Mn Mn Sm Sm Mn Mn Mn Sb",
+       "Mn Mn Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "1171171",
+       "665455",
+       "442823",
+       "445651"
+      ],
+      "r": [
+       "SbD Mn Mn Mn Mn Mn Sb",
+       "SbD Mn Mn Mn Sb Sb",
+       "SbD Mn Mn Mn Sb Sb",
+       "SbD Mn Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "432175171",
+       "666655",
+       "843282322",
+       "445651"
+      ],
+      "r": [
+       "Mn Mn Mn Mn Sm Sm Sb Mn Sb",
+       "MnD Sm Mn Mn Br Sb",
+       "Sb Mn Mn Mn Sm Sm Mn Mn Sb",
+       "Sb Sb Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "444323",
+       "666555",
+       "12171171",
+       "445151"
+      ],
+      "r": [
+       "SbD Mn Mn Mn Sb Sb",
+       "SbD Mn Mn Mn Sb Sb",
+       "SbD Sm Sm Mn Mn Mn Mn Sb",
+       "SbD Mn Mn Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "123544323",
+       "5587655",
+       "3283827171",
+       "8763451"
+      ],
+      "r": [
+       "SbD Mn Mn Sb Mn Mn Mn Sb Sb",
+       "SbD Mn Mn Mn Sb Br Sb",
+       "SbD Mn Mn Mn MnD Sm Mn Sb Mn Sb",
+       "SbD Mn Mn Mn Sb Br Sb"
+      ]
+     },
+     {
+      "v": [
+       "5565414323",
+       "11176545",
+       "334888",
+       "884341"
+      ],
+      "r": [
+       "SbD Mn Mn Mn Sm Sm Sb Sm Sm Sb",
+       "SbD Mn MnD Sm Sb Sm Sm Sb",
+       "SbD Mn Mn Mn Br Sb",
+       "SbD Mn Mn Mn Sb Br"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1715,7 +1869,7 @@ export const FLORIDI = {
       ],
       "r": [
        "SbR MnR Sm Fs Fs Mn Mn Sm Sm Mn Mn Mn",
-       "MnR Sm Fs Fs Sm Sm Sm Fs Fs Fs Fs Fs Fs Fs Sm Sm Sm Sm MnD Sm Mn",
+       "MnR Sm Fs Fs Sm Sm Sm Fs Fs Fs Sf Sf Fs Fs Sm Sm Sm Sm MnD Sm Mn",
        "Sm Fs Fs Sm Sm Sm Sm Sm Sm Fs Fs Fs Fs Sm Sm Sm Sm Mn Mn Mn",
        "BrR MnR Sm Fs Fs SmD Fs Fs Fs Fs Fs Mn Mn"
       ]
@@ -1795,7 +1949,7 @@ export const FLORIDI = {
   ]
  },
  "IV": {
-  "la": "",
+  "la": "PINAX IV. Melothesias floridæ & artificiosæ Musarithmos continens. Pre Iambicis Archilochijs.",
   "pages": [
    112,
    113,
@@ -2286,6 +2440,167 @@ export const FLORIDI = {
        "Sb Sm Sm Sm Sm Sm Sm Sb",
        "Sb Sm Sm Fs Fs Fs Fs Sm Sm Sb",
        "Mn Sm Sm Sm Sm Sm Sm Sb"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Stropha IV",
+    "tones": [
+     1,
+     2,
+     3,
+     4,
+     9,
+     10
+    ],
+    "page": 114,
+    "scanId": 8404150,
+    "box": [
+     1595,
+     770,
+     925,
+     2434
+    ],
+    "perms": [
+     {
+      "v": [
+       "7771234555",
+       "55568878",
+       "33338323",
+       "33366551"
+      ],
+      "r": [
+       "Mn Sm Sm Sm Sm Sm Sm MnD Sm Sb",
+       "Mn Sm Sm Mn Mn Mn Mn Sb",
+       "Mn Sm Sm Mn Mn Mn Mn Sb",
+       "Mn Sm Sm Mn Mn Mn Mn Sb"
+      ]
+     },
+     {
+      "v": [
+       "232171222327171",
+       "777554545565555",
+       "554328767843223",
+       "5371234532534551"
+      ],
+      "r": [
+       "Sb Mn Mn Sb Mn Mn Mn Mn Mn Sb Mn Mn Sb Mn Sb",
+       "Sb Mn Mn Sb Sb Sm Mn Sm Mn Mn Sb Sb Mn Mn Sb",
+       "Sb Mn Mn Sb Mn MnD Sm Mn Mn Sb Sb Mn Mn Mn Sb",
+       "Sb Mn Mn Sm Sm Sm Sm Mn Mn Sb Mn Mn Sb SbD Mn Sm"
+      ]
+     },
+     {
+      "v": [
+       "72348824345545",
+       "57765425678587678",
+       "2711767823328323",
+       "543218651"
+      ],
+      "r": [
+       "Sm Mn Sm Sm Mn Sm MnD Sm Sm Sm Mn MnD Sm Br",
+       "Sm Mn Sm Mn Mn Mn Mn MnD Fs Fs Sm Sm MnD Fs Fs Mn Sb",
+       "Mn Mn Mn MnD Fs Fs Mn Sm Sm Mn MnD Fs Fs Mn Mn Sb",
+       "Sb Mn Mn Sb Mn Sb Mn Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "5653554323",
+       "88787655",
+       "34288888",
+       "84563411"
+      ],
+      "r": [
+       "Sb Mn Mn Mn Mn Mn Sb Sm Sm Sb",
+       "Sb Mn Mn MnD Sm Sb Sb Sb",
+       "Sb Mn Mn Mn Mn Sb Sb Sb",
+       "Sb Mn Mn Mn Mn Sb Sb Sb"
+      ]
+     },
+     {
+      "v": [
+       "112173332223",
+       "56758888878",
+       "34435556555",
+       "14231184551"
+      ],
+      "r": [
+       "Sb Mn Mn Sm Sm Sm Sm Mn Mn MnD Sm Sb",
+       "Sb Mn Mn Mn Sm Sm Mn Mn Mn Mn Sb",
+       "Sb Mn Mn Mn Sm Sm Mn Mn Mn Mn Sb",
+       "Sb Mn Mn Mn Sm Sm Mn Mn Mn Mn Sb"
+      ]
+     },
+     {
+      "v": [
+       "72878687678",
+       "555554555",
+       "3232383223",
+       "3715341551"
+      ],
+      "r": [
+       "Sb Mn Mn Mn Mn Mn MnD Fs Fs Mn Sb",
+       "Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+       "Sb Mn Mn Mn Mn Mn Mn MnD Sm Sb",
+       "Sb Mn Mn Mn Mn Mn Mn Mn Mn Sb"
+      ]
+     },
+     {
+      "v": [
+       "56535432878",
+       "8878765555",
+       "3428887323",
+       "845634151"
+      ],
+      "r": [
+       "Sb Mn Mn Mn Mn Mn Mn Mn Sb Mn Sb",
+       "Sb Mn Mn MnD Sm Mn Mn SbD Mn Sb",
+       "Sb Mn Mn Mn Mn Sb Mn Mn Sb Sb",
+       "Sb Mn Mn Mn Mn Mn Mn Br Sb"
+      ]
+     },
+     {
+      "v": [
+       "772173847171",
+       "55755566555",
+       "235328822323",
+       "5371234534551"
+      ],
+      "r": [
+       "Mn Sm Sm Mn MnD Sm Sm Sm Sm Mn Sm Sb",
+       "Mn Sm Sm Mn MnD Sm Sm Sm MnD Sm Sb",
+       "Mn Sm Sm Mn MnD Sm Sm Sm Sm Sm Mn Sb",
+       "Mn Sm Sm Fs Fs Fs Fs MnD Sm Mn MnD Sm Sb"
+      ]
+     },
+     {
+      "v": [
+       "3278767878",
+       "8654545555",
+       "5428383223",
+       "1456341551"
+      ],
+      "r": [
+       "Mn Sm Sm SmD Fs Fs Fs Mn Sm Mn",
+       "Mn Sm SmD Fs Sm Sm Sm SmD Fs Mn",
+       "Mn Sm Sm Sm Sm Sm Sm SmD Fs Mn",
+       "Mn Sm Sm Sm Sm Sm Sm Sm Sm Mn"
+      ]
+     },
+     {
+      "v": [
+       "71223171",
+       "56655455",
+       "2667882323",
+       "55443651"
+      ],
+      "r": [
+       "Sb Mn Mn Mn Mn SbD Mn Sb",
+       "Sb Mn Mn Mn Sb Mn Sb Sb",
+       "Sb Mn Mn Mn Mn MnD Sm Mn Mn Sb",
+       "Sb Mn Mn Mn Mn Sb Sb Sb"
       ]
      }
     ]
@@ -2950,7 +3265,7 @@ export const FLORIDI = {
   ]
  },
  "VI": {
-  "la": "PINAX VI. Musarithmos Melothesias Floridae & artificiosae continens. Pro metris sapphicis quibuslibet Hendecasyllabis.",
+  "la": "PINAX VI. Musarithmos Melothesias Floridae & artificiosae continens. Pro metris sapphicis quibuslibet Hendecasyllabis. [motto:] Vt queant laxis resonare fibris. [p. 120 running head: Phaleucia, & Sapphica.] [p. 121 head: Pinax residuus pro Phaleucijs, & Sapphicis.]",
   "pages": [
    119,
    120,
@@ -3135,7 +3450,12 @@ export const FLORIDI = {
     ],
     "page": 120,
     "scanId": 8404156,
-    "box": null,
+    "box": [
+     1135,
+     790,
+     1180,
+     2435
+    ],
     "perms": [
      {
       "v": [
@@ -3291,7 +3611,12 @@ export const FLORIDI = {
     ],
     "page": 121,
     "scanId": 8404157,
-    "box": null,
+    "box": [
+     335,
+     810,
+     1680,
+     2445
+    ],
     "perms": [
      {
       "v": [
@@ -3438,4 +3763,267 @@ export const FLORIDI = {
   ]
  }
 };
-export const FLORID_ERRATA = [];
+export const FLORID_ERRATA = [
+ {
+  "pinax": "I",
+  "col": 1,
+  "perm": 3,
+  "voice": "A",
+  "digits": true,
+  "print": "55587878",
+  "emend": "5587878",
+  "why": "8 digits for 7 notes; deleting one 5 is the clearly most consonant reading (consonance.py: 0.75 Sb of dissonance against >= 2.0 for every other deletion)"
+ },
+ {
+  "pinax": "II",
+  "col": 1,
+  "perm": 9,
+  "voice": "T",
+  "rhythm": true,
+  "print": "Sb Sb Mn Mn Mn Sb",
+  "emend": "Sb Sb Mn Mn Mn Mn Sb",
+  "why": "7 digits but 6 notes, 4.5 Sb against 5: one minim missing in the print"
+ },
+ {
+  "pinax": "II",
+  "col": 2,
+  "perm": 0,
+  "corrupt": true,
+  "why": "Tenor 5.5 Sb against 6: probably two dots missing, places unknown; left out of the lot"
+ },
+ {
+  "pinax": "II",
+  "col": 2,
+  "perm": 8,
+  "voice": "C",
+  "rhythm": true,
+  "print": "SbD Sm Mn Mn Mn Sb Mn Sb",
+  "emend": "MnD Sm Mn Mn Mn Sb Mn Sb",
+  "why": "5.75 Sb against 5; the first note is a stemless SbD followed by a Sm: a dotted minim whose stem did not print"
+ },
+ {
+  "pinax": "II",
+  "col": 2,
+  "perm": 9,
+  "voice": "T",
+  "rhythm": true,
+  "print": "BrR BrR BrR SbD Sb Mn Mn Mn Mn Mn Mn Sb Sb",
+  "emend": "BrR BrR BrR SbD Mn Mn Mn Mn Mn Mn Mn Sb Sb",
+  "why": "13.5 Sb against 13; a stemless Sb where the imitative entry (SbD Mn Mn Mn Mn Mn in C, A, B) has a minim"
+ },
+ {
+  "pinax": "II",
+  "col": 2,
+  "perm": 9,
+  "corrupt": true,
+  "why": "Cantus 12.5 Sb against 13 with every glyph clear (two black semiminims where minims would fit); left out of the lot"
+ },
+ {
+  "pinax": "II",
+  "col": 3,
+  "perm": 3,
+  "voice": "T",
+  "rhythm": true,
+  "print": "Mn Sm Sb Sm Fs Fs Sm Sm Sm Sm Sm Sm Mn Mn SbD Sb",
+  "emend": "Mn Sm Sb Sm Fs Fs Sm Sm Sm Sm Sm Sm Mn MnD Sb Sb",
+  "why": "7.25 Sb against 7: the dot is printed one note late"
+ },
+ {
+  "pinax": "II",
+  "col": 3,
+  "perm": 3,
+  "voice": "B",
+  "rhythm": true,
+  "print": "Sb Sb Sb SbD Mn Sm Sb Sb",
+  "emend": "Sb Sb Sb Sb MnD Sm Sb Sb",
+  "why": "7.25 Sb against 7: the dot is printed one note early (MnD Sm is the usual figure)"
+ },
+ {
+  "pinax": "II",
+  "col": 3,
+  "perm": 9,
+  "voice": "A",
+  "rhythm": true,
+  "print": "SbD Mn MnD Sm Sb Sm Sm Sb",
+  "emend": "SbD Mn MnD Sm SbD Sm Sm Sb",
+  "why": "5.5 Sb against 6: the dot after the semibreve (before Sm Sm) did not print"
+ },
+ {
+  "pinax": "III",
+  "col": 0,
+  "perm": 1,
+  "voice": "A",
+  "digits": true,
+  "print": "54511117",
+  "emend": "5451117",
+  "why": "8 digits for 7 notes (Sb + 6 Mn as in the other voices); one 1 of the run is extra (consonance.py: best reading, 1.5 against >= 2.5)"
+ },
+ {
+  "pinax": "III",
+  "col": 0,
+  "perm": 4,
+  "voice": "C",
+  "rhythm": true,
+  "print": "Sb Fs Fs MnD Sm Mn Mn Sm Fs Fs Mn Mn",
+  "emend": "Sm Fs Fs MnD Sm Mn Mn Sm Fs Fs Mn Mn",
+  "why": "4.75 Sb against 4; the first note is printed without a stem; Sm as in A, T and B"
+ },
+ {
+  "pinax": "III",
+  "col": 1,
+  "perm": 1,
+  "voice": "A",
+  "rhythm": true,
+  "print": "MnD Sm Mn Mn Sb Mn Sm SmD Sb Sb",
+  "emend": "MnD Sm Mn Mn Sb Mn Sm Sm Sb Sb",
+  "why": "6.125 Sb against 6: a stray dot after a semiminim"
+ },
+ {
+  "pinax": "III",
+  "col": 1,
+  "perm": 8,
+  "corrupt": true,
+  "why": "Bassus prints 6 digits for 7 notes (a gap after the first digit); the consonance test cannot choose between 2, 5 and 7; left out of the lot"
+ },
+ {
+  "pinax": "III",
+  "col": 2,
+  "perm": 2,
+  "voice": "A",
+  "rhythm": true,
+  "print": "Sb Mn Mn Sb SbD Mn Mn Sb Sb",
+  "emend": "Sb Mn Mn Sb Sb Mn Mn Sb Sb",
+  "why": "7.5 Sb against 7: a stray dot after a semibreve"
+ },
+ {
+  "pinax": "III",
+  "col": 2,
+  "perm": 4,
+  "voice": "A",
+  "digits": true,
+  "print": "5776545",
+  "emend": "576545",
+  "why": "7 digits for 6 notes with the right length; one 7 is extra (consonance.py: 0.25 Sb of dissonance against >= 1.25)"
+ },
+ {
+  "pinax": "III",
+  "col": 2,
+  "perm": 5,
+  "voice": "A",
+  "rhythm": true,
+  "print": "Sm Fs Fs Mn Sm Mn Mn",
+  "emend": "Sm Fs Fs Sm Sm Mn Mn",
+  "why": "2.25 Sb against 2: an open head printed for a black semiminim, as in the other voices"
+ },
+ {
+  "pinax": "III",
+  "col": 2,
+  "perm": 9,
+  "voice": "C",
+  "rhythm": true,
+  "print": "Sb MnD Sm Mn MnD Sb Sb",
+  "emend": "Sb MnD Sm Mn Mn Sb Sb",
+  "why": "5.25 Sb against 5: a stray dot after a minim"
+ },
+ {
+  "pinax": "IV",
+  "col": 0,
+  "perm": 7,
+  "voice": "A",
+  "rhythm": true,
+  "print": "Sb Mn Mn Mn Mn Mn MnD Sm Sb",
+  "emend": "Sb Mn Mn Mn Mn MnD Sm Sb",
+  "why": "9 notes for 8 digits, 5.5 Sb against 5: one minim too many (C has Sb + 4 Mn + MnD Sm Sb)"
+ },
+ {
+  "pinax": "IV",
+  "col": 1,
+  "perm": 8,
+  "corrupt": true,
+  "why": "Tenor prints 8 digits for 9 notes; the consonance test cannot place the missing digit; left out of the lot"
+ },
+ {
+  "pinax": "IV",
+  "col": 2,
+  "perm": 9,
+  "voice": "A",
+  "rhythm": true,
+  "print": "Sb Sm Sm Sm Sm Sm Sm Sb",
+  "emend": "Mn Sm Sm Sm Sm Sm Sm Sb",
+  "why": "3.5 Sb against 3: a stemless semibreve where C and B begin with a minim"
+ },
+ {
+  "pinax": "IV",
+  "col": 2,
+  "perm": 9,
+  "voice": "T",
+  "rhythm": true,
+  "print": "Sb Sm Sm Fs Fs Fs Fs Sm Sm Sb",
+  "emend": "Mn Sm Sm Fs Fs Fs Fs Sm Sm Sb",
+  "why": "3.5 Sb against 3: as in the Altus, a semibreve printed for a minim"
+ },
+ {
+  "pinax": "IV",
+  "col": 3,
+  "perm": 1,
+  "voice": "B",
+  "rhythm": true,
+  "print": "Sb Mn Mn Sm Sm Sm Sm Mn Mn Sb Mn Mn Sb SbD Mn Sm",
+  "emend": "Sb Mn Mn Sm Sm Sm Sm Mn Mn Sb Mn Mn Sb SbD Mn Sb",
+  "why": "9.25 Sb against 10: the final note is printed as a semiminim; every other voice ends on a semibreve"
+ },
+ {
+  "pinax": "V",
+  "col": 0,
+  "perm": 3,
+  "voice": "B",
+  "rhythm": true,
+  "print": "MnD Mn Mn Mn Mn Mn Mn Sb Sb",
+  "emend": "MnD Sm Mn Mn Mn Mn Mn Mn Sb Sb",
+  "why": "10 digits for 9 notes and 5.75 Sb against 6: the semiminim after the dotted minim did not print"
+ },
+ {
+  "pinax": "V",
+  "col": 1,
+  "perm": 0,
+  "voice": "C",
+  "rhythm": true,
+  "print": "Mn Sm Sm Sm Mn Mn Mn Sm Fs Fs Mn Mn MnD Fs Fs Mn Sb",
+  "emend": "MnD Sm Sm Sm Mn Mn Mn Sm Fs Fs Mn Mn MnD Fs Fs Mn Sb",
+  "why": "6.75 Sb against 7: the dot after the first minim is missing (T and B begin MnD Sm Sm Sm in parallel)"
+ },
+ {
+  "pinax": "V",
+  "col": 1,
+  "perm": 4,
+  "voice": "T",
+  "rhythm": true,
+  "print": "SbD Mn Sm Mn Mn Mn Mn Sb Sb",
+  "emend": "SbD Mn Sb Mn Mn Mn Mn Sb Sb",
+  "why": "6.25 Sb against 7: a black semiminim printed for a semibreve (the Cantus has SbD Mn Sb at the same place)"
+ },
+ {
+  "pinax": "V",
+  "col": 2,
+  "perm": 7,
+  "corrupt": true,
+  "why": "Tenor 8.75 Sb against 9 with all 17 notes clear; the place of the error is unknown; left out of the lot"
+ },
+ {
+  "pinax": "VI",
+  "col": 0,
+  "perm": 0,
+  "voice": "C",
+  "rhythm": true,
+  "print": "Sb Mn Sm Mn Fs Fs Mn Sb MnD Mn Mn Sm Sm Mn Sm Mn",
+  "emend": "SbD Mn Sm Mn Fs Fs Mn Sb MnD Mn Mn Sm Sm Mn Sm Mn",
+  "why": "7.5 Sb against 8: the first semibreve is crossed by a paper crease that took its dot"
+ },
+ {
+  "pinax": "VI",
+  "col": 0,
+  "perm": 9,
+  "corrupt": true,
+  "why": "Tenor 7.5 Sb against 8 with all 19 notes clear; the place of the error is unknown; left out of the lot"
+ }
+];

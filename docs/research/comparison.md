@@ -8,8 +8,8 @@ program/site; otherwise the claim comes from the authors' papers.
 | | Cashner (arca1650.info) | Bumgardner 2009 | Park / rosyrosys 2026 | Bohnert 2010 | **Our mockup** |
 |---|---|---|---|---|---|
 | Language, output | Haskell → MEI → Verovio (server), web form | Perl → ABC / MIDI | Python → MIDI / MusicXML, browser demo | Java | ES modules in the browser → mensural SVG, Web Audio, MIDI |
-| Data | own transcription of Syntagma I and II (not reusable: all rights reserved) | Schott's *Organum mathematicum* tables (1668), not the 1650 print | **invented** pinax data, not Kircher's | not online | **own transcription of Pinax I–XI from the 1650 scan** (PD), diffed against Cashner, disputed places read a third time blind |
-| Scope | Syntagma I all rods + Syntagma II (florid) | the Organum's music tariffa | demo | Syntagma I/II | **Syntagma I, all rods** (prose and ten metres) |
+| Data | own transcription of Syntagma I and II (not reusable: all rights reserved) | Schott's *Organum mathematicum* tables (1668), not the 1650 print | **invented** pinax data, not Kircher's | not online | **own transcription of Pinax I–XI from the 1650 scan** (PD), diffed against Cashner, disputed places read a third time blind; **Syntagma II (florid Pinax I–VI) read by us twice**, failing permutations re-read blind |
+| Scope | Syntagma I all rods + Syntagma II (florid) | the Organum's music tariffa | demo | Syntagma I/II | **Syntagma I, all rods** (prose and ten metres) **+ Syntagma II (florid)**, with *Tonus B* for Pinax IV |
 | Text input | own text only as prose; prepared texts with metre (checked) | fixed examples | — | — | own text, prose **or any of the ten metres**, strophes by blank lines, live |
 | Choice of permutation | drawn by the program; no hand choice on the web form (checked) | random | random | ? | **by lot (seed in the URL) or by hand, row by row — Kircher's own procedure** |
 | Tone table | engraving; tone XII has a ninth entry (slip) | Organum | — | engraving + p. 51 discussed | engraving, checked on the plate |
@@ -21,12 +21,13 @@ program/site; otherwise the claim comes from the authors' papers.
 | Link to the source | image of the plate | — | BnF figures in the paper | — | **IIIF crop of the very column next to the table**, page references in the trace |
 | Explanation | papers | paper | paper | thesis | **Ratio panel: every decision with its source** |
 | Triple time | dotted values written into the data (`BrD BrD`) | ? | — | ? | **print kept (`Br Br`), read by the rules of perfection**, imperfect and altered notes shown in the trace |
-| Notation | modern (Verovio) | ABC | MusicXML | — | white mensural notation with the period clefs (Verovio planned) |
+| Notation | modern (Verovio) | ABC | MusicXML | — | white mensural notation with the period clefs, or modern notation via Verovio; MEI 5 download |
+| Kircher's own examples | — | — | — | — | **Exempla selector: his worked examples (pp. 78–122) with text, tone, mensuration, printed musarithms and how they relate to the tables** |
 
 ## 2. Verdict
 
 * **More complete and musically more refined: Cashner.** Both syntagmata, a real ficta rule set, MEI.
-  Our mockup covers Syntagma I only and only the table's ficta.
+  Our mockup now covers both syntagmata and exports MEI too, but has only the table's ficta.
 * **Closer to the device and the print: ours.** The user can do exactly what Kircher prescribes — pick a row
   on a rod by hand — and sees the row in the original print beside the transcription. Ranges, clefs and
   affects come from the plate, not from a modern reading. Kircher's misprints are kept visible instead of

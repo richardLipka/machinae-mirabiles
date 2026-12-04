@@ -75,6 +75,12 @@ twice the rhythm rows). Pinax IX has no C3 rows; the engine falls back to duple 
 * Pinax 1 Adonic/Dactylic, 2 Iambic Euripidaean, 3 Anacreontic, 4 Iambic Archilochian, 5 nine/ten-syllable,
   6 hendecasyllabic/Sapphic (three columns: Sapphic strophe lines 1–3; Cashner cycles `line mod 3`).
 * Pinax 4 uses a **second tone** for lines 3–4 of each quatrain (`toneB`).
+* *Our reading of the print (pp. 103–121) confirms and sharpens this:* Pinax I–V have four columns of ten
+  permutations, Pinax VI three. Pinax IV's column headers name two disjoint tone groups (Strophae I–II: V–VIII,
+  XI, XII; III–IV: I–IV, IX, X), which is where the second tone comes from; the mockup sings a line in the main
+  tone where its column allows it, otherwise in *Tonus B*. Pinax II prints no tone headers ("omnibus tonis
+  commoda", p. 107). Pinax VI has no column for the Adonic fourth line; we take it from Pinax I. Note values go
+  down to the semifusa (once, Pinax III). Details: `transcription/florid/README.md`.
 * Kircher gives no rule for text underlay of melismas. Cashner puts the whole phrase under the first note.
   Our engine needs an explicit underlay policy (see architecture, open decision D4).
 
@@ -187,7 +193,7 @@ altered notes.
 | G1 | How to choose a vperm or rperm within a column | user picks (didactic mode) · seeded RNG (automatic mode) · both |
 | G2 | Octave placement | literal Kircher (register table plus remedies) · Cashner's badness search · Bumgardner's stepwise rule — selectable, shown in the trace |
 | G3 | Ficta | off · table suggestions only · rule set (documented, each rule switchable) |
-| G4 | Florid underlay | whole phrase under first note (Cashner) · syllable per note where counts agree · rule from the scan |
+| G4 | Florid underlay | whole phrase under first note (Cashner) · syllable per note where counts agree · rule from the scan — the mockup offers *syllabatim* (default) and *incipit*; Kircher's florid examples on pp. 105 and 122 print the text only as an incipit |
 | G5 | Non-quatrain poetry, metre mixing | continue the column cycle · restart per strophe |
 | G6 | Conflicting tone tables | engraving (default) · p. 51 as a comparison view only |
 | G7 | Errors in Kircher's own tables | keep the original and add an errata layer with corrections that can be switched on and off |

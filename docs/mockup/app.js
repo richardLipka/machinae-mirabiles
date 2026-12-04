@@ -1,6 +1,7 @@
 // Arca musarithmica — mockup UI. All music logic lives in core.js; this file only draws and wires.
 import {
   compose, parseText, toMidi, METRA, metrumAvailable, getVperm, getRperm, isCorrupt, checkPerm, parseRperm, pitchName, stepOf,
+  signatureAcc, letterOf,
   hex, esc, phraseText, ROMAN, VOICES, VOICE_NAMES, MENSURAE, PPQ,
 } from "./core.js";
 import { PINAKES } from "./data/tables.js";
@@ -10,6 +11,7 @@ import { toMEI } from "./mei.js";
 import { renderModern } from "./modern.js";
 import { composeFloridus, floridAvailable, floridColumn, floridTones, getFloridPerm, METRA_FLORIDA } from "./florid.js";
 import { FLORIDI } from "./data/florid.js";
+import { EXEMPLA as PRAESETS } from "./data/exempla.js";
 
 const $ = id => document.getElementById(id);
 const RODS = [
@@ -21,6 +23,7 @@ const RODS = [
 const EXEMPLA = {
   prosa: "Lau-da-te `Do-mi-num,\n`om-nes `gen-tes.",
   adonium: "`Nu-bi-bus `a-tris\n`con-di-ta `nul-lum\n`fun-de-re `pos-sunt\n`si-de-ra `lu-men.",
+  euripidaeum: "A-ve `ma-ris `stel-la,\n`De-i `Ma-ter `al-ma,\n`At-que `sem-per `Vir-go,\n`Fe-lix `cae-li `por-ta.",
   archilochicum: "Ve-ni Cre-`a-tor `Spi-ri-tus,\n`Men-tes tu-`o-rum `vi-si-ta,\n`Im-ple su-`per-na `gra-ti-a\nQuae tu cre-`a-sti `pec-to-ra.",
   // Single lines: the "Forma metri" printed in the margin of the rod (MU II, pp. 85, 93).
   anacreonticum: "O `ter qua-`ter-que `fe-lix",
@@ -39,13 +42,13 @@ const plural = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : 
 const state = {
   lang: "cs", text: "", metrum: "prosa", tone: 1, mensura: "duple", seed: 0x5eed, range: "optimus", clefs: "naturalis",
   emend: true, ficta: true, choices: [], active: 0, view: null, scan: true, notation: "mensural",
-  style: "simplex", underlay: "syllabatim",
+  style: "simplex", underlay: "syllabatim", toneB: null,
 };
 const florid = () => state.style === "floridus";
 // Rod key of a parsed line in the current style: Syntagma I keys as printed ("IV"), Syntagma II keys with "F" ("FII").
 function rodOf(ph) {
   if (!florid()) return { pinax: ph.pinax, col: ph.col };
-  const r = floridColumn(state.metrum, ph, state.tone);
+  const r = floridColumn(state.metrum, ph);
   return { pinax: "F" + r.pinax, col: r.col };
 }
 const rodExists = key => (key[0] === "F" ? !!FLORIDI[key.slice(1)] : !!PINAKES[key]);
@@ -59,6 +62,7 @@ function readHash() {
   if (h.has("x")) state.text = h.get("x");
   if (h.get("st") === "floridus") state.style = "floridus";
   if (h.get("u") === "incipit") state.underlay = "incipit";
+  const tb = +h.get("tb"); if (tb >= 1 && tb <= 12) state.toneB = tb;
   if (METRA[h.get("mt")] && metrumOk(h.get("mt"))) state.metrum = h.get("mt");
   else if (florid() && !floridAvailable(state.metrum)) state.metrum = "archilochicum";
   const t = +h.get("t"); if (t >= 1 && t <= 12) state.tone = t;
@@ -82,7 +86,7 @@ function writeHash() {
     s: (state.seed >>> 0).toString(16), mt: state.metrum, t: state.tone, m: state.mensura, r: state.range, c: state.clefs,
     e: state.emend ? 1 : 0, f: state.ficta ? 1 : 0, l: state.lang, n: state.notation === "modern" ? "modern" : "mensural", x: state.text,
   });
-  if (florid()) { h.set("st", "floridus"); h.set("u", state.underlay); }
+  if (florid()) { h.set("st", "floridus"); h.set("u", state.underlay); if (state.toneB) h.set("tb", state.toneB); }
   const ch = state.choices.map((c, i) => (c ? [i, c.pinax, c.col, c.v ?? "", c.r ?? ""].join(":") : "")).filter(Boolean).join("|");
   if (ch) h.set("ch", ch);
   history.replaceState(null, "", "#" + h.toString());
@@ -103,7 +107,7 @@ function recompute() {
   lines = parseText(state.text, state.metrum);
   const input = { phrases: lines, metrum: state.metrum, tone: state.tone, mensura: state.mensura };
   const opts = { range: state.range, clefs: state.clefs, emend: state.emend, ficta: state.ficta, choices: effectiveChoices() };
-  S = florid() ? composeFloridus(input, { ...opts, underlay: state.underlay }, state.seed) : compose(input, opts, state.seed);
+  S = florid() ? composeFloridus(input, { ...opts, underlay: state.underlay, toneB: state.toneB ?? undefined }, state.seed) : compose(input, opts, state.seed);
   if (!S.phrases.some(p => p.index === state.active)) state.active = S.phrases[0]?.index ?? 0;
   writeHash();
   renderAll();
@@ -150,7 +154,42 @@ function renderLines() {
   });
 }
 
+/* ------------------------------------------------------------------ exempla */
+
+// The example the current settings match, if any (so the selector shows it until something is changed by hand).
+function currentExemplum() {
+  return PRAESETS.find(ex => ex.text === state.text && ex.metrum === state.metrum && ex.tone === state.tone &&
+    ex.style === state.style && (ex.mensura ?? "duple") === S.mensura &&
+    (ex.style !== "floridus" || (ex.underlay ?? "syllabatim") === state.underlay) && (ex.seed == null || ex.seed === state.seed));
+}
+function renderExempla() {
+  const cur = currentExemplum();
+  const groups = [["kircher", L("Kircher, Musurgia universalis II", "Kircher, Musurgia universalis II")],
+    ["hymni", L("Další nastavení (texty volného díla)", "Further settings (public-domain texts)")]];
+  $("exempla").innerHTML = `<option value="">${L("— vyber příklad —", "— choose an example —")}</option>` + groups.map(([g, lab]) => {
+    const list = PRAESETS.filter(ex => ex.group === g);
+    return list.length ? `<optgroup label="${esc(lab)}">` + list.map(ex =>
+      `<option value="${ex.id}" ${ex === cur ? "selected" : ""}>${esc(ex.la)} — ${ex.style === "floridus" ? "floridus" : "simplex"}, ${METRA[ex.metrum].la}, Tonus ${ROMAN[ex.tone - 1]}${ex.page ? ` (MU II, p. ${ex.page})` : ""}</option>`).join("") + "</optgroup>" : "";
+  }).join("");
+  const page = cur?.page ? ` · <a href="https://www.e-rara.ch/i3f/v20/${cur.scanId}/full/1400,/0/default.jpg" target="_blank" rel="noopener" title="${L("Strana tisku 1650 (e-rara, PDM)", "Page of the 1650 print (e-rara, PDM)")}">MU II, p. ${cur.page}</a>` : "";
+  const printed = cur?.printed ? `<br><span class="printed">${L("Kircherovy musarithmy", "Kircher's musarithms")} (C A T B): ${cur.printed.map(l => l.map(v => v ?? "—").join(" ")).join(" · ")}</span>` : "";
+  $("exempla-note").innerHTML = cur ? `${esc(cur[state.lang])} · <span class="la">${esc(cur.src)}</span>${page}${cur.relation ? ` — ${esc(cur.relation[state.lang])}` : ""}${printed}` : "";
+}
+function applyExemplum(id) {
+  const ex = PRAESETS.find(e => e.id === id);
+  if (!ex) return;
+  Object.assign(state, { style: ex.style, metrum: ex.metrum, tone: ex.tone, mensura: ex.mensura ?? "duple", text: ex.text, view: null, active: 0 });
+  if (ex.style === "floridus") state.underlay = ex.underlay ?? "syllabatim";
+  if (ex.seed != null) state.seed = ex.seed;
+  $("txt").value = state.text;
+  lines = parseText(state.text, state.metrum);
+  // Kircher's printed choice of permutation (and rhythm) per line, mapped onto the rod and column of that line
+  state.choices = (ex.choices ?? []).map((c, i) => (c && lines[i] && !lines[i].error ? { ...rodOf(lines[i]), v: c.v, r: c.r } : undefined));
+  recompute();
+}
+
 function renderControls() {
+  renderExempla();
   document.querySelectorAll("#stylus .btn").forEach(b => b.classList.toggle("on", b.dataset.st === state.style));
   $("metrum").innerHTML = Object.entries(METRA).map(([k, M]) => {
     const ok = metrumOk(k);
@@ -168,6 +207,10 @@ function renderControls() {
   $("exemplum").hidden = !EXEMPLA[state.metrum];
   const T = TONES[state.tone - 1];
   $("affect").innerHTML = `<span class="la">${T.la}</span> — ${T[state.lang]}`;
+  const usedB = florid() ? [...new Set(S.phrases.filter(p => p.tone !== S.tone).map(p => p.tone))] : [];
+  $("tonusB").hidden = $("tonusB-lab").hidden = !usedB.length;
+  if (usedB.length) $("tonusB").innerHTML = `<option value="">${L("automaticky", "automatic")} (${ROMAN[usedB[0] - 1]})</option>` +
+    TONES.filter(t => t.n !== state.tone).map(t => `<option value="${t.n}" ${t.n === state.toneB ? "selected" : ""}>${ROMAN[t.n - 1]} · ${t.name}${t.system === "mollis" ? " ♭" : ""}</option>`).join("");
   $("ambitus").innerHTML = [["optimus", L("Optimus — celá linka najednou", "Optimus — whole line at once")],
     ["proximus", L("Proximus — nejbližší k předchozímu", "Proximus — nearest to the previous")]]
     .map(([v, t]) => `<option value="${v}" ${v === state.range ? "selected" : ""}>${t}</option>`).join("");
@@ -186,7 +229,7 @@ function renderControls() {
 function legalTones() {
   if (florid()) {
     // a tone is legal if every rod in use has at least one column that allows it (the engine then uses those columns)
-    const rods = [...new Set(S.phrases.map(p => p.pinax))];
+    const rods = [...new Set(S.phrases.filter(p => !p.borrowed).map(p => p.pinax))];
     if (!rods.length && METRA_FLORIDA[state.metrum]) rods.push(METRA_FLORIDA[state.metrum]);
     return TONES.map(t => t.n).filter(n => rods.every(r => floridTones(r).includes(n)));
   }
@@ -211,9 +254,9 @@ function renderTones() {
     const n = +th.dataset.t; if (!legal.includes(n)) return; state.tone = n; recompute();
   });
 }
-function flashDigits(digits) {
+function flashDigits(digits, t = state.tone) {
   document.querySelectorAll("#tonorum td.hit").forEach(e => e.classList.remove("hit"));
-  for (const d of digits) document.querySelectorAll(`#tonorum td[data-t="${state.tone}"][data-d="${d}"]`).forEach(e => e.classList.add("hit"));
+  for (const d of digits) document.querySelectorAll(`#tonorum td[data-t="${t}"][data-d="${d}"]`).forEach(e => e.classList.add("hit"));
 }
 
 function viewOf() {
@@ -255,10 +298,11 @@ function mensuralGlyph(d, x, y, gap = 8) {
   }
   if (v.base === "Br") s += `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${x - 6}" y1="${y - 6}" x2="${x - 6}" y2="${y + 6}" stroke="currentColor"/><line x1="${x + 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}" stroke="currentColor"/>`;
   else {
-    const fill = v.base === "Sm" || v.base === "Fs" ? "currentColor" : "none";
+    const fill = v.base === "Sm" || v.base === "Fs" || v.base === "Sf" ? "currentColor" : "none";
     s += `<path d="M${x} ${y - 5.5} L${x + 4} ${y} L${x} ${y + 5.5} L${x - 4} ${y} Z" fill="${fill}" stroke="currentColor" stroke-width="1.5"/>`;
     if (v.base !== "Sb") s += `<line x1="${x}" y1="${y - 5.5}" x2="${x}" y2="${y - 22}" stroke="currentColor" stroke-width="1.2"/>`;
-    if (v.base === "Fs") s += `<path d="M${x} ${y - 22} q6 3 7 9" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
+    if (v.base === "Fs" || v.base === "Sf") s += `<path d="M${x} ${y - 22} q6 3 7 9" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
+    if (v.base === "Sf") s += `<path d="M${x} ${y - 17} q6 3 7 9" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
   }
   if (v.dotted) s += `<circle cx="${x + 9}" cy="${y}" r="1.6" fill="currentColor"/>`;
   return s;
@@ -446,6 +490,8 @@ function renderMensural() {
       const colName = p.style === "floridus" ? FLORIDI[p.pinax].columns[p.col].label : ROMAN[p.col];
       const tip = `${VOICE_NAMES[V]} · ${n.digit} → ${pitchName(n.step, n.acc)} · Pinax ${p.pinax}${p.style === "floridus" ? " floridus" : ""}/${esc(colName)} perm. ${p.v}${n.out ? " · extra ambitum" : ""}`;
       s += `<g class="nh" data-v="${V}" data-k="${k}"><title>${tip}</title>${mensuralGlyph(n.value, nx, y)}</g>`;
+      const written = n.ficta == null && n.acc !== signatureAcc(state.tone, letterOf(n.step));
+      if (written) s += `<text x="${nx - 13}" y="${y + 5}" text-anchor="middle" fill="currentColor" stroke="none" style="font:15px 'IM Fell English',serif">${n.acc < 0 ? "♭" : n.acc > 0 ? "♯" : "♮"}</text>`;
       if (n.ficta != null) {
         const sign = n.ficta < 0 ? "♭" : n.ficta > 0 ? "♯" : "♮";
         s += `<text x="${nx}" y="${Math.min(top - 10, y - 26)}" text-anchor="middle" fill="${state.ficta ? "#8e1f17" : "#9c8a72"}" stroke="none" style="font:13px 'IM Fell English',serif">${state.ficta ? sign : `(${sign})`}</text>`;
@@ -460,7 +506,7 @@ function renderMensural() {
   $("sors").innerHTML = `${L("Los", "Lot")}: <b>${hex(state.seed)}</b> · ` + S.phrases.map(p => p.style === "floridus"
     ? `Pinax ${p.pinax}<i>fl.</i>/${ROMAN[p.col]} perm. <b>${p.v}</b>${p.manualV ? "ᵐ" : ""}`
     : `Pinax ${p.pinax}/${ROMAN[p.col]} perm. <b>${p.v}</b>${p.manualV ? "ᵐ" : ""} R <b>${p.r}</b>${p.manualR ? "ᵐ" : ""}`).join(" · ") +
-    ` · Tonus <b>${ROMAN[state.tone - 1]}</b> · Mensura ${MENSURAE[S.mensura].sign}${florid() ? " · Stylus floridus" : ""}`;
+    ` · Tonus <b>${ROMAN[state.tone - 1]}</b>${S.phrases.some(p => p.tone && p.tone !== S.tone) ? ` (B: <b>${[...new Set(S.phrases.filter(p => p.tone !== S.tone).map(p => ROMAN[p.tone - 1]))].join(", ")}</b>)` : ""} · Mensura ${MENSURAE[S.mensura].sign}${florid() ? " · Stylus floridus" : ""}`;
   const w = [];
   for (const e of S.errors) w.push(e.kind === "nofloridus"
     ? L(`Pro metrum ${METRA[e.metrum].la} nemá Syntagma II (florid) žádnou tyč — přepni na Simplex nebo zvol jiné metrum.`, `Syntagma II (florid) has no rod for ${METRA[e.metrum].la} — switch to Simplex or choose another metre.`)
@@ -531,7 +577,7 @@ function highlight(t) {
     if (florid()) document.querySelectorAll(`.perm.sel text[data-vi="${vi}"][data-pos="${n.pos}"]`).forEach(e => e.classList.add("now"));
     else document.querySelectorAll(`.perm.sel tr:nth-child(${vi + 1}) td[data-pos="${n.syl}"]`).forEach(e => e.classList.add("now"));
   }
-  flashDigits(sounding.map(x => x.n.digit));
+  flashDigits(sounding.map(x => x.n.digit), S.phrases.find(p => p.index === phrase)?.tone ?? state.tone);
 }
 function clearHighlight() {
   document.querySelectorAll(".now").forEach(e => e.classList.remove("now"));
@@ -587,7 +633,8 @@ function init() {
   let deb = null;
   $("txt").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { state.text = $("txt").value; recompute(); }, 180); });
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { state.lang = b.dataset.lang; applyLang(); writeHash(); renderAll(); });
-  $("tonus").onchange = e => { state.tone = +e.target.value; recompute(); };
+  $("tonus").onchange = e => { state.tone = +e.target.value; state.toneB = null; recompute(); };
+  $("tonusB").onchange = e => { state.toneB = e.target.value ? +e.target.value : null; recompute(); };
   $("ambitus").onchange = e => { state.range = e.target.value; recompute(); };
   document.querySelectorAll("#stylus .btn").forEach(b => b.onclick = () => {
     if (state.style === b.dataset.st) return;
@@ -607,6 +654,7 @@ function init() {
     if (EXEMPLA[state.metrum] && parseText(state.text, state.metrum).some(p => p.error)) { state.text = EXEMPLA[state.metrum]; $("txt").value = state.text; }
     recompute();
   };
+  $("exempla").onchange = e => { if (e.target.value) applyExemplum(e.target.value); };
   $("exemplum").onclick = () => { if (!EXEMPLA[state.metrum]) return; state.text = EXEMPLA[state.metrum]; $("txt").value = state.text; state.choices = []; recompute(); };
   document.querySelectorAll("#mensura .btn").forEach(b => b.onclick = () => { state.mensura = b.dataset.m; recompute(); });
   document.querySelectorAll("#claves .btn").forEach(b => b.onclick = () => { state.clefs = b.dataset.c; recompute(); });

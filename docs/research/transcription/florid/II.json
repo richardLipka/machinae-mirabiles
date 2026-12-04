@@ -468,8 +468,378 @@
      ]
     }
    ]
+  },
+  {
+   "label": "Stropha IV.",
+   "tones": "",
+   "page": 107,
+   "box": [
+    1117,
+    880,
+    977,
+    2430
+   ],
+   "perms": [
+    {
+     "v": [
+      "32827171",
+      "175655",
+      "54384323",
+      "123451"
+     ],
+     "r": [
+      "SbD Mn MnD Sm Sm Mn Sm Sb",
+      "SbD Mn Mn Mn Sb Sb",
+      "SbD Mn Mn Sm Mn Sm Mn Sb",
+      "SbD Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "54432343455",
+      "1776567171",
+      "54321712123",
+      "8765434515651"
+     ],
+     "r": [
+      "BrR SbR SbD Mn Mn Mn Sm Sm Sm Fs Fs Sb Sb",
+      "BrR SbD Mn Mn Mn MnD Sm Mn Sb Mn Sb",
+      "SbR SbD Mn Mn Mn Sb Mn Mn Mn Mn Sb Sb",
+      "SbD Mn Sb MnD Sm Mn Mn Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "5531215531321",
+      "8875567171",
+      "55382823453",
+      "8875658"
+     ],
+     "r": [
+      "MnD Sm Mn Mn Sb Sb MnD Sm Mn Mn Mn Mn Sb",
+      "SbR MnD Sm Mn Mn MnD Sm Sb SbD Mn Sb",
+      "BrR MnD Sm Mn Mn Sb Sm Sm Sm Sm Sb Sb",
+      "BrR SbR MnD Sm Mn Mn Sb Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "712341432217171",
+      "5765455",
+      "2711765676217323",
+      "54123451"
+     ],
+     "r": [
+      "Sm Sm Sm Sm Sm Sm Mn Sb Mn MnD Fs Fs Sb Mn Sb",
+      "Mn Mn Sb SbD Mn Br Sb",
+      "Mn Sm Sb Sm Fs Fs Sm Sm Sm Sm Sm Sm Mn Mn SbD Sb",
+      "Sb Sb Sb SbD Mn Sm Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "882323",
+      "6542555",
+      "21171171",
+      "432151"
+     ],
+     "r": [
+      "Mn Mn Mn Mn Sb Sb",
+      "Mn Mn Sm Sm Mn Sb Sb",
+      "Mn Mn Sm Sm Mn Mn Mn Sb",
+      "Mn Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "1171171",
+      "665455",
+      "442823",
+      "445651"
+     ],
+     "r": [
+      "SbD Mn Mn Mn Mn Mn Sb",
+      "SbD Mn Mn Mn Sb Sb",
+      "SbD Mn Mn Mn Sb Sb",
+      "SbD Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "432175171",
+      "666655",
+      "843282322",
+      "445651"
+     ],
+     "r": [
+      "Mn Mn Mn Mn Sm Sm Sb Mn Sb",
+      "MnD Sm Mn Mn Br Sb",
+      "Sb Mn Mn Mn Sm Sm Mn Mn Sb",
+      "Sb Sb Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "444323",
+      "666555",
+      "12171171",
+      "445151"
+     ],
+     "r": [
+      "SbD Mn Mn Mn Sb Sb",
+      "SbD Mn Mn Mn Sb Sb",
+      "SbD Sm Sm Mn Mn Mn Mn Sb",
+      "SbD Mn Mn Mn Sb Sb"
+     ]
+    },
+    {
+     "v": [
+      "123544323",
+      "5587655",
+      "3283827171",
+      "8763451"
+     ],
+     "r": [
+      "SbD Mn Mn Sb Mn Mn Mn Sb Sb",
+      "SbD Mn Mn Mn Sb Br Sb",
+      "SbD Mn Mn Mn MnD Sm Mn Sb Mn Sb",
+      "SbD Mn Mn Mn Sb Br Sb"
+     ]
+    },
+    {
+     "v": [
+      "5565414323",
+      "11176545",
+      "334888",
+      "884341"
+     ],
+     "r": [
+      "SbD Mn Mn Mn Sm Sm Sb Sm Sm Sb",
+      "SbD Mn MnD Sm Sb Sm Sm Sb",
+      "SbD Mn Mn Mn Br Sb",
+      "SbD Mn Mn Mn Sb Br"
+     ]
+    }
+   ]
   }
  ],
- "uncertain": [],
- "notes": ""
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "C",
+   "pos": 7,
+   "rhythm": true,
+   "note": "broken glyph (only a 'c'-shaped fragment); read Sb by sum rule (all voices = 7)"
+  },
+  {
+   "col": 0,
+   "perm": 3,
+   "voice": "A",
+   "pos": 3,
+   "rhythm": true,
+   "note": "note head printed solid black, no stem; read Sb by sum rule (ink-filled open Sb)"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "T",
+   "pos": 2,
+   "note": "digit printed broken (looks like ';'); read 3 — 14 digits needed for 14 notes"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "single composite rest sign (staff fragment with vertical bar and hook); value 2.5 Sb required by sum rule, transcribed as 'BrR MnR'"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "B",
+   "pos": 0,
+   "rhythm": true,
+   "note": "'I' rest filling one space = breve rest (BrR), confirmed by sum (=10)"
+  },
+  {
+   "col": 0,
+   "perm": 7,
+   "voice": "C",
+   "pos": 1,
+   "note": "digit 1 partly covered by an ink/brown stain; read 712323"
+  },
+  {
+   "col": 0,
+   "perm": 7,
+   "voice": "A",
+   "pos": 0,
+   "note": "first digit 5 blotted by stain"
+  },
+  {
+   "col": 0,
+   "perm": 9,
+   "voice": "T",
+   "pos": 4,
+   "rhythm": true,
+   "note": "damaged glyph (faint head, stub below); read Sb by sum rule (=6)"
+  },
+  {
+   "col": 1,
+   "perm": 9,
+   "voice": "C",
+   "pos": 1,
+   "rhythm": true,
+   "note": "open head with short stub below; read Sb by sum rule; pos 4 has a faint vertical trace below (show-through), read Sb"
+  },
+  {
+   "col": 1,
+   "perm": 9,
+   "voice": "T",
+   "pos": 6,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: 7 digits (5545545) but only 6 rhythm glyphs printed (Sb Sb Mn Mn Mn Sb = 4.5 vs 5); one Mn is missing (likely Sb Sb Mn Mn Mn Mn Sb)"
+  },
+  {
+   "col": 2,
+   "perm": 0,
+   "voice": "T",
+   "pos": 2,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: T sums 5.5 vs 6 in C/A/B; probably two dots omitted (MnD Sm MnD Sm MnD Sm ... would give 6). Tiny speck right of glyph 5 (Sm) not counted as a dot"
+  },
+  {
+   "col": 2,
+   "perm": 1,
+   "voice": "B",
+   "pos": 3,
+   "rhythm": true,
+   "note": "head broken, stem not visible; read Mn by sum rule (=4)"
+  },
+  {
+   "col": 2,
+   "perm": 3,
+   "voice": "T",
+   "pos": 1,
+   "note": "second digit 3 lightly printed/smudged"
+  },
+  {
+   "col": 2,
+   "perm": 5,
+   "voice": "B",
+   "pos": 7,
+   "note": "last digit 3 under a brown stain"
+  },
+  {
+   "col": 2,
+   "perm": 6,
+   "voice": "C",
+   "pos": 3,
+   "note": "digits 5545 under a brown stain; read 3465545"
+  },
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "B",
+   "pos": 3,
+   "rhythm": true,
+   "note": "head ink-filled (looks like Sm); read Mn by sum rule (=4)"
+  },
+  {
+   "col": 2,
+   "perm": 8,
+   "voice": "C",
+   "pos": 0,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: printed SbD (open head, no stem, dot) then a clear black Sm: C sums 5.75 vs 5; MnD (stem missing) would give 5"
+  },
+  {
+   "col": 2,
+   "perm": 9,
+   "voice": "C",
+   "pos": 0,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: C sums 12.5 vs 13 (A, B); one-space 'I' rest = BrR; glyphs 8-9 are clear black Sm (Mn Mn would give 13)"
+  },
+  {
+   "col": 2,
+   "perm": 9,
+   "voice": "T",
+   "pos": 4,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: T sums 13.5 vs 13; glyph 5 (after SbD) is a stemless open head = Sb; a Mn would give 13 and would match the imitative entry SbD Mn Mn Mn Mn Mn of A/C/B"
+  },
+  {
+   "col": 2,
+   "perm": 9,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "rests: a tall rest spanning two spaces (longa rest = 4 Sb, written 'BrR BrR') + one-space 'I' (BrR); same tall rest opens B"
+  },
+  {
+   "col": 3,
+   "perm": 2,
+   "voice": "T",
+   "pos": 9,
+   "note": "faint/odd mark between 4 and 5; read 55382823453 (11 digits = 11 notes)"
+  },
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "T",
+   "pos": 14,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: T sums 7.25 vs 7 (C, A): dot printed after the penultimate Sb; a dot after the preceding Mn instead would give 7"
+  },
+  {
+   "col": 3,
+   "perm": 3,
+   "voice": "B",
+   "pos": 3,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: B sums 7.25 vs 7: 'Sb Sb Sb SbD Mn Sm Sb Sb'; dot probably misplaced (Sb Sb Sb Sb MnD Sm Sb Sb = 7)"
+  },
+  {
+   "col": 3,
+   "perm": 4,
+   "voice": "A",
+   "pos": 4,
+   "note": "fifth digit 5 printed very faintly; read 6542555 (7 digits = 7 notes)"
+  },
+  {
+   "col": 3,
+   "perm": 5,
+   "voice": "C",
+   "pos": 6,
+   "rhythm": true,
+   "note": "small mark below the final Sb (possibly a fragment of an accidental, or debris)"
+  },
+  {
+   "col": 3,
+   "perm": 8,
+   "voice": "C",
+   "pos": 3,
+   "rhythm": true,
+   "note": "stemless head printed darkened/near-black; read Sb by sum rule (=7)"
+  },
+  {
+   "col": 3,
+   "perm": 9,
+   "voice": "A",
+   "pos": 4,
+   "rhythm": true,
+   "note": "PRINT PROBLEM: A (11176545, 8 digits, 8 glyphs) sums 5.5 vs 6; a dot after the Sb at pos 4 (SbD) would give 6"
+  },
+  {
+   "col": 0,
+   "perm": 2,
+   "voice": "C",
+   "pos": 5,
+   "rhythm": true,
+   "note": "glyph type 'black head, stem ending in a horizontal foot' (also pos 6, and in T) read as Fs: sum rule forces 1/8 here (A=B=5) and in every other perm where it occurs"
+  }
+ ],
+ "notes": "Layout: 4 strophe columns, 2 per page (p.106 Stropha I., Stropha II.; p.107 Stropha III., Stropha IV.), 10 permutations each = 40. No per-column tone header is printed: p.106 has the title and the subheading 'Aue Maris stella.' above the table; p.107 is headed 'Iambica Euripedaea stylo Florido omnibus tonis commoda.' -- so 'tones' is left empty for every column (the rod is printed as valid for all tones). Each row: digits left, rhythm right; stems of Mn/Sm are drawn downward. Rhythm rows in Stropha II sit ~20 px higher than their digit rows. Glyph findings: open diamond = Sb; open diamond + stem = Mn; black diamond + stem = Sm; black diamond whose stem ends in a horizontal foot ('L'/inverted-T foot) = Fs (always in pairs; value 1/8 fixed by the sum rule in col0 perm2/6/8/9, col1 perm3/5/6, col2 perm1/3, col3 perm1/3 -- all balance only with Fs); square with side strokes = Br; a free dot after a head = punctus (x1.5), occurs after Sb and Mn only. Rests: bar with a short tick hanging below ('T'/'┬') = SbR; bar with a tick standing above ('⊥') = MnR; a vertical 'I' filling one staff space = BrR; a tall rest spanning two spaces (three horizontals) = longa rest, written 'BrR BrR' (col2 perm9 T and B); col0 perm4 T has a single composite sign worth 2.5 Sb, written 'BrR MnR'. All rest values confirmed by the sum rule. p.105 worked example ('Aue maris stella', tone I): the four printed musarithmi are the four strophe LINES (each = C/A/T/B of one staff section). They are NOT copied from this table: only M2 bass 534451 equals col0 perm1 B exactly; M1 cantus 56728767 differs by one digit from col0 perm2 C 57728767 and M4 bass 8763458 from col3 perm8 B 8763451; the other voices have no counterpart. Staff comparison therefore confirms shapes only indirectly: the bass of all four sections is printed SbD Mn Mn Mn Br Sb (open diamond+dot, stemmed open diamonds, square breve) exactly as the table glyphs read, and section 1 sums to 6 Sb in every voice. In the staff the black notes of cantus section 1 have a hooked stem end yet must be semiminims to make 6 (SbD Mn Mn Mn SbD x x Sb), so the staff does not by itself settle the table's foot-glyph; its Fs value rests on the sum rule. Six permutations still fail the sum rule; all six are documented as print problems in 'uncertain' (col1 perm9, col2 perm0/8/9, col3 perm3/9). Misprints are kept as printed, not corrected."
 }

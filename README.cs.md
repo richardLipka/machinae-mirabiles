@@ -12,10 +12,13 @@ jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
 
 * **Celé Syntagma I** — próza (Pinax I–II) a deset meter (Pinax III–XI), všech dvanáct tónů, tři menzury
   včetně menzurální perfekce, *musica ficta*, rozsahy hlasů podle rytiny (Iconismus XIV).
-* **Syntagma II, florid sloh** (Pinax I–VI, s. 103–121, *předběžně*): postupné nástupy, melismata, každý
-  hlas s vlastním rytmem; text slabiku po slabice nebo jako incipit (Kircher pravidlo nedává). Přepis je
-  první čtení — některé permutace ještě neprojdou kontrolou (noty ≠ číslice nebo hlasy nestejně dlouhé)
-  a do losu se nedostanou, dokud nebudou přečteny znovu.
+* **Syntagma II, florid sloh** (Pinax I–VI, s. 103–121): postupné nástupy, melismata, každý hlas
+  s vlastním rytmem; text slabiku po slabice nebo jako incipit (Kircher pravidlo nedává). Všech 230
+  permutací přepsáno a přečteno znovu; 22 tiskových chyb opraveno, 6 porušených permutací vyřazeno z losu.
+  Kde hlavičky sloupců dělí tóny (Pinax IV), zpívají se verše mimo hlavní tón ve druhém tónu (*Tonus B*).
+* **Exempla:** Kircherovy vlastní příklady (s. 78–122: *Nubibus atris*, *Vexilla Regis*, *Ave Regina*,
+  *Amant venena*, *Iam satis terris*, *Gaudia mundi* …) s texty, tóny a menzurami, s musarithmy, které
+  vytiskl, a s tím, jak se mají k jeho tabulkám; k tomu další nastavení textů volného díla.
 * **Vlastní přepis** všech tabulek z tisku 1650 (e-rara, UB Basel, volné dílo), čtený dvakrát a tam, kde
   se čtení lišila, potřetí naslepo; tiskové chyby jsou zachovány a opravuje je vrstva errat, která uvádí
   důkaz (test konsonance, paralelní exempláře).

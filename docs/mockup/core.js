@@ -15,7 +15,7 @@ export const MENSURAE = {
 };
 const LETTERS = "cdefgab";
 const SEMI = [0, 2, 4, 5, 7, 9, 11];
-const BASE_TICKS = { Fs: 120, Sm: 240, Mn: 480, Sb: 960, Br: 1920 };
+const BASE_TICKS = { Sf: 60, Fs: 120, Sm: 240, Mn: 480, Sb: 960, Br: 1920 }; // Sf (semifusa) occurs only in Syntagma II
 const mod = (a, n) => ((a % n) + n) % n;
 
 /* ------------------------------------------------------------------ text */
@@ -86,7 +86,7 @@ export function parseText(text, metrum = "prosa") {
 
 export const parseVperm = s => s.split(" ").map(row => [...row].map(Number));
 export function parseValue(tok) {
-  const m = /^(Br|Sb|Mn|Sm|Fs)(D?)(R?)$/.exec(tok);
+  const m = /^(Br|Sb|Mn|Sm|Fs|Sf)(D?)(R?)$/.exec(tok);
   if (!m) throw new Error(`unknown mensural value ${tok}`);
   return { tok, base: m[1], dotted: !!m[2], rest: !!m[3], ticks: BASE_TICKS[m[1]] * (m[2] ? 1.5 : 1) };
 }

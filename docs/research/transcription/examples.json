@@ -1,0 +1,2251 @@
+[
+ {
+  "id": "p55-veni-creator-octosyllaba",
+  "page": 55,
+  "pages": [
+   54,
+   55,
+   56,
+   57
+  ],
+  "scanId": 8404091,
+  "scanIds": [
+   8404090,
+   8404091,
+   8404092,
+   8404093
+  ],
+  "inRange": false,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Caput III, Problema I: 'Dato quolibet verborum themate, & quouis tono, cantilenam petitam simplici contrapuncto componere ex primo pinace.'",
+  "kind": "Iambicum dimetrum (octosyllabum), tetrastrophon",
+  "pinax": "not numbered here; text: 'ex columna octosyllaba pinacis octosyllabi excerpes quatuor musarithmos' (heading says 'ex primo pinace'). These four musarithmi are NOT found in Pinax VI (p. 87, Iambica Archilochica octosyllaba) as printed.",
+  "column": "octosyllaba; 'nos hic accepimus Musarithmos 1. 2. 3. 4.'",
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "C (tempus imperfectum); staff p. 57 uses even minims ending each strophe on a longer note (rhythm not transcribed note by note)",
+  "text": [
+   "Veni Creator Spiritus",
+   "Mentes tuorum visita",
+   "Imple superna gratia",
+   "Quæ tu creasti pectora."
+  ],
+  "textMarked": [
+   "Ve-ni Cre-`a-tor `Spi-ri-tus",
+   "`Men-tes tu-`o-rum `vi-si-ta",
+   "`Im-ple su-`per-na `gra-ti-a",
+   "Quæ tu cre-`a-sti `pec-to-ra"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55555555",
+    "77778778",
+    "22233223",
+    "55538558"
+   ],
+   [
+    "33334334",
+    "88888888",
+    "55566556",
+    "88864884"
+   ],
+   [
+    "33287667",
+    "88235545",
+    "33482222",
+    "88765225"
+   ],
+   [
+    "54328878",
+    "86543523",
+    "34568555",
+    "82346558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 55 'Paradigma I. Musarithmus I.' (strophe I, 4 voices, underlay 'Ve ni crea tor Spiri tus'); p. 57 all four strophes, 4 voices (underlay 'Veni Crator Spiritu mētes tuorū visita imple superna gratię qui tu creasti pectora' [sic])"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Tone VI chosen because the words express hope and trust in divine mercy ('hisce maximè sextus quadrabit tonus siue hypolydius'); cantus mollis, column of the sixth tone (F=1/8, G=2, A=3, B=4 (b), C=5, D=6, E=7) applied to the clef column.",
+   "p. 56 resolves strophe I letter by letter: Cantus 55555555 -> C x8; Tenor 22233223 -> GGGAAGGA; Bassus 55538558 -> CCCAFCCF.",
+   "p. 55: the bass row is the immutable foundation; the other three rows may be exchanged between C, A, T.",
+   "p. 57: the theme can be varied four ways: (1) order of the 4 musarithmi (24 permutations), (2) tone (x12 = 288), (3) the 12 note series in the foot of the column, (4) the columns (feet).",
+   "Variants of this same thema are worked out on pp. 62-76 (tones, rhythms, voice exchange, tone mixture, multiplication): see entries with variantOf = this id.",
+   "Outside the page range of the brief (pp. 54-57), but it is the first worked example of book VIII and the model the later Canons refer to."
+  ]
+ },
+ {
+  "id": "p59-veni-creator-prosa",
+  "page": 59,
+  "pages": [
+   58,
+   59
+  ],
+  "scanId": 8404095,
+  "scanIds": [
+   8404094,
+   8404095
+  ],
+  "inRange": false,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Problema II, 'Alius modus. Per distincta membra, syllabasue assumptum thema in modulos animandi.'",
+  "kind": "prose (polysyllables by feet): Veni | Creator | Spiritus",
+  "pinax": "I (col. II Bissyll.) + I (col. III Trisyll. penultima longa) + II (col. III Trisyll. penultima breuis); table headers on p. 59: 'Byss. II. | Tris.lon. III. | Tris.bre. III.'",
+  "column": "II | III | III",
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "C; rhythm read from the staff 'Exemplum operationis' (p. 59)",
+  "text": [
+   "Veni Creator Spiritus"
+  ],
+  "textMarked": [
+   "`Ve-ni Cre-`a-tor `Spi-ri-tus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "23678223",
+    "78876778",
+    "55421555",
+    "51456551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "C": "Sb Mn Mn Mn Mn Mn SmR Sm Sb",
+   "A": "Sb Mn Mn Mn Mn MnD Sm Sb",
+   "T": "Sb Mn Mn Mn Mn Mn SmR Sm Sb",
+   "B": "Sb Mn Mn Mn Mn MnD Sm Sb",
+   "confidence": "good (each voice sums to 5 semibreves); C and T have a semiminim rest before the 7th note where A and B have a dot"
+  },
+  "staff": {
+   "printed": true,
+   "where": "p. 59 'Exemplum operationis', 4 voices with the musarithm digits printed under each staff; sixth-tone column printed beside it"
+  },
+  "variantOf": null,
+  "remarks": [
+   "p. 58 lists 7 ways of cutting 'Veni Creator Spiritus' into feet: 1 |Veni Creator Spiritus| (one octosyllable), 2 |Veni|Creator|Spiritus|, 3 |Veni|Creator Spiritus| (bisyll. + hexasyll.), 4 |Veni Creator|Spiritus| (pentasyll. + trisyll.), 5 |Veni Cre|ator|Spiritus|, 6 |Veni Crea|tor Spiritus|, 7 |Veni|Creator Spi|ritus|.",
+   "Text p. 59 resolves Cantus 23678223 -> G A D E C B G A and Alto 78876778 -> E F F E D E E (as printed).",
+   "Any one of the 12 note series in the foot of each column may be applied 'singulis pedibus'.",
+   "p. 59: the strophe works in all 12 tones except IV, 'quia ob intercurrentem falsam quintam, hanc clausulam non sustinet, nisi per ✕ corrigatur'."
+  ],
+  "musarithmiByWord": {
+   "Veni": [
+    "23",
+    "78",
+    "55",
+    "51"
+   ],
+   "Creator": [
+    "678",
+    "876",
+    "421",
+    "456"
+   ],
+   "Spiritus": [
+    "223",
+    "778",
+    "555",
+    "551"
+   ]
+  }
+ },
+ {
+  "id": "p63-veni-creator-12-tones",
+  "page": 63,
+  "pages": [
+   62,
+   63,
+   64,
+   65
+  ],
+  "scanId": 8404099,
+  "scanIds": [
+   8404098,
+   8404099,
+   8404100,
+   8404101
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Schema primum-quartum + 'Systema vniuersale quo assumptum thema per XII. tonos mutatur essentialiter'",
+  "kind": "Iambicum dimetrum (strophe I only)",
+  "pinax": "as p55",
+  "column": null,
+  "tone": "I-XII (original VI)",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Veni Creator Spiritus"
+  ],
+  "textMarked": [
+   "Ve-ni Cre-`a-tor `Spi-ri-tus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55555555",
+    "77778778",
+    "22233223",
+    "55538558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "pp. 63-64: strophe I, 4 voices, in each of the 12 tones (I Dorij ... XII Hypoiastij)"
+  },
+  "variantOf": "p55-veni-creator-octosyllaba",
+  "remarks": [
+   "Same musarithmus; only the tone column applied to the clef column changes (Schema I: VI->I, II: VI->II 'iucundo & subblando adulatorioque stylo', III: VI->III 'luctuosum', IV: VI->IV 'fletui & planctui aptus').",
+   "Tone I: number 6 always has b (B molle); number 7 gets ✕ (C sharp) when the next note ascends or it is final (examples: 5th note of the bass, 3rd of the tenor, 1st and 6th of the alto).",
+   "p. 64 under tone IV: 'In hoc tono non valet clausula'."
+  ]
+ },
+ {
+  "id": "p65-veni-creator-rhythms",
+  "page": 65,
+  "pages": [
+   65,
+   66
+  ],
+  "scanId": 8404101,
+  "scanIds": [
+   8404101,
+   8404102
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Schema V. Mutationis notarum metrometrarum; Schema temporis perfecti siue Triplæ maioris; ... triplæ minoris, siue hemiolæ",
+  "kind": "Iambicum dimetrum",
+  "pinax": "as p55",
+  "column": null,
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "tempus imperfectum (12 series), tripla maior, tripla minor (hemiola)",
+  "text": [
+   "Veni Creator Spiritus",
+   "Mentes tuorum visita"
+  ],
+  "textMarked": [
+   "Ve-ni Cre-`a-tor `Spi-ri-tus",
+   "`Men-tes tu-`o-rum `vi-si-ta"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    null,
+    null,
+    null,
+    "55538558"
+   ],
+   [
+    null,
+    null,
+    null,
+    "88864884"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "pp. 65-66: bass only, 12 rhythm series in tempus imperfectum over 'Veni Creator Spiritus' / 'Mentes tuorum visita', then one strophe in tripla maior and one in tripla minor"
+  },
+  "variantOf": "p55-veni-creator-octosyllaba",
+  "remarks": [
+   "Only the bass is shown; 'quamcunque ex his duodecim seriem basi siue voci inferiori applicaueris, eadem lege reliquis vocibus ... applicandam noueris' - all four voices take the same note series in simple counterpoint.",
+   "In metric texts keep the tripla through the strophes (do not mix with tempus imperfectum); in prose it is free.",
+   "Bass digits assumed equal to p55 strophes I-II (not printed here)."
+  ]
+ },
+ {
+  "id": "p68-veni-creator-voice-exchange",
+  "page": 68,
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "scanId": 8404104,
+  "scanIds": [
+   8404103,
+   8404104,
+   8404105
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon II. De Musarithmis eorumque ordinatione",
+  "kind": "Iambicum dimetrum (strophe I)",
+  "pinax": "as p55",
+  "column": null,
+  "tone": "V (column of the fifth tone of the Systema universale)",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Veni Creator Spiritus"
+  ],
+  "textMarked": [
+   "Ve-ni Cre-`a-tor `Spi-ri-tus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55555555",
+    "77778778",
+    "22233223",
+    "55538558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 68: 8 columns I-VIII ('Præternaturalis', 'Reducta ad naturalem statum', ...) showing which voices to exchange or move by an octave"
+  },
+  "variantOf": "p55-veni-creator-octosyllaba",
+  "remarks": [
+   "Only C, A, T may be exchanged (or T moved an octave down); the bass row is fixed. In tone V the voices exceed their natural range, so Cantus goes into the Altus and vice versa, Tenor an octave lower.",
+   "Musarithmi assumed identical to p55 strophe I (not reprinted)."
+  ]
+ },
+ {
+  "id": "p70-veni-creator-tone-II",
+  "page": 70,
+  "pages": [
+   69,
+   70
+  ],
+  "scanId": 8404106,
+  "scanIds": [
+   8404105,
+   8404106
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon III. De signis b & ✕ intra columnas Tonorum occurrentibus",
+  "kind": "Iambicum dimetrum (strophe I)",
+  "pinax": "as p55",
+  "column": null,
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Veni Creator Spiritus"
+  ],
+  "textMarked": [
+   "Ve-ni Cre-`a-tor `Spi-ri-tus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55555555",
+    "77778778",
+    "22233223",
+    "55538558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 70: Cantus, Altus, Tenor, Basis of strophe I in tone II"
+  },
+  "variantOf": "p55-veni-creator-octosyllaba",
+  "remarks": [
+   "Last note of the cantus (final) gets ✕; in the alto the 1st and 6th notes (number 7 on F) get ✕; number 6 on E always takes b in tone II.",
+   "Number 7 gets ✕ only when the next note ascends, it is final, or a rest follows; if it descends the sign is omitted."
+  ]
+ },
+ {
+  "id": "p72-veni-creator-mistura-tonorum",
+  "page": 72,
+  "pages": [
+   72,
+   73
+  ],
+  "scanId": 8404108,
+  "scanIds": [
+   8404108,
+   8404109
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon VI. De mutatione Tonorum in vna & eadem cantilena siue de mistura Tonorum",
+  "kind": "Iambicum dimetrum, tetrastrophon (bass only)",
+  "pinax": "as p55",
+  "column": null,
+  "tone": "VI - II - IX - VI (per period)",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Veni creator spiritus mentes tuorum visita"
+  ],
+  "textMarked": null,
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    null,
+    null,
+    null,
+    "55538558"
+   ],
+   [
+    null,
+    null,
+    null,
+    "88864884"
+   ],
+   [
+    null,
+    null,
+    null,
+    "88765225"
+   ],
+   [
+    null,
+    null,
+    null,
+    "82346558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 72: bass of Periodus I-IV ('Veni creator spiritus mentes tuorum visita'); p. 73: 'I. Musarithm. II. Toni / Prima / Secunda / Tertia Mutatio' and 'Aliud Exemplum mutationis tonorum' (bass only, no text)"
+  },
+  "variantOf": "p55-veni-creator-octosyllaba",
+  "remarks": [
+   "Period I in tone VI; period II: number column raised one step so that 1 falls on G -> tone II; period III: raised so 1 = D -> tone IX; period IV: back to VI. Beginning and end must be in the principal tone.",
+   "In a cantus-mollis composition do not move the column onto a step proper to cantus durus (and vice versa) except for deliberate effect.",
+   "p. 73 rule: any musarithmus of tone II can be mutated 4 ways by applying number 1 a third, a fourth or a fifth higher than the first note.",
+   "Bass digits assumed to be p55's (not reprinted)."
+  ]
+ },
+ {
+  "id": "p74-multiplicatio",
+  "page": 75,
+  "pages": [
+   74,
+   75
+  ],
+  "scanId": 8404111,
+  "scanIds": [
+   8404110,
+   8404111
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon IX. De Multiplicatione Musarithmorum",
+  "kind": "Iambicum dimetrum, tetrastrophon (bass only)",
+  "pinax": "bass of p59",
+  "column": null,
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Veni creator spiritus mentes tuorū visita imple superna gratia, Quæ tu creasti pectora, &c."
+  ],
+  "textMarked": null,
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    null,
+    null,
+    null,
+    "51456551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 74 'Paradigma' (bass 51456551 = C F B C D C C F); p. 75: three bass examples: each digit of the paradigm repeated for 8 syllables, and 'Veni / Veni / Veni / Veni cre / Veni cre / ator spiritus' split"
+  },
+  "variantOf": "p59-veni-creator-prosa",
+  "remarks": [
+   "One number of a musarithmus may be repeated for as many syllables as needed (first note C 8x for the 8 syllables of strophe I, F 8x for strophe II, B 8x for III, C/D/C/F for IV).",
+   "Or the paradigm may be divided freely: first note 2-5x, second note 6-2x etc. 'Ex his sequitur quàm facili negotio ... concentus illi quos vulgo [falso bordone] vocant fieri possint.'"
+  ]
+ },
+ {
+  "id": "p76-falso-bordone",
+  "page": 76,
+  "pages": [
+   75,
+   76
+  ],
+  "scanId": 8404112,
+  "scanIds": [
+   8404111,
+   8404112
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon IX (end): falso bordone",
+  "kind": "psalm-tone recitation (falso bordone)",
+  "pinax": null,
+  "column": null,
+  "tone": "not stated (staff has one flat)",
+  "toneStated": true,
+  "mensura": "longa on recitation notes",
+  "text": null,
+  "textMarked": null,
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "151"
+   ],
+   [
+    "3715"
+   ]
+  ],
+  "musarithmiLayout": "voice not stated; two musarithmi '151' and '3715' (one per membrum)",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 76 top: one staff, two membra"
+  },
+  "variantOf": "p74-multiplicatio",
+  "remarks": [
+   "'Sint dati v.g. Musarithmi 151. & 3715. in notas translati ... si primæ & tertiæ in primo membro, deinde primæ in secundo membro, & quartæ notæ valorem per longam exprimas' - the long notes carry any number of syllables of hymns or psalms."
+  ]
+ },
+ {
+  "id": "p76-magnificat",
+  "page": 76,
+  "pages": [
+   76
+  ],
+  "scanId": 8404112,
+  "scanIds": [
+   8404112
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Canon X. De Verborum ad notas accommodatione",
+  "kind": "prose",
+  "pinax": "II (col. tetrasyll. penultima breui) for 'Magnificat'; I (col. pentasyll.) for 'Anima mea'; alternative: trisyll. for 'Anima' + bisyll. for 'mea'",
+  "column": null,
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Magnificat anima mea Dominum"
+  ],
+  "textMarked": [
+   "Ma-`gni-fi-cat `a-ni-ma `me-a `Do-mi-num"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only, no digits printed: a word whose penult is long -> Pinax I, short -> Pinax II.",
+   "'Anima mea' taken as one pentasyllable from Pinax I (penult long): 'etsi penultimā natura breuem habeat, habet tamē quoad sonum longam' (a-ni-ma-`me-a as one word).",
+   "'Dominum' not assigned in the text (would be Pinax II col. III by the rule)."
+  ]
+ },
+ {
+  "id": "p78-nubibus-atris",
+  "page": 78,
+  "pages": [
+   77,
+   78,
+   79
+  ],
+  "scanId": 8404114,
+  "scanIds": [
+   8404113,
+   8404114,
+   8404115
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Caput V, Propositio I: 'Datis metris Adonijs & certo tono Melothesiam quamuis infinita quadam varietate componere.'",
+  "kind": "Adonium tetrastrophon",
+  "pinax": "III (Musicæ rhythmicæ Pinax III, p. 80)",
+  "column": "1st column 'Adonia'",
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Nubibus atris",
+   "Condita, nullum",
+   "Fundere possunt",
+   "Sydera lumen."
+  ],
+  "textMarked": [
+   "`Nu-bi-bus `a-tris",
+   "`Con-di-ta, `nul-lum",
+   "`Fun-de-re `pos-sunt",
+   "`Sy-de-ra `lu-men"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55355",
+    "32878",
+    "55123",
+    "87651"
+   ],
+   [
+    "55545",
+    "77867",
+    "23322",
+    "51125"
+   ],
+   [
+    "66555",
+    "88878",
+    "44323",
+    "44151"
+   ],
+   [
+    "65565",
+    "83388",
+    "13543",
+    "43341"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "all": [
+    "MnD Fs Fs Sb Sb",
+    "SbD Sm Sm Sb Sb",
+    "SbD Sm Sm Sb Sb",
+    "MnD Fs Fs Sb Sb"
+   ],
+   "confidence": "medium: from the staff p. 78; same series in all four voices; the hooked stems in strophes 1 and 4 read as fusae (they make each strophe a whole number of semibreves)"
+  },
+  "staff": {
+   "printed": true,
+   "where": "p. 78: 4 voices, 4 strophes numbered 1-4, underlay 'Nubibus atris condita nullum fundere possunt sidera lumen.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "A second text is printed beside it but not set: 'Dactylicum Tetrastr.: Tollite lumina / Ad vaga sidera / Cernite Numinis / Lucida munera.' (Pinax III col. 2 'Dactylica').",
+   "'Hos Musarithmos non ordine quo in columna sequūtur excerpsimus, sed promiscuè' - any order is allowed, but it is safer to keep the natural column order.",
+   "Step-by-step text: Cantus 55355 -> CCACC, Alto 32878 -> AGFEF, Tenor 55123 -> CCFGA, Bass 87651 -> FEDCF (tone VI column).",
+   "pp. 79 'Notæ in pragmatiam peractam': Nota quinta: in tone mixtures of strophes 2-3 keep the natural order of the columns (strophe I column for strophe I, etc.)."
+  ]
+ },
+ {
+  "id": "p81-ave-maris-stella-simplex",
+  "page": 81,
+  "pages": [
+   81,
+   82
+  ],
+  "scanId": 8404117,
+  "scanIds": [
+   8404117,
+   8404118
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio II: 'Dato metro Iambico Euripedæo, & dato tono quolibet supra illud quamlibet harmoniam componere.'",
+  "kind": "Iambicum Euripedæum (hexasyllabum), tetrastrophon",
+  "pinax": "IV (Iambica Euripedæa penultima longa, p. 83)",
+  "column": "Stropha I-IV in order",
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C (rhythm in staff, not transcribed)",
+  "text": [
+   "Aue maris stella",
+   "DEI Mater alma",
+   "Atque semper Virgo",
+   "Felix cœli porta."
+  ],
+  "textMarked": [
+   "`A-ve `ma-ris `stel-la",
+   "`De-i `Ma-ter `al-ma",
+   "`At-que `sem-per `Vir-go",
+   "`Fe-lix `cæ-li `por-ta"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "123423",
+    "578878",
+    "328855",
+    "876458"
+   ],
+   [
+    "245545",
+    "765867",
+    "713322",
+    "543825"
+   ],
+   [
+    "328323",
+    "578777",
+    "123345",
+    "876373"
+   ],
+   [
+    "534123",
+    "556455",
+    "331171",
+    "334658"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 81: 4 voices, strophes I-IV, underlay 'Aue maris stella Dei Mater alma atque semper Virgo felix cœli porta'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Tone II chosen 'excitandæ deuotioni magis congruus'; cantus mollis.",
+   "Text p. 82 prints the cantus digits as '12;423' (misprint for 123423) -> GABCAB; alto 578878 -> DFG GFG; tenor given as '321155' -> BAGGDD although the table has 328855 (octave-equivalent: 8 = 1); bass 876458 -> GFECDG.",
+   "'Nota in Pinacem IV': take the strophe musarithmi from the strophe columns in natural order; one musarithmus can serve all 4 strophes via the transposition rods (tone mixture), but the last strophe must return to the tone of the first."
+  ]
+ },
+ {
+  "id": "p84-o-ter-quaterque",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "scanId": 8404120,
+  "scanIds": [
+   8404120
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio III: 'Dato tetrastropho monocolo Anacreontici metri, super id quamuis harmoniam petitam componere.'",
+  "kind": "Anacreonticum (heptasyllabum), tetrastrophon",
+  "pinax": "V (Anacreontica penultima longa, p. 85)",
+  "column": "Stropha I-IV",
+  "tone": "VIII",
+  "toneStated": true,
+  "mensura": "strophes I-II tempus imperfectum (C), III-IV tripla",
+  "text": [
+   "O ter quaterque felix",
+   "Cicada, quæ supremis",
+   "In arborum viretis",
+   "Cantare dulce gaudes"
+  ],
+  "textMarked": [
+   "O ter qua-`ter-que `fe-lix",
+   "Ci-`ca-da, quæ su-`pre-mis",
+   "In `ar-bo-rum vi-`re-tis",
+   "Can-`ta-re `dul-ce `gau-des"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "5556555",
+    "8776878",
+    "3231123",
+    "1534151"
+   ],
+   [
+    "3426656",
+    "8876888",
+    "5653434",
+    "8456414"
+   ],
+   [
+    "3566234",
+    "8228282",
+    "6223266",
+    "6526762"
+   ],
+   [
+    "5445655",
+    "8825878",
+    "3465423",
+    "8423451"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 84: 4 voices, 4 strophes; underlay 'O ter quaterq; felix Cicada quę supremis &c.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "A second Anacreontic ('Boetianum') is printed beside it but not set: 'Habet omnis hoc voluptas / Stimulis agit furentes / Apiumque per volantum / Ferit acta corda morsu.'",
+   "'Vides in hoc paradigmate vtrumque tēpus imperfectum in primis duabus strophis; perfectum siue triplam in duabus sequentibus strophis; Melius autem facies si totum tetrastrophon sub eodem tempore vel perfecto vel imperfecto exhibeas.'",
+   "'quaterque': enclitic -que puts the accent on 'ter' (qua-`ter-que)."
+  ]
+ },
+ {
+  "id": "p86-vexilla-regis",
+  "page": 86,
+  "pages": [
+   86
+  ],
+  "scanId": 8404122,
+  "scanIds": [
+   8404122
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio IV: 'Dato Tetrastropho monocolo metri Iambici Archilochici, datoque tono harmoniam petitam componere.'",
+  "kind": "Iambicum Archilochicum (octosyllabum), tetrastrophon",
+  "pinax": "VI (Iambica Archilochica octosyllaba penultima breuia, p. 87)",
+  "column": "Stropha I-IV",
+  "tone": "I",
+  "toneStated": true,
+  "mensura": "tripla ('nos hic triplam elegimus')",
+  "text": [
+   "Vexilla Regis prodeunt",
+   "Fulget crucis mysterium",
+   "Qua vita mortem pertulit",
+   "Et morte vitam protulit."
+  ],
+  "textMarked": [
+   "Ve-`xil-la `Re-gis `pro-de-unt",
+   "`Ful-get `cru-cis my-`ste-ri-um",
+   "Qua `vi-ta `mor-tem `per-tu-lit",
+   "Et `mor-te `vi-tam `pro-tu-lit"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "85766555",
+    "33334223",
+    "55588778",
+    "88564558"
+   ],
+   [
+    "57755445",
+    "33282222",
+    "55487667",
+    "33785225"
+   ],
+   [
+    "58765443",
+    "33287777",
+    "55533445",
+    "88563773"
+   ],
+   [
+    "77766555",
+    "33388778",
+    "55543223",
+    "33348551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 86: 4 voices in tripla, underlay 'Vexilla regis prodeunt Fulget &c.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Tone I, cantus durus; first-tone column printed (F3 G4 A5 B b6 C ✕7 D8 E2 F3).",
+   "'diligenter obseruando, positionem signorum chromaticorum ✕ & b. locis oportunis faciendam.' If voices go too high or low in a tone, exchange them (Canon II).",
+   "The tone list in Pinax VI's header is 'To. V. VI. VIII. XII.' - tone I is not among them, and these musarithmi were not found verbatim in Pinax VI (quick check only)."
+  ]
+ },
+ {
+  "id": "p88-ave-regina",
+  "page": 88,
+  "pages": [
+   88
+  ],
+  "scanId": 8404124,
+  "scanIds": [
+   8404124
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio V: 'Dato Tetrastropho metri Enneasyllabi datum super eam Melothesiam perficere.'",
+  "kind": "Enneasyllabum, tetrastrophon monocolon",
+  "pinax": "VII (Iambica Enneasyllaba penultima longa, p. 89)",
+  "column": "Stropha I-IV",
+  "tone": "VII",
+  "toneStated": true,
+  "mensura": "tripla minor ('nos hic notas triplæ minoris accepimus')",
+  "text": [
+   "Aue Regina Angelorum",
+   "Aue medela populorum",
+   "Salue fons vitæ salue porta",
+   "Ex qua lux mundi nobis orta."
+  ],
+  "textMarked": [
+   "`A-ve Re-`gi-na An-ge-`lo-rum",
+   "`A-ve me-`de-la po-pu-`lo-rum",
+   "`Sal-ve fons `vi-tæ `sal-ve `por-ta",
+   "Ex qua lux `mun-di `no-bis `or-ta"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "354365355",
+    "886887678",
+    "534542123",
+    "112345651"
+   ],
+   [
+    "552354322",
+    "882876867",
+    "334622545",
+    "887652125"
+   ],
+   [
+    "321234545",
+    "876486567",
+    "331432522",
+    "856782325"
+   ],
+   [
+    "554315355",
+    "886887678",
+    "334562123",
+    "112345651"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 88: 4 voices; underlay 'Aue Regina Angelorū Aue medela populorū Salue &c.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Strophe IV repeats the alto and bass rows of strophe I exactly (886887678 / 112345651).",
+   "'Atque hoc paradigma iterum alijs infinitis modis variare poteris.'"
+  ]
+ },
+ {
+  "id": "p90-magne-creator",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "scanId": 8404126,
+  "scanIds": [
+   8404126
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio VI: 'Dato versu decasyllabo, siue Iambico dactylico, harmoniam petitam conficere.'",
+  "kind": "Decasyllabum (single strophe)",
+  "pinax": "VIII (Metra Decasyllaba penultima breui, p. 91; 'Metri forma: Magne Creator rerum omnium')",
+  "column": "any; 'Accipe quosuis 4 ex toto Pinace Musarithmos'",
+  "tone": "VI",
+  "toneStated": true,
+  "mensura": "the same strophe twice: tempus imperfectum, then tempus perfectum",
+  "text": [
+   "Magne creator rerum omnium."
+  ],
+  "textMarked": [
+   "`Ma-gne cre-`a-tor `re-rum `om-ni-um"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "5555534223",
+    "7787888778",
+    "2332356555",
+    "5315184551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 90: 4 voices, 'Tempus imperfectum' and 'Tempus perfectum' versions side by side"
+  },
+  "variantOf": null,
+  "remarks": [
+   "'Nos hoc loco tantum vnicam stropham exhibebimus paradigmatis loco.'",
+   "The text says Pinax VIII is for 'metris Iambicis Alcmanijs trimetris brachycatalectis' like 'Spernis decoros Virginis thoros', yet the example verse is the decasyllable 'Magne creator rerum omnium' (Pinax VIII's own 'Metri forma')."
+  ]
+ },
+ {
+  "id": "p92-ternos-vetusti",
+  "page": 92,
+  "pages": [
+   92
+  ],
+  "scanId": 8404128,
+  "scanIds": [
+   8404128
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio VII: 'Dato Hendecasyllabo tristropho petitam suprà id harmoniam conficere.'",
+  "kind": "Hendecasyllabum Phaleucium, tristrophon",
+  "pinax": "IX (Phaleucij Hendecasyllabi, p. 93; 'Forma Metri. O Virgo gloriosa Mater DEI')",
+  "column": "Stropha I-III ('excerpe quosuis ordine ... Musarithmos ... 3')",
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C (from the staff; rhythm not transcribed)",
+  "text": [
+   "Ternos vetusti congios falerni",
+   "Hausit potentum Romuli nepotum",
+   "Regnator audax, arbiterque Regum."
+  ],
+  "textMarked": [
+   "`Ter-nos ve-`tus-ti `con-gi-os fa-`ler-ni",
+   "`Hau-sit po-`ten-tum `Ro-mu-li ne-`po-tum",
+   "Reg-`na-tor `au-dax, ar-bi-`ter-que `Re-gum"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55323343545",
+    "77171111517",
+    "23555565212",
+    "53151858765"
+   ],
+   [
+    "53323543222",
+    "77777775545",
+    "35545321767",
+    "33373378525"
+   ],
+   [
+    "55565117171",
+    "77717655455",
+    "33335432123",
+    "33363415651"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 92: 4 voices, 3 strophes; underlay 'Ternos vetusti congios falerni &c.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Text introduced 'ex Horatio'; closing formula says 'Dato igitur tetrastropho hendecasyllabo' although the example is tristrophon.",
+   "Pinax IX's margin: 'Tonis I. II. III. IV. VII. accommodari possunt.'"
+  ]
+ },
+ {
+  "id": "p94-ut-queant-laxis",
+  "page": 94,
+  "pages": [
+   94
+  ],
+  "scanId": 8404130,
+  "scanIds": [
+   8404130
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio VIII: 'Dato carmine Sapphico tristropho dicolo illud in harmoniam animare.'",
+  "kind": "Sapphicum tristrophon dicolon (3 Sapphic hendecasyllables + Adonium)",
+  "pinax": "X (Pro Metris Sapphicis, p. 95)",
+  "column": "Stropha I-III + column 'Adonia'",
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C (rhythm in staff, not transcribed)",
+  "text": [
+   "Vt queant laxis resonare fibris",
+   "Mira gestorum famuli tuorum",
+   "Solue polluti labij reatum",
+   "Sancte Ioannes,"
+  ],
+  "textMarked": [
+   "Ut `que-ant `la-xis re-so-`na-re `fi-bris",
+   "`Mi-ra ge-`sto-rum `fa-mu-li tu-`o-rum",
+   "`Sol-ve pol-`lu-ti `la-bi-i re-`a-tum",
+   "`Sanc-te Io-`an-nes"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "55122222171",
+    "88877777555",
+    "33355444323",
+    "88655777851"
+   ],
+   [
+    "313171125445",
+    "887655577877",
+    "565423343323",
+    "863458875673"
+   ],
+   [
+    "54323117123",
+    "77555665355",
+    "32177442171",
+    "37853445651"
+   ],
+   [
+    "34123",
+    "55455",
+    "32171",
+    "86651"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 94: 4 voices with ✕ and b printed above/below notes; underlay 'Iste Confessor Dñi sacratus'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "The staff underlay is 'Iste Confessor Dñi sacratus' (Pinax X's 'Forma metri'), not the theme 'Ut queant laxis'.",
+   "Musarithmus II has 12 digits in every voice for an 11-syllable line - as printed.",
+   "'Notare tamen hoc loco te velim præcedentem pinacem & hunc pro sapphicis promiscuè sumi posse' (Pinax IX and X interchangeable for Sapphic and Phalaecian).",
+   "'Ioannes' counted as 3 syllables (Io-an-nes) to make the Adonic 5."
+  ]
+ },
+ {
+  "id": "p96-maecenas-atavis",
+  "page": 96,
+  "pages": [
+   96
+  ],
+  "scanId": 8404132,
+  "scanIds": [
+   8404132
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Propositio IX: 'Dato quotlibet stropharum Asclepiadæo super id harmoniam petitam conficere.'",
+  "kind": "Asclepiadeum (dodecasyllabum), 3 strophes set",
+  "pinax": "XI (Dodecasyllaba penultima breuia, p. 97)",
+  "column": "not stated",
+  "tone": null,
+  "toneStated": false,
+  "mensura": "strophes I-II tripla (3/2), strophe III C",
+  "text": [
+   "Mecœnas atauis edite Regibus &c."
+  ],
+  "textMarked": [
+   "Mæ-`ce-nas `a-ta-vis `e-di-te `re-gi-bus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "354334443223",
+    "822882888778",
+    "556666665555",
+    "152662441551"
+   ],
+   [
+    "332334533222",
+    "887888788667",
+    "555556555445",
+    "885886378225"
+   ],
+   [
+    "335434332223",
+    "862878778778",
+    "555676555655",
+    "887654534551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 96: 4 voices, 3 strophes, the digits printed under each staff; underlay 'Mecœnas atauis &c.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Tone not stated ('columnam toni quem pro themate assumpsisti'); staff has one flat and the bass ends on F, i.e. tone VI by the sixth-tone column - inferred, not printed.",
+   "Only the first verse of the text is printed; strophes II-III have no words.",
+   "Alto digits run continuously under the staff; split into 12 per strophe at the barlines.",
+   "Bass strophe I: digits printed '1 5 2 6 ...' but the first two notes on the staff are C then F (= 5 1 in tone VI) - digits and notes disagree at positions 0-1."
+  ]
+ },
+ {
+  "id": "p99-ave-virgo-virginum",
+  "page": 99,
+  "pages": [
+   99
+  ],
+  "scanId": 8404135,
+  "scanIds": [
+   8404135
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Regulæ in Musurgiam Poeticam, Regula quinta: 'de mutatione metri in metrum aliud' (Iambicum Euripedæum catalectum -> hypercatalectum)",
+  "kind": "Iambicum Euripedæum hypercatalectum (heptasyllabum)",
+  "pinax": "IV (musarithmus strophæ primæ Pinacis IV, penultimate number doubled)",
+  "column": "Stropha I",
+  "tone": null,
+  "toneStated": false,
+  "mensura": "as notated",
+  "text": [
+   "Aue Virgo Virginum",
+   "Aue vita cælitum",
+   "Aue lux cœlestium",
+   "Vna spes terrestrium."
+  ],
+  "textMarked": [
+   "`A-ve `Vir-go `Vir-gi-num",
+   "`A-ve `vi-ta `cæ-li-tum",
+   "`A-ve lux cæ-`le-sti-um",
+   "`U-na spes ter-`re-stri-um"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "5555555",
+    "8887778",
+    "3332223",
+    "8885551"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "catalectic": "SbD Mn Mn Mn Sb Sb",
+   "hypercatalectic": "SbD Mn Mn Mn MnD Sm Sb",
+   "confidence": "good (printed glyphs beside the digits; both sum to 5 semibreves)"
+  },
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Rule: to turn the catalectic Euripidean (6 syll.) into the hypercatalectic (7 syll.), double the penultimate number of every musarithmus of Pinax IV and split its penultimate note into two equivalent notes.",
+   "Only the first musarithmus is worked; only the first line's text is aligned. Corollaries: one musarithmus serves several metres by splitting notes ('duas similes diuisæ æquipollentes')."
+  ],
+  "musarithmiCatalectic": {
+   "text": "Aue maris stella",
+   "musarithmi": [
+    "555555",
+    "888778",
+    "333223",
+    "888551"
+   ]
+  }
+ },
+ {
+  "id": "p100-synthesis-I",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis I",
+  "kind": "Phercratium",
+  "pinax": "Pinax I col. I + Pinax III col. I",
+  "column": "Pinax I col. I + Pinax III col. I",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Grato Pyrrha sub antro",
+   "Nigris æquora ventis",
+   "Sperat nescius auræ."
+  ],
+  "textMarked": [
+   "`Gra-to `Pyr-rha sub `an-tro",
+   "`Ni-gris `æ-quo-ra `ven-tis",
+   "`Spe-rat `ne-sci-us `au-ræ"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-II",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis II",
+  "kind": "Anapæsticum",
+  "pinax": "Pinax III col. I (Adonia) twice",
+  "column": "Pinax III col. I (Adonia) twice",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Cingite vates tempora lauro."
+  ],
+  "textMarked": [
+   "`Cin-gi-te `va-tes `tem-po-ra `lau-ro"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-III",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis III",
+  "kind": "Asclepiadæum Choriambicum",
+  "pinax": "Pinax III col. II (Dactylica) twice",
+  "column": "Pinax III col. II (Dactylica) twice",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Quod si me Lyricis vatibus inseris",
+   "Sublimi feriam sydera vertice."
+  ],
+  "textMarked": [
+   "Quod si me `Ly-ri-cis `va-ti-bus `in-se-ris",
+   "Sub-`li-mi `fe-ri-am `sy-de-ra `ver-ti-ce"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-IV",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis IV",
+  "kind": "Glyconicum",
+  "pinax": "Pinax I col. I + Pinax III col. II (Dactylica)",
+  "column": "Pinax I col. I + Pinax III col. II (Dactylica)",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Spirans Aethera vocibus",
+   "Alas pegasus induit."
+  ],
+  "textMarked": [
+   "`Spi-rans `Ae-the-ra `vo-ci-bus",
+   "`A-las `pe-ga-sus `in-du-it"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-V",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis V",
+  "kind": "Alcmanicum dactylicum siue Horatianum",
+  "pinax": "Pinax III col. I + col. II joined",
+  "column": "Pinax III col. I + col. II joined",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Vides vt alta stet niue candidum",
+   "Soracte, nec iam sustineat onus."
+  ],
+  "textMarked": [
+   "`Vi-des ut `al-ta stet `ni-ve `can-di-dum",
+   "So-`rac-te, nec iam su-`sti-ne-at `o-nus"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-VI",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis VI",
+  "kind": "Iambicum (third verse of the Horatian ode)",
+  "pinax": "Pinax I col. I + one column of Pinax V",
+  "column": "Pinax I col. I + one column of Pinax V",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Syluæ laborantes geluque."
+  ],
+  "textMarked": [
+   "`Sil-væ la-bo-`ran-tes ge-`lu-que"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-VII",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis VII",
+  "kind": "Iambicum Alcmanicum",
+  "pinax": "Pinax I col. I + one column of Pinax VI",
+  "column": "Pinax I col. I + one column of Pinax VI",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Spernis decoros Virginis thoros."
+  ],
+  "textMarked": [
+   "`Sper-nis de-`co-ros `Vir-gi-nis `tho-ros"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-VIII",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis VIII",
+  "kind": "Sapphicum & Phaleucium hendecasyllabum",
+  "pinax": "Pinax I col. trisyllaba + one column of Pinax V",
+  "column": "Pinax I col. trisyllaba + one column of Pinax V",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Veterno resinaque pigriores."
+  ],
+  "textMarked": [
+   "Ve-`ter-no re-`si-na-que pi-gri-`o-res"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-IX",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis IX",
+  "kind": "metra Horatiana",
+  "pinax": "Pinax I col. IV (pentasyll.) + Pinax III col. II (Dactylica)",
+  "column": "Pinax I col. IV (pentasyll.) + Pinax III col. II (Dactylica)",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Odi profanum vulgus & arceo."
+  ],
+  "textMarked": [
+   "`O-di pro-`fa-num `vul-gus et `ar-ce-o"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p100-synthesis-X",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "scanId": 8404136,
+  "scanIds": [
+   8404136
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix in Musurgiam Poeticam siue Rhythmicam, Synthesis X",
+  "kind": "Pentametrum dactylicum",
+  "pinax": "two columns of Pinax V, or two heptasyllable columns of Pinax II",
+  "column": "two columns of Pinax V, or two heptasyllable columns of Pinax II",
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Horridus ore scatens feruet Auernus aquis."
+  ],
+  "textMarked": [
+   "`Hor-ri-dus `o-re `sca-tens `fer-vet A-`ver-nus `a-quis"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only: musarithmi formed by juxtaposing columns of the named pinakes (prose pinakes I-II = Syntagma I pp. 60-61; III-XI = metric pinakes). No digits or staff printed.",
+   "Pinax/column numbers as printed; 'Pinax I col. I' presumably means the first (bisyllable) column of Pinax I."
+  ]
+ },
+ {
+  "id": "p101-vides-ut-alta-polycolon",
+  "page": 101,
+  "pages": [
+   101
+  ],
+  "scanId": 8404137,
+  "scanIds": [
+   8404137
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix: Polycola (ode of heterogeneous verses)",
+  "kind": "Alcaic-type ode (polycolon tetrastrophon)",
+  "pinax": "lines 1-2: Pinax III col. I + col. II joined (twice); line 3: one column of Pinax VI; then 'vnā columnam secundam Pinacis II.'; line 4: one column of Pinax V",
+  "column": null,
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Vides vt alta stet niue candidum",
+   "Soracte: nec iam sustineant onus",
+   "Syluæ laborantes; geluque",
+   "Flumina constiterint acuto."
+  ],
+  "textMarked": [
+   "`Vi-des ut `al-ta stet `ni-ve `can-di-dum",
+   "So-`rac-te: nec iam su-`sti-ne-ant `o-nus",
+   "`Sil-væ la-bo-`ran-tes; ge-`lu-que",
+   "`Flu-mi-na con-`sti-te-rint a-`cu-to"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "Recipe only. The wording 'hisce appone vnam ex columnis Pinacis VI. deinde vnā columnam secundam Pinacis II. denique vnam ex columnis Pinacis V.' is ambiguous about which line takes Pinax II col. 2 (perhaps an extra foot for line 3).",
+   "Also defined: odes polycolæ puræ (each verse of a different kind, e.g. Iambicum Euripedæum + Anacreonticum + Iambicum Archilochicum + Adonium = tetrastrophon tetracolon: Pinax IV, V, VI, III) and non puræ (Sapphic 3 + Adonic = tetrastrophon dicolon)."
+  ]
+ },
+ {
+  "id": "p101-hexameter-distich",
+  "page": 101,
+  "pages": [
+   101,
+   102
+  ],
+  "scanId": 8404137,
+  "scanIds": [
+   8404137,
+   8404138
+  ],
+  "inRange": true,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Appendix: De Versibus Hexametro & Pentametro",
+  "kind": "Hexameter + pentameter (distichon), set by prose pinakes word by word",
+  "pinax": "omnia: Pinax II col. II; sunt hominum: Pinax II col. III; tenui: Pinax II col. II; pendentia: Pinax II col. III; filo: Pinax I or II col. I (as printed)",
+  "column": null,
+  "tone": null,
+  "toneStated": false,
+  "mensura": null,
+  "text": [
+   "Omnia sunt hominum tenui pendentia filo",
+   "Et subito casu quæ valuere ruunt."
+  ],
+  "textMarked": [
+   "`Om-ni-a sunt `ho-mi-num `te-nu-i pen-`den-ti-a `fi-lo",
+   "Et `su-bi-to `ca-su quæ va-lu-`e-re `ru-unt"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": false,
+   "where": null
+  },
+  "variantOf": null,
+  "remarks": [
+   "'Columnis quamlibet transuersā Musarithmorum seriem ... seligere poteris' - pick one row per word column, then proceed as usual; pentameter likewise.",
+   "Printed column numbers do not match the syllable counts (omnia 3, sunt hominum 4, tenui 3, pendentia 4, filo 2) if the prose pinakes' columns II-VI mean 2-6 syllables (II = Bisyll.); they look one too low. Flag for the app; reproduced as printed.",
+   "Consectarium p. 102: prose pinakes I-II serve both prose and verse."
+  ]
+ },
+ {
+  "id": "p105-ave-maris-stella-florid",
+  "page": 105,
+  "pages": [
+   105
+  ],
+  "scanId": 8404141,
+  "scanIds": [
+   8404141
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Syntagma II, Propositio I: 'Dato metro Iambico Euripedæo & tono primo Melothesiam super illud florido stylo conficere.'",
+  "kind": "Iambicum Euripedæum (hexasyllabum), tetrastrophon",
+  "pinax": "II (florid, Iambica Euripedæa, pp. 106-107, header 'Aue Maris stella')",
+  "column": "musarithmi 'diuersorum tonorum' chosen 'promiscuè'",
+  "tone": "I (heading); musarithmi of different tones mixed",
+  "toneStated": true,
+  "mensura": "C (staff)",
+  "text": [
+   "Aue Maris stella &c."
+  ],
+  "textMarked": [
+   "`A-ve `Ma-ris `stel-la"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "56728767",
+    "78234543282",
+    "287656765432155",
+    "543785"
+   ],
+   [
+    "2382878",
+    "554323",
+    "776655",
+    "534451"
+   ],
+   [
+    "7758776567",
+    "543322",
+    "72876542545",
+    "378825"
+   ],
+   [
+    "5787655",
+    "12154323",
+    "34565687878",
+    "8763458"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "printed": false,
+   "note": "'nos ob spacij angustiam notas metrometras vnicuique in pinace sequenti appositas, studio omisimus' - take them from Pinax II next to each musarithmus"
+  },
+  "staff": {
+   "printed": true,
+   "where": "p. 105: 4 voices, 4 strophes, ✕ and b printed under the tenor and bass; underlay 'Aue Maris stella' only"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Operation 'simplex' = one musarithmus per strophe replicated through tone changes, or several musarithmi whose bass ends differ from 5 1 / 5 8; 'mista' = florid mixed with simple. Here 'paradigma promiscuum'.",
+   "Strophes 1 and 4 must be in the same tone. Musarithmi chosen whose last bass numbers differ from 5.1 or 5.8.",
+   "'Recordare in hoc paradigmate regulæ de positione ✕ b.'",
+   "Voice rows differ in length (melismas)."
+  ]
+ },
+ {
+  "id": "p108-amor-caelestis-aulae",
+  "page": 108,
+  "pages": [
+   108
+  ],
+  "scanId": 8404144,
+  "scanIds": [
+   8404144
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Propositio II: 'Dato Anacreontico & tono secundo impositam sibi Melothesiam Florido stylo perficere.'",
+  "kind": "Anacreonticum (heptasyllabum), tristrophon",
+  "pinax": "III (florid, Pro metris Anacreonticis, pp. 109-110, header 'O ter quaterque fælix')",
+  "column": "not stated",
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C (staff)",
+  "text": [
+   "Amor cęlestis aulæ",
+   "amor felicitatis",
+   "Beatorum cuncta mundi",
+   "bona spernunt ... cuncta mundi ij."
+  ],
+  "textMarked": [
+   "A-`mor cæ-`le-stis `au-læ",
+   "a-`mor fe-li-ci-`ta-tis",
+   "Be-a-`to-rum `cunc-ta `mun-di",
+   "`bo-na `sper-nunt ... `cunc-ta `mun-di"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 108 'Paradigma Melothesias': 4 voices, two systems; text only as underlay"
+  },
+  "variantOf": null,
+  "remarks": [
+   "No musarithmi printed: they must be read back from the staff.",
+   "Text exists only as staff underlay: 'Amor cęlestis aulæ amor felicitatis Beatorum cuncta mundi bona spernunt' and in the second system 'cuncta mundi ij.' (ij = repeat). Line division above is editorial.",
+   "Mixed operation possible with simple musarithmi from Pinax V of Syntagma I (Anacreontics) inserted among florid ones."
+  ]
+ },
+ {
+  "id": "p111-archilochic-paradigma",
+  "page": 111,
+  "pages": [
+   111
+  ],
+  "scanId": 8404147,
+  "scanIds": [
+   8404147
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Propositio III: 'Dato Iambico Archilochico metro, & tono quouis, petitam Melothesiam Florido stylo concinnatam exhibere.'",
+  "kind": "Iambicum Archilochicum (octosyllabum), tetrastrophon",
+  "pinax": "IV (florid, Iambicis Archilochijs, pp. 112-114, header 'Veni Creator Spiritus')",
+  "column": "Stropha I-IV",
+  "tone": null,
+  "toneStated": false,
+  "mensura": "C (staff)",
+  "text": null,
+  "textMarked": null,
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": null,
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 111 'Paradigma': 4 voices, Stropha I-IV, one flat, no text underlay"
+  },
+  "variantOf": null,
+  "remarks": [
+   "No text and no digits printed. Hymns named as fitting this metre: 'Iam Lucis orto sidere. Christe Redemptor omnium. Creator alme siderum. Vexilla Regis prodeunt'; Pinax IV's header gives 'Veni Creator Spiritus'.",
+   "Differs from the Anacreontic by one syllable: to adapt Anacreontic musarithmi, double the penultimate number and split the penultimate note into two equivalent notes."
+  ]
+ },
+ {
+  "id": "p115-amant-venena",
+  "page": 115,
+  "pages": [
+   115
+  ],
+  "scanId": 8404151,
+  "scanIds": [
+   8404151
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Propositio IV: 'Dato metro Enneasyllabo & quouis tono, petitam melothesiam Florido stylo concinnare.'",
+  "kind": "Enneasyllabum, tetrastrophon",
+  "pinax": "V (florid, Enneasyllabis & Decasyllabis, pp. 116-117, header 'Amant venena parricidæ')",
+  "column": "Stropha I-IV",
+  "tone": "II",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Amant venena parricidæ"
+  ],
+  "textMarked": [
+   "`A-mant ve-`ne-na par-ri-`ci-dæ"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "3454321",
+    "56517655455",
+    "111171232123",
+    "143415651"
+   ],
+   [
+    "7121776267",
+    "55554545545",
+    "23232122222",
+    "5876527125"
+   ],
+   [
+    "565354323",
+    "117176555",
+    "342111711",
+    "145634151"
+   ],
+   [
+    "56535434566545",
+    "117176567111",
+    "34211144323",
+    "845634141"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "printed": true,
+   "transcribed": false,
+   "note": "one rhythm string per voice printed beside the digits; not transcribed here (small type, needs the per-note reading used for the pinax transcriptions)"
+  },
+  "staff": {
+   "printed": false,
+   "where": "'Exemplum in compositione non exhibemus, vt Musico Tyroni aliquam exercitij occasionem præberemus.'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Only the 'forma metri' line is given as text. Decasyllables: double the penultimate number of each musarithmus and split the penultimate note.",
+   "Check: each voice must have as many notes as digits; 'si puncta ... vel plura fuerint vel pauciora, signum tibi manifestum sit alicubi erratum esse'."
+  ]
+ },
+ {
+  "id": "p118-iam-satis-terris",
+  "page": 118,
+  "pages": [
+   118
+  ],
+  "scanId": 8404154,
+  "scanIds": [
+   8404154
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Propositio V: 'Dato tristropho Sapphico & tono quouis impositam sibi super eum harmoniam Florido stylo construere.'",
+  "kind": "Sapphicum (Horace, Carm. I.2), 2 stanzas printed",
+  "pinax": "VI (florid, Pro metris sapphicis quibuslibet Hendecasyllabis, pp. 119-121, header 'Vt queant laxis resonare fibris')",
+  "column": "'Sit primæ strophæ musarithmus, Columnæ III. Toni applicatus'",
+  "tone": "III",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Iam satis Terris niuis atque diræ",
+   "Grandinis misit pater & rubente",
+   "Dextera sacras iaculatus arces",
+   "Terruit Vrbem",
+   "Terruit gentes graue ne rediret",
+   "Seculum Pyrrhæ noua monstra questæ",
+   "Omne cum Proteus pecus egit altos",
+   "Visere montes"
+  ],
+  "textMarked": [
+   "Iam `sa-tis `ter-ris `ni-vis `at-que `di-ræ",
+   "`Gran-di-nis `mi-sit `pa-ter et ru-`ben-te",
+   "`Dex-te-ra `sa-cras ia-cu-`la-tus `ar-ces",
+   "`Ter-ru-it `Ur-bem",
+   "`Ter-ru-it `gen-tes `gra-ve ne re-`di-ret",
+   "`Sæ-cu-lum `Pyr-rhæ `no-va `mon-stra `que-stæ",
+   "`Om-ne cum `Pro-te-us `pe-cus `e-git `al-tos",
+   "`Vi-se-re `mon-tes"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "5564654234543543217765432121",
+    null,
+    "3342434712321321765543217171",
+    "116748476437823451"
+   ]
+  ],
+  "musarithmiLayout": "one musarithmus, only three rows printed: Cantus, Tenor, Bassus (no Altus)",
+  "rhythm": {
+   "printed": true,
+   "transcribed": false,
+   "note": "rhythm strings beside the digits begin with a rest glyph in all three voices; not transcribed here"
+  },
+  "staff": {
+   "printed": true,
+   "where": "p. 118: 3 staves (C, T, B) in 4 bars I-III+, underlay 'Iam sa tis Ter ris at que ni uis'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Only three voices: 'Signatis itaque pentagrammis Cantus, Tenoris, Bassi congruis clauibus'.",
+   "The staff underlay reads 'Iam satis Terris atque niuis' (words swapped against the printed poem 'niuis atque').",
+   "Only the first line is set; the staff seems to cover only part of it.",
+   "This musarithmus was not found as the first entry of Pinax VI (p. 119); not cross-checked further."
+  ]
+ },
+ {
+  "id": "p122-gaudia-mundi-simplex",
+  "page": 122,
+  "pages": [
+   122,
+   123,
+   124
+  ],
+  "scanId": 8404158,
+  "scanIds": [
+   8404158,
+   8404159,
+   8404160
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "floridus",
+  "section": "Propositio VI: 'Datis metris Adonijs vel Dactylicis petitam super ea Melothesiam perficere.' Prima operatio simplex, Paradigma I",
+  "kind": "Adonium tetrastrophon ('coaceruata adonia')",
+  "pinax": "florid Adonic pinax (Pinax I, p. 103, inferred: 'ex sequenti pinace excerptus'); not found there verbatim",
+  "column": "one musarithmus reused for all 4 adonics via tone change",
+  "tone": "VI (mutations: I = VI with 1/8 on F; II = column applied with 1/8 on C; III = 1/8 on D; IV = VI again)",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Gaudia mundi, blanda remittit, sollicitudo, relligiosa."
+  ],
+  "textMarked": [
+   "`Gau-di-a `mun-di",
+   "`blan-da re-`mit-tit",
+   "sol-li-ci-`tu-do",
+   "re-li-gi-`o-sa"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "54323",
+    "327517671",
+    "54321",
+    "87651"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": {
+   "C": "SbR SbD Sm Sm Sb Sb",
+   "A": "SbD Sm Sm Sm Sm MnD Fs Fs Mn Sb",
+   "T": "BrR MnD Fs Fs Mn Sb",
+   "B": "SbD Sm Sm Br Sb",
+   "confidence": "medium: C and B sum to 5 semibreves; A has 10 notes for 9 digits (sum 5); T sums to 4.5 if the 'I' rest is a breve rest - one of these is a misprint or a misreading"
+  },
+  "staff": {
+   "printed": true,
+   "where": "p. 123: 4 voices, 'I. mutatio  II.  III.  IV.', underlay 'Gaudia mundi blanda remittit sollicitudo re li gio sa'; pause-value table on p. 123"
+  },
+  "variantOf": null,
+  "remarks": [
+   "'Ad hæc verba ... vnus Musarithmus sufficere potest': the same musarithmus is applied 4 times with the tone column moved (Canon VI): 1 or 8 at F (tone VI), at C, at D, then VI again or another musarithmus.",
+   "Text p. 122 says the cantus musarithmus '54321' gives CBAGA, but CBAGA corresponds to the printed first row 54323 (54321 is the tenor row) - misprint in the prose.",
+   "'relligiosa' (p. 122) vs 'religiosa' (p. 125).",
+   "Florid musarithmi end almost always on bass 151 or 58/48, so tone mixture (Canon VI) is needed for variety; p. 124 Regulæ I-XI on applying 1/8 in cantus mollis/durus, ✕ placement, clausulae ending 5.1/5.8 vs 25/65/73 marking a hidden tone change, voice exchange (Canon IV), splitting/merging notes when syllables do not match."
+  ]
+ },
+ {
+  "id": "p125-gaudia-mundi-mixta",
+  "page": 125,
+  "pages": [
+   125,
+   126
+  ],
+  "scanId": 8404161,
+  "scanIds": [
+   8404161,
+   8404162
+  ],
+  "inRange": true,
+  "syntagma": 2,
+  "style": "mixtus",
+  "section": "Propositio VI, Paradigma II. Operationis mixtæ",
+  "kind": "Adonium tetrastrophon",
+  "pinax": "clausula 1 and 3: Pinax III of Syntagma I (Adonia, simple); clausula 2 and 4: Pinax I of Syntagma II (florid Adonic)",
+  "column": "simplex | floridus | simplex | floridus",
+  "tone": "VI (same thema as Paradigma I; not restated)",
+  "toneStated": false,
+  "mensura": "C",
+  "text": [
+   "Gaudia mundi",
+   "blanda remittit",
+   "sollicitudo",
+   "religiosa"
+  ],
+  "textMarked": [
+   "`Gau-di-a `mun-di",
+   "`blan-da re-`mit-tit",
+   "sol-li-ci-`tu-do",
+   "re-li-gi-`o-sa"
+  ],
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "66555",
+    "88878",
+    "44323",
+    "44151"
+   ],
+   [
+    "44321",
+    "67867878",
+    "666655",
+    "44458"
+   ],
+   [
+    "55545",
+    "77867",
+    "22322",
+    "55125"
+   ],
+   [
+    "144565434565",
+    "45678888",
+    "6654345654343",
+    "444141"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 126: 'Clausula Simplex / Florida / Simplex / Florida', 4 voices, underlay 'Gaudia mundi blanda remittit sollicitudo reli gio o sa'"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Simplex clausula 1 is identical to p. 78 musarithmus III; clausula 3 matches p. 78 musarithmus II in C and A but has T 22322 / B 55125 where p. 78 has 23322 / 51125.",
+   "'Vides igitur in hoc vnico exemplo quomodo Musarithmi simplices floridis misceri debeant' - the number of such combinations 'longè excedit numerum arenarum'.",
+   "'Ecce paradigma operationis mistæ, haud secus in omnibus alijs secuturis operaberis.'"
+  ]
+ },
+ {
+  "id": "p128-hebrew-ero-lenis",
+  "page": 128,
+  "pages": [
+   127,
+   128
+  ],
+  "scanId": 8404164,
+  "scanIds": [
+   8404163,
+   8404164
+  ],
+  "inRange": false,
+  "syntagma": 1,
+  "style": "simplex",
+  "section": "Caput VII Panglossia Musurgica, §I De linguæ Hebraicæ versibus, Propositio I: 'Dato metro Hebraico, tonoque quouis Melothesiam petitam perficere.'",
+  "kind": "Hebrew tetrastrophon, treated as Iambicum Archilochicum (8 syllables)",
+  "pinax": "V of Contrapunctus simplex as printed ('accipe Pinacem V. Contrapuncti simplicis'); florid alternative: Pinax II of Syntagma II",
+  "column": "I-IV",
+  "tone": "I (text) / 'tono hypodorio' = II (staff caption)",
+  "toneStated": true,
+  "mensura": "C",
+  "text": [
+   "Ero lenis instar Aquilæ & hinnuli",
+   "Etiam fortis vt Pardus aut Leo",
+   "Ponam faciem meam vt silicem,",
+   "Vt faciam iuxta voluntatem DEI Patris mei"
+  ],
+  "textMarked": null,
+  "stressNote": "Backtick marks the accented syllable of each polysyllable by the Latin penultimate rule (long penult -> accent on penult, short penult -> antepenult). Confident for all marked words unless listed in 'remarks'. Monosyllables unmarked. Kircher's metric pinakes only need the syllable count per line; the prose pinakes (I = penultima longa, II = penultima brevis) need the penult quantity.",
+  "musarithmi": [
+   [
+    "77857555",
+    "22454332",
+    "75672887",
+    "55437885"
+   ],
+   [
+    "55765555",
+    "22543223",
+    "77511771",
+    "55348558"
+   ],
+   [
+    "57765445",
+    "32783323",
+    "14587777",
+    "87563773"
+   ],
+   [
+    "77764555",
+    "33388821",
+    "55541223",
+    "33346558"
+   ]
+  ],
+  "musarithmiLayout": "list per strophe/line of [C, A, T, B] digit strings",
+  "rhythm": null,
+  "staff": {
+   "printed": true,
+   "where": "p. 128: 'Melothesia Hebraica tono hypodorio, recto & retrogrado ordine cantabilis', 4 voices notated right to left, Hebrew underlay below"
+  },
+  "variantOf": null,
+  "remarks": [
+   "Outside the requested range (Caput VII). Tone conflict: text 'Tonus verò datus sit I.' vs caption 'tono hypodorio' (II). Clef column uses Hebrew letters for the numbers.",
+   "Pinax number conflict: Iambic Archilochic is Pinax VI in Syntagma I, but the text says Pinax V.",
+   "Further Panglossia examples (Syriac p. 129 ff., other languages) were not catalogued."
+  ],
+  "textNote": "Latin translation as printed beside the Hebrew; staff underlay transliterated (in retrograde order): 'Lasoth Kirzon eli abi Aschum pani Kehalamisch Gam az kenemer vlabi Eieh Kal kenescher vzbi'"
+ }
+]

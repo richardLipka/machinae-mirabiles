@@ -10,7 +10,7 @@
   8404156,
   8404157
  ],
- "title": "PINAX VI. Musarithmos Melothesias Floridae & artificiosae continens. Pro metris sapphicis quibuslibet Hendecasyllabis.",
+ "title": "PINAX VI. Musarithmos Melothesias Floridae & artificiosae continens. Pro metris sapphicis quibuslibet Hendecasyllabis. [motto:] Vt queant laxis resonare fibris. [p. 120 running head: Phaleucia, & Sapphica.] [p. 121 head: Pinax residuus pro Phaleucijs, & Sapphicis.]",
  "columns": [
   {
    "label": "Stropha I",
@@ -167,9 +167,14 @@
   },
   {
    "label": "Stropha II",
-   "tones": "Toni I. II. III. IV. IX. X.",
+   "tones": "Toni I.II.III.IV.IX.X.",
    "page": 120,
-   "box": null,
+   "box": [
+    1135,
+    790,
+    1180,
+    2435
+   ],
    "perms": [
     {
      "v": [
@@ -317,7 +322,12 @@
    "label": "Stropha III",
    "tones": "Toni I. II. III. IV. IX. X.",
    "page": 121,
-   "box": null,
+   "box": [
+    335,
+    810,
+    1680,
+    2445
+   ],
    "perms": [
     {
      "v": [
@@ -462,6 +472,192 @@
    ]
   }
  ],
- "uncertain": [],
- "notes": ""
+ "uncertain": [
+  {
+   "col": 0,
+   "perm": 0,
+   "voice": "C",
+   "pos": 0,
+   "rhythm": true,
+   "note": "C sums 7.5 vs 8 in A T B. First glyph Sb is blotted and crossed by a paper crease; a lost punctus (SbD) would give 8. Otherwise the last note is clearly a stemmed Mn (Sb expected). Printed reading kept"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "T and B open with one tall compound rest sign (vertical bar with 3 crossbars) + a minim rest; read as BrR BrR (= 4 Sb, longa-like rest) + MnR from the sum rule"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "A",
+   "pos": 0,
+   "rhythm": true,
+   "note": "initial rest a bar crossing the line, read MnR (sum rule)"
+  },
+  {
+   "col": 0,
+   "perm": 4,
+   "voice": "A",
+   "pos": 16,
+   "note": "run of 7s after the 5: five 7s read (77577777558...), confirmed by 35 notes"
+  },
+  {
+   "col": 0,
+   "perm": 5,
+   "voice": "T",
+   "pos": 15,
+   "note": "last digits '23' blotted, read 2 3"
+  },
+  {
+   "col": 0,
+   "perm": 8,
+   "voice": "B",
+   "pos": 0,
+   "rhythm": true,
+   "note": "B opens with a tall bar rest + hooked rest, read BrR MnR by sum rule (C A T open MnR SmR)"
+  },
+  {
+   "col": 0,
+   "perm": 9,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "T sums 7.5 vs 8 in C A B; every glyph legible (19 notes = 19 digits), probably a misprint (a missing punctus or Mn for Sm). A ':' mark follows the final Sb"
+  },
+  {
+   "col": 0,
+   "perm": 9,
+   "voice": "B",
+   "pos": 10,
+   "rhythm": true,
+   "note": "penultimate glyph a heavily inked/blotted square, read Br (sum rule gives exactly 2)"
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "T",
+   "pos": 13,
+   "rhythm": true,
+   "note": "final glyph blotted with a short tail; read Sb (sum rule)"
+  },
+  {
+   "col": 1,
+   "perm": 0,
+   "voice": "T",
+   "pos": 9,
+   "note": "digit read 2 is a blotted 2"
+  },
+  {
+   "col": 1,
+   "perm": 1,
+   "voice": "A",
+   "pos": 13,
+   "rhythm": true,
+   "note": "last glyph open diamond with a detached stem fragment below right; read Mn (sum 5). As Sb A would be 5.5"
+  },
+  {
+   "col": 1,
+   "perm": 5,
+   "voice": "B",
+   "pos": 4,
+   "rhythm": true,
+   "note": "damaged glyph after SmD Fs looks flagged (a second Fs) but sum rule needs Sm; Sm recorded (with Fs B = 5.875)"
+  },
+  {
+   "col": 1,
+   "perm": 5,
+   "voice": "C",
+   "pos": 11,
+   "rhythm": true,
+   "note": "dot after the Sb (SbD) needed and visible"
+  },
+  {
+   "col": 1,
+   "perm": 5,
+   "voice": "T",
+   "pos": 2,
+   "rhythm": true,
+   "note": "SmD glyph damaged: head displaced from the stem, colon-like dots"
+  },
+  {
+   "col": 1,
+   "perm": 6,
+   "voice": "B",
+   "pos": 0,
+   "rhythm": true,
+   "note": "initial rest smudged (F-like); read SmR as in the other voices"
+  },
+  {
+   "col": 1,
+   "perm": 7,
+   "voice": "A",
+   "pos": 9,
+   "rhythm": true,
+   "note": "open diamond with a short slanted stem; read Sb by sum rule (as Mn A = 6.5)"
+  },
+  {
+   "col": 1,
+   "perm": 8,
+   "voice": "T",
+   "pos": 5,
+   "note": "faintly printed digit, read 5"
+  },
+  {
+   "col": 1,
+   "perm": 8,
+   "voice": "C",
+   "pos": 16,
+   "note": "digit 7 with a stray stroke (looks like a 9), read 7"
+  },
+  {
+   "col": 1,
+   "perm": 8,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "initial rest hanging T-shape, read SbR (sum); C has a standing MnR"
+  },
+  {
+   "col": 1,
+   "perm": 9,
+   "voice": "T",
+   "pos": 5,
+   "note": "faint, lightly inked digit between 3 and 1, read 1 (needed: 12 notes)"
+  },
+  {
+   "col": 2,
+   "perm": 0,
+   "voice": "B",
+   "pos": 3,
+   "note": "partly printed glyph (lower half only), read 5"
+  },
+  {
+   "col": 2,
+   "perm": 3,
+   "voice": "T",
+   "pos": 4,
+   "rhythm": true,
+   "note": "broken glyph (open head split from stem), read Mn (sum rule)"
+  },
+  {
+   "col": 2,
+   "perm": 7,
+   "voice": "T",
+   "pos": 0,
+   "rhythm": true,
+   "note": "bar rest spanning a space read BrR; B has the same sign mid-line (pos 9) after its first Sb"
+  },
+  {
+   "col": 2,
+   "perm": 9,
+   "voice": "B",
+   "pos": 12,
+   "rhythm": true,
+   "note": "mid-line rest wider than the others, read MnR (sum rule)"
+  }
+ ],
+ "notes": "Layout: one strophe column per page, each with 10 permutations: Stropha I on p.119 (header 'Toni I. II. III. IV. IX. X.', the I of 'I.' faint), Stropha II on p.120 (printed 'Toni I.II.III.IV.IX.X.'), Stropha III on p.121 (printed 'Toni I. II. III. IV. IX. X.'). Box of Stropha I = [250,1013,1977,2455]. Dots, rests and glyph shapes as in Syntagma II: 'L' and inverted-T shapes (filled head, foot at stem end) are single fusae. Rests: standing bar = MnR, hooked 'r' = SmR, hanging T = SbR, tall bar spanning a space = BrR. Some perms are short (col0 perm6, col2 perm6 last 4 Sb; col0 perm6 ends on Mn in all voices). Col2 perms 7 and 9 are two-part (mid-line rests, bass of perm 9 is the same 11-note phrase printed twice). No Adonic column: every permutation carries at least 9-11 bass syllables, and there is no separate small table on pp. 119-121. p.118 (Propositio V, Sapphic tristrophe) tells the reader to take musarithms from this pinax for the three hendecasyllables; the Adonic ('Terruit Vrbem') is handled on p.122 (NOTA + Propositio VI 'Datis metris Adonijs vel Dactylicis...'), which takes its musarithm 'ex sequenti pinace', i.e. a following pinax, not Pinax VI. Remaining sum failures: col0 perm0 (C) and col0 perm9 (T), both 0.5 short, all glyphs legible apart from the noted blot -> probably misprints."
 }

@@ -2,7 +2,7 @@
 import json, sys
 from fractions import Fraction as F
 
-VAL = {"Br": F(2), "Sb": F(1), "Mn": F(1, 2), "Sm": F(1, 4), "Fs": F(1, 8)}
+VAL = {"Br": F(2), "Sb": F(1), "Mn": F(1, 2), "Sm": F(1, 4), "Fs": F(1, 8), "Sf": F(1, 16)}
 V = "CATB"
 
 

@@ -545,7 +545,7 @@
      ],
      "r": [
       "SbR MnR Sm Fs Fs Mn Mn Sm Sm Mn Mn Mn",
-      "MnR Sm Fs Fs Sm Sm Sm Fs Fs Fs Fs Fs Fs Fs Sm Sm Sm Sm MnD Sm Mn",
+      "MnR Sm Fs Fs Sm Sm Sm Fs Fs Fs Sf Sf Fs Fs Sm Sm Sm Sm MnD Sm Mn",
       "Sm Fs Fs Sm Sm Sm Sm Sm Sm Fs Fs Fs Fs Sm Sm Sm Sm Mn Mn Mn",
       "BrR MnR Sm Fs Fs SmD Fs Fs Fs Fs Fs Mn Mn"
      ]
@@ -843,6 +843,14 @@
    "pos": 0,
    "note": "rest like a standing bar with a hook; read MnR (sum rule)",
    "rhythm": true
+  },
+  {
+   "col": 3,
+   "perm": 4,
+   "voice": "A",
+   "pos": 10,
+   "rhythm": true,
+   "note": "READING (editor): the two fusae with a doubled crossbar (pos 10, 11) are semifusae (Sf, 1/16 Sb); with them the Altus lasts exactly 5 like the other voices"
   }
  ],
  "notes": "Two pages, four strophe columns of 10 permutations each (40 in total). p.109 (scan 8404145): heading 'PINAX III. Muſarithmos Melotheſias Floridæ ſiue Artificioſæ continens. Pro metris Anacreonticis.' and the sample text 'O ter quaterque fœlix.'; columns Stropha I and Stropha II. p.110 (scan 8404146): heading 'Anacreontica ſtylo Florido.'; columns Stropha III and Stropha IV (Stropha IV is wider, about 1150 px, because of long melismas). All four columns are headed 'Toni I. II. III. IV. IX. X.' Rest glyphs: 'I' between two lines = BrR, hanging bar 'T' = SbR, standing bar = MnR, 'r'-like hook = SmR. Pairs of filled notes with feet joined at the stem ends ('⊥⊥') are written as Fs Fs. A note with a flag at the stem foot ('L') is written as Fs. Several rows begin with stacked rests (e.g. Stropha IV perm 6 B: BrR SbR MnR SmR). Some permutations reuse earlier material: Stropha II perms 2 and 6 differ only by the opening rest; T and B of Stropha III perm 4 equal T and B of Stropha II perm 5. Pass status: 31 of 40 permutations pass check2. The 9 failures are print problems, listed in 'uncertain' with the prefix PRINT PROBLEM."

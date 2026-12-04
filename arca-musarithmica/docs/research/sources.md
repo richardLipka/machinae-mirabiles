@@ -109,7 +109,7 @@ There are no Commons photos of the surviving arcas; the HAB set is the one to us
 
 ## 6. Our own transcription of Syntagma I, Pinax I–XI (mockup data)
 
-`docs/mockup/data/tables.js` was transcribed from the e-rara scan (pp. 60–61, 80–97): 536 voice permutations
+`arca-musarithmica/app/data/tables.js` was transcribed from the e-rara scan (pp. 60–61, 80–97): 536 voice permutations
 (436 of them in Pinax III–XI, ≈ 14 300 digits) and 571 rhythm rows in Pinax III–XI. Procedure, for every rod:
 
 1. a first reading from the scan (one reader per rod, with a proofread pass and a self-check script);
@@ -164,7 +164,7 @@ the scan in December 2026 and now give the print's dots):
 * **Cantilena, p. 313:** four voices, 13 tactus, clefs C1/C3/C4/F4, no signature; read on a straightened copy of
   the scan, the bass checked against Kircher's note-by-note description on p. 314. Doubtful places (three notes
   just above the cantus staff, E5 or F5; altus F or F♯ in tactus 8–10; one tenor and one bass note) are listed in
-  `docs/mockup/data/cylinder.js` and `transcription/cylinder-p313.json`.
+  `arca-musarithmica/app/data/cylinder.js` and `transcription/cylinder-p313.json`.
 * **Grid, p. 315:** not transcribed pin by pin; instead every pin the cantilena predicts was measured on the scan
   (brightness along the key column, `transcription/cylinder_verify.py`): 127 of 132 present; the differences are
   listed in `comparison.md` §4 and in the data file.

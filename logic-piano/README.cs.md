@@ -4,10 +4,10 @@
 
 Webová simulace logického stroje W. Stanleyho Jevonse, tzv. „logického piana“. Je to první stroj, který
 mechanicky vyvozoval logické závěry. Vznikl v Manchesteru roku 1869 a Královské společnosti byl předveden
-20. ledna 1870. Originál je v History of Science Museum v Oxfordu (inv. 18230). Projekt patří do malé sbírky
-dobových strojů v tomto repozitáři; prvním je [Arca musarithmica](../README.cs.md).
+20. ledna 1870. Originál je v History of Science Museum v Oxfordu (inv. 18230). Projekt patří do sbírky [Machinae mirabiles](../README.cs.md),
+sbírky dobových strojů v tomto repozitáři; první je [Arca musarithmica](../arca-musarithmica/README.cs.md).
 
-**Živě:** <https://richardlipka.github.io/arca-musarithmica/logic-piano/>
+**Živě:** <https://richardlipka.github.io/machinae-mirabiles/logic-piano/>
 
 * **21 kláves v Jevonsově pořadí:** Finis, Or, zrcadlově písmena podmětu, kopula „Is“, písmena přísudku, Or,
   Full Stop (Phil. Trans. 160, 1870, tab. XXXIII, obr. 4). Premisy se hrají klávesu po klávese, buď ručně,

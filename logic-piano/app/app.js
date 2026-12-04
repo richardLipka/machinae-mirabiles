@@ -311,10 +311,9 @@ async function renderMachines(self, base) {
     const r = await fetch(`${base}machines.json`);
     if (!r.ok) return;
     const others = (await r.json()).filter(m => m.id !== self);
-    if (!others.length) return;
     const lang = document.documentElement.lang === "en" ? "en" : "cs";
     const q = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    box.innerHTML = `<span aria-hidden="true">·</span> <span data-cs="další stroje:" data-en="other machines:">${lang === "cs" ? "další stroje:" : "other machines:"}</span> ` +
+    box.innerHTML = `<span aria-hidden="true">·</span> <a href="${base}" data-cs="Machinae mirabiles — sbírka strojů" data-en="Machinae mirabiles — the collection">${lang === "cs" ? "Machinae mirabiles — sbírka strojů" : "Machinae mirabiles — the collection"}</a>: ` +
       others.map(m => `<a href="${base}${q(m.path)}" data-cs="${q(m.title.cs)} (${m.year})" data-en="${q(m.title.en)} (${m.year})">${q(m.title[lang])} (${m.year})</a>`).join(", ");
   } catch { /* no list */ }
 }

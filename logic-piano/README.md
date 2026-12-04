@@ -4,10 +4,10 @@
 
 A web simulation of W. Stanley Jevons's logical machine, the "logic piano": the first machine to draw logical
 conclusions mechanically (Manchester 1869, shown to the Royal Society on 20 January 1870; the original is
-in the History of Science Museum, Oxford, inv. 18230). Part of a small collection of period machines in this
-repository; the first one is the [Arca musarithmica](../README.md).
+in the History of Science Museum, Oxford, inv. 18230). Part of [Machinae mirabiles](../README.md), a collection of period machines in this
+repository; the first one is the [Arca musarithmica](../arca-musarithmica/README.md).
 
-**Live:** <https://richardlipka.github.io/arca-musarithmica/logic-piano/>
+**Live:** <https://richardlipka.github.io/machinae-mirabiles/logic-piano/>
 
 * **The 21 keys in Jevons's order.** Finis, Or, the mirrored subject letters, the copula "Is", the predicate
   letters, Or, Full Stop (Phil. Trans. 160, 1870, pl. XXXIII fig. 4). Premises are played key by key, by hand

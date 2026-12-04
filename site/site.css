@@ -1,0 +1,43 @@
+:root {
+  --wood-0: #120b07; --wood-1: #1f140d; --wood-2: #2f2017;
+  --paper: #f3ead3; --paper-2: #e6d8b6; --ink: #2a1c13; --ink-soft: #5d4a39;
+  --rubric: #8e1f17; --brass-hi: #ecd38a; --brass: #c19a45; --brass-lo: #7d5a1e;
+  --f-caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --f-body: "IM Fell English", "EB Garamond", Georgia, serif;
+  --f-ui: "EB Garamond", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--wood-0); }
+body {
+  margin: 0; color: var(--paper); font-family: var(--f-ui); font-size: 17px; line-height: 1.5;
+  background: radial-gradient(ellipse at 50% -10%, rgba(236, 211, 138, .12), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .015) 0 1px, transparent 1px 9px), var(--wood-1);
+  min-height: 100vh;
+}
+a { color: var(--brass-hi); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 16px 40px; }
+header { text-align: center; position: relative; }
+h1 { font-family: var(--f-caps); font-weight: 400; letter-spacing: .12em; font-size: clamp(34px, 7vw, 64px); margin: 18px 0 0; color: var(--paper); }
+h1 span { color: var(--brass-hi); }
+.rule { display: flex; align-items: center; gap: 12px; max-width: 460px; margin: 4px auto; color: var(--brass); }
+.rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
+.sub { font-family: var(--f-body); font-style: italic; color: var(--paper-2); max-width: 640px; margin: 6px auto 0; font-size: 19px; }
+.lang { position: absolute; right: 0; top: 0; display: flex; gap: 4px; }
+.btn { font: inherit; font-size: 13px; cursor: pointer; padding: 2px 10px; border-radius: 4px; color: var(--ink);
+  border: 1px solid var(--brass-lo); background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, var(--brass-lo)); }
+.btn.on { background: var(--paper); }
+.intro { max-width: 760px; margin: 26px auto 22px; text-align: center; color: var(--paper-2); }
+.machines { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card a { display: block; height: 100%; text-decoration: none; color: var(--ink); background: var(--paper); border-radius: 6px;
+  padding: 18px 20px 16px; position: relative; box-shadow: 0 0 0 1px var(--brass-lo), 0 0 0 4px var(--wood-2), 0 0 0 5px var(--brass), 0 10px 24px rgba(0, 0, 0, .5);
+  transition: transform .15s; }
+.card a:hover, .card a:focus-visible { transform: translateY(-3px); outline: none; }
+.card .year { font-family: var(--f-caps); color: var(--rubric); letter-spacing: .1em; font-size: 15px; }
+.card h2 { font-family: var(--f-body); font-weight: 400; font-size: 30px; margin: 2px 0 4px; line-height: 1.15; }
+.card .who { margin: 0 0 10px; color: var(--ink-soft); font-size: 15px; }
+.card .sum { margin: 0 0 10px; font-size: 16.5px; }
+.card .src { margin: 0 0 12px; color: var(--ink-soft); font-style: italic; font-size: 14px; }
+.card .go { color: var(--rubric); font-family: var(--f-caps); letter-spacing: .06em; }
+footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--brass-lo); text-align: center; font-size: 13px; color: var(--paper-2); }
+footer a { color: var(--paper-2); }
+@media (max-width: 560px) { .lang { position: static; justify-content: center; } .machines { grid-template-columns: 1fr; } }

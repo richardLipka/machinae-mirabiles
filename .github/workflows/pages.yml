@@ -24,24 +24,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install test dependencies (Verovio, for the MEI tests)
-        working-directory: docs/mockup
-        run: npm ci
-
-      - name: Run tests
-        working-directory: docs/mockup
-        run: npm test
-
-      # Every further machine is a top-level folder <machine>/app (see "Adding a machine" in README.md).
-      - name: Check that every machine is listed in machines.json
-        run: |
-          for d in */app; do
-            [ -f "$d/index.html" ] || continue
-            m="${d%/app}"
-            jq -e --arg p "$m/" 'any(.[]; .path == $p)' machines.json > /dev/null \
-              || { echo "::error::$m/app is not listed in machines.json"; exit 1; }
-          done
-
+      # Every machine is a top-level folder <machine>/app with its tests (see "Adding a machine" in README.md).
       - name: Run the tests of every machine
         run: |
           for d in */app; do
@@ -51,23 +34,10 @@ jobs:
             echo "::endgroup::"
           done
 
-      # No build step: publish the folders as they are, without tests and node tooling.
-      # The Arca stays at the root; every other machine goes to /<machine>/.
+      # No build step: the collection page at the root, each machine at /<machine>/. The script also checks
+      # that machines.json and the machine folders agree.
       - name: Assemble site
-        run: |
-          mkdir -p _site
-          cp -r docs/mockup/. _site/
-          rm -rf _site/tests _site/package.json _site/package-lock.json _site/node_modules
-          cp machines.json _site/
-          for d in */app; do
-            [ -f "$d/index.html" ] || continue
-            m="${d%/app}"
-            if [ -e "_site/$m" ]; then echo "::error::the path /$m/ is already taken"; exit 1; fi
-            mkdir -p "_site/$m"
-            cp -r "$d/." "_site/$m/"
-            rm -rf "_site/${m:?}/tests" "_site/${m:?}/package.json" "_site/${m:?}/package-lock.json" "_site/${m:?}/node_modules"
-          done
-          ls -R _site | head -50
+        run: node tools/build-site.mjs _site
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,94 +1,121 @@
-# Arca musarithmica
+# Machinae mirabiles
 
 *[Česky](README.cs.md)*
 
-A working web re-enactment of Athanasius Kircher's composing ark, the *Arca musarithmica* from
-*Musurgia universalis* (Rome 1650), vol. II, book VIII. Type a Latin text, mark its long syllables, and
-the ark sets it for four voices exactly as Kircher's user did: it pulls the rod (*pinax*) for the metre,
-draws a permutation of digits and a rhythm, reads the digits through the tone table on the lid and places
-the voices in their ranges. Every step is shown with its source page.
+Wondrous machines: composing, logical and calculating machines of past centuries, rebuilt as web
+simulations straight from their period descriptions. Tables, keys, rods and pins are transcribed from the
+print, every step points to the page of its source, and tests check that each machine gives the results its
+inventor printed. Each machine shows both what it computes and how its moving parts do it.
 
-**Live:** <https://richardlipka.github.io/arca-musarithmica/>
+**Live:** <https://richardlipka.github.io/machinae-mirabiles/>
 
-**Also in this repository:** [the Logic Piano](logic-piano/README.md), Jevons's logical machine of 1869, key by key with its rods and pins — <https://richardlipka.github.io/arca-musarithmica/logic-piano/>
+## The machines
 
-* **Syntagma I complete** — prose (Pinax I–II) and the ten metres (Pinax III–XI), all twelve tones, three
-  mensurations with mensural perfection, *musica ficta*, voice ranges from the plate (Iconismus XIV).
-* **Syntagma II, the florid style** (Pinax I–VI, pp. 103–121): staggered entries, melismas, every voice
-  with its own rhythm; underlay syllable by syllable or as an incipit (Kircher gives no rule). All 230
-  permutations transcribed and re-read; 22 misprints emended, 6 corrupt ones left out of the lot. Where a
-  rod's column headers split the tones (Pinax IV), lines outside the main tone are sung in a second tone
-  (*Tonus B*).
-* **Exempla:** Kircher's own worked examples (pp. 78–122: *Nubibus atris*, *Vexilla Regis*, *Ave Regina*,
-  *Amant venena*, *Iam satis terris*, *Gaudia mundi* …) with their texts, tones and mensurations, the
-  musarithms he printed and how they relate to his tables; plus further settings of public-domain texts.
-* **Our own transcription** of every table from the 1650 print (e-rara, UB Basel, public domain), read
-  twice, with a blind third reading where readings differed; misprints are kept and corrected by an
-  errata layer that cites its evidence (consonance test, parallel copies).
-* **Output:** white mensural notation or modern notation (engraved by [Verovio](https://www.verovio.org/),
-  LGPL, loaded from a CDN), organ playback, MIDI (four tracks, syllables as lyrics), MEI 5 download, a trace
-  "why it came out this way".
-* **Cylindrus phonotacticus** (another period source, book IX, pp. 312–315): the ark's output, or
-  Kircher's own four-voice example, pinned onto his music cylinder and played; the example is checked
-  against the pinned grid printed on p. 315.
-* Czech and English interface, period style (ebony, ivory, IM Fell types); a "?" beside every control explains
-  its Latin name, what it does to the music, and links to the page of the source. Playback lights up the
-  sounding notes in the score and the digits on the rod and the lid together.
+| Year | Machine | Maker | Kind | Folder |
+|---|---|---|---|---|
+| 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Rome | music | [arca-musarithmica/](arca-musarithmica/README.md) |
+| 1869 | [The Logic Piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logic | [logic-piano/](logic-piano/README.md) |
+
+### Arca musarithmica (Rome 1650)
+
+Kircher's composing ark from *Musurgia universalis*, vol. II, book VIII: a chest of wooden rods that sets a
+Latin text for four voices without any knowledge of counterpoint. The user marks the long syllables, and the
+ark pulls the rod for the metre, draws a permutation of digits and a rhythm, reads the digits through the tone
+table on the lid and places the voices in their ranges.
+
+The simulation contains:
+
+* Syntagma I (prose and the ten metres) and Syntagma II (the florid style), all transcribed from the 1650
+  print.
+* Kircher's own worked examples.
+* Output in mensural or modern notation, organ playback, MIDI and MEI.
+* Kircher's pinned cylinder from book IX.
+
+Details: [arca-musarithmica/README.md](arca-musarithmica/README.md).
+
+### The Logic Piano (Manchester 1869)
+
+Jevons's logical machine, the first one that drew logical conclusions mechanically (*Phil. Trans. R. Soc.*
+160, 1870). Premises are played on 21 keys in his order: subject letters, the copula "Is", predicate letters,
+"Or" and Full Stop. Rods with negative letter pins then strike out the combinations of four terms that
+contradict the premises, and the face keeps what follows.
+
+The simulation contains:
+
+* The face as he built it.
+* A simplified section of the mechanism after his plates.
+* The logical slate.
+* Queries, the operator's reading of the result, and detection of contradictory premises.
+* All his examples, including Boole's problem.
+
+Details: [logic-piano/README.md](logic-piano/README.md).
+
+## Repository layout
+
+```
+machines.json          the list of machines (landing page, footer navigation, build check)
+site/                  the collection landing page, published at the root
+tools/build-site.mjs   assembles the published site into _site/
+<machine>/
+  README.md, README.cs.md
+  docs/                research (sources, page references) and design notes
+  app/                 the simulation: static ES modules, no build step
+    index.html         published at /<machine>/
+    tests/             node --test, never published
+    package.json       "test" script, never published
+```
+
+Each machine is self-contained: it shares no code with the others, only the collection link in its footer.
 
 ## Run locally
 
-No build step. Serve `docs/mockup/` with any static server, e.g.
+Requires Node 20 or newer. No other tooling is needed.
 
-```sh
-python -m http.server 8000 --directory docs/mockup
+```
+node tools/build-site.mjs              # checks machines.json and writes _site/
+python -m http.server -d _site 8000    # the whole collection at http://localhost:8000/
+cd logic-piano/app && npm test         # the tests of one machine
 ```
 
-and open <http://localhost:8000/>. Tests (Node 22+): `cd docs/mockup && npm test`.
+A single machine also runs straight from its folder (`python -m http.server -d logic-piano/app`). In that
+case only the footer link to the rest of the collection is missing.
 
-## Machines in this repository
+On every push to `main`, GitHub Actions runs the tests of every machine and builds the site with the same
+script. It then publishes the site to GitHub Pages (`.github/workflows/pages.yml`).
 
-The repository is a small collection of period machines, each simulated from its own sources:
+## Adding a machine
 
-| Machine | Folder | Live |
-|---|---|---|
-| Arca musarithmica (Kircher, 1650) | [docs/mockup](docs/mockup) | <https://richardlipka.github.io/arca-musarithmica/> |
-| The Logic Piano (Jevons, 1869) | [logic-piano](logic-piano/README.md) | <https://richardlipka.github.io/arca-musarithmica/logic-piano/> |
+1. **Create the folder** `<machine>/` with a lowercase, hyphenated name. It holds:
+   * `app/index.html` and its modules, with relative paths only;
+   * `docs/` with the sources and design notes;
+   * `README.md` and `README.cs.md`.
 
-### Adding a machine
+   The UI is bilingual (Czech and English); keep both languages in step.
+2. **Add tests** in `app/tests/` with a `package.json` whose `test` script runs them
+   (`node --test "tests/*.test.js"`). Check the machine against the results printed in its source. CI runs
+   `npm ci` first if there is a `package-lock.json`.
+3. **List the machine in `machines.json`.** Add an entry with these fields:
 
-1. Create a top-level folder `<machine>/` with `app/` (the page: `index.html`, plain ES modules, no build step)
-   and `docs/` (sources and design), plus `README.md` and `README.cs.md`.
-2. Put tests in `app/tests/*.test.js` and an `app/package.json` whose `npm test` runs them
-   (`node --test "tests/*.test.js"`). A `package-lock.json` makes the workflow run `npm ci` first.
-3. Add an entry to [machines.json](machines.json) (`id`, `path: "<machine>/"`, `title` in cs/en, `maker`,
-   `year`). The footer of every page lists the other machines from this file; the workflow fails if a folder
-   with `app/index.html` is missing from it.
-4. Give the footer of the new page a `<span id="machines">` and call `renderMachines("<id>", "../")` (copy the
-   function from `logic-piano/app/app.js`).
-5. Add a preview server on a free port to the local launch config, and a row to the table above.
+   | Field | Content |
+   |---|---|
+   | `id` | identifier |
+   | `path` | `"<machine>/"` |
+   | `title` | name, `{cs, en}` |
+   | `maker` | inventor |
+   | `place` | place of origin |
+   | `year` | year |
+   | `kind` | kind of machine, `{cs, en}`, e.g. music / logic / arithmetic |
+   | `summary` | two or three sentences, `{cs, en}` |
+   | `source` | the primary source |
 
-On a push to `main` the Pages workflow runs the tests of the Arca and of every `*/app`, then publishes the
-Arca at the root and each machine at `/<machine>/`. Nothing else needs changing.
-
-## Documents
-
-[docs/README.md](docs/README.md) lists the research notes: how the ark works, the sources and their
-licences, a comparison with the existing implementations and period devices, the transcription with its
-errata, and the architecture proposal for the full version.
-
-## Sources
-
-The primary source is the 1650 print, cited page by page in the program and in
-[docs/research/sources.md](docs/research/sources.md); scans are linked through IIIF from
-[e-rara](https://doi.org/10.3931/e-rara-26092). Other implementations (A. A. Cashner's *arca1650*,
-J. Bumgardner's *Organum Mathematicum*) and scholarship are cited there. Cashner's code and data are not
-licensed for reuse and are not part of this repository; they were used only to point at places to re-read
-on the scan.
+   The build fails if a folder with `app/index.html` is missing from the list, or if an entry has no folder
+   or a missing field.
+4. **Link the collection from the footer.** Put `<span id="machines"></span>` in the footer and call
+   `renderMachines("<id>", "../")` at start-up. Copy the function from `logic-piano/app/app.js`. It fetches
+   `../machines.json` and links the collection and the other machines.
+5. **Build the site** with `node tools/build-site.mjs` and check it locally, then push to `main`.
 
 ## Licence
 
-Code and documents: MIT, see [LICENSE](LICENSE). The transcribed tables reproduce a public-domain print.
-The University of West Bohemia / FAV mark in the footer is not covered by the licence.
-
-© 2026 [Richard Lipka](https://home.zcu.cz/~lipka/), [Department of Computer Science and Engineering
-(KIV)](https://www.kiv.zcu.cz/), Faculty of Applied Sciences, University of West Bohemia, Pilsen.
+The code is [MIT](LICENSE). The period sources the machines are built from are in the public domain. Each
+machine's README says which images are shown and which are only linked (museum photographs, for example).

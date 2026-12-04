@@ -2,7 +2,7 @@
 
 Status: **PROPOSED**, rev. 1 (2026-12-02). Nothing is implemented yet. Open decisions are listed in §10 and
 need the author's answer before work starts. Background: `../research/arca-structure.md`,
-`../research/sources.md`. Visual draft: `../mockup/index.html`.
+`../research/sources.md`. Visual draft: `../../app/index.html`.
 
 ## 1. Goal
 
@@ -197,14 +197,14 @@ mockup has no horizontal page scroll at 375 px.
 | D4 | Florid underlay | incipit (Cashner) first; revisit after reading Kircher's examples in the scan |
 | D5 | Duple pulse: minim (C) vs semibreve (¢) | keep Kircher's distinction in the data; map both to MIDI tempo explicitly |
 | D6 | Languages | cs + en UI, Latin terms fixed, glossary; Latin text input with an optional syllabifier |
-| D7 | Repository | **decided:** public <https://github.com/richardLipka/arca-musarithmica>, MIT; GitHub Pages publishes `docs/mockup` on every push to `main` (`.github/workflows/pages.yml`) |
+| D7 | Repository | **decided:** public <https://github.com/richardLipka/machinae-mirabiles> (created as `arca-musarithmica`, renamed 2026-12-04 when it became a collection of machines), MIT; GitHub Pages publishes `arca-musarithmica/app` on every push to `main` (`.github/workflows/pages.yml`) |
 | D8 | Scan to link from tables | **e-rara (PDM, IIIF)** — the mockup already shows IIIF crops of each column next to the transcription; HAB photographs for the physical arca |
 
 ## 11. Phases
 
 | Phase | Content | Done when |
 |---|---|---|
-| P0 | repo, transcription tool, tones + Pinax I–II transcribed and validated | data passes validation; double-checked against the scan — **tones, ranges and Syntagma I (Pinax I–XI) done in the mockup** (`docs/mockup`, 65 node tests incl. the pinned cylinder and the florid style) |
+| P0 | repo, transcription tool, tones + Pinax I–II transcribed and validated | data passes validation; double-checked against the scan — **tones, ranges and Syntagma I (Pinax I–XI) done in the mockup** (`arca-musarithmica/app`, 65 node tests incl. the pinned cylinder and the florid style) |
 | P1 | core engine for Syntagma I prose, MEI + Verovio, MIDI export, organ playback | golden tests pass; MIDI round trip |
 | P2 | cabinet GUI, manual and automatic modes, trace panel, cs/en | mockup parity; keyboard-only run-through |
 | P3 | remaining Syntagma I rods and metres, errata layer, p. 51 comparison view | all Kircher paradigm texts compose |

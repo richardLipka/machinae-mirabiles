@@ -1,16 +1,30 @@
 [
   {
     "id": "arca",
-    "path": "",
+    "path": "arca-musarithmica/",
     "title": { "cs": "Arca musarithmica", "en": "Arca musarithmica" },
     "maker": "Athanasius Kircher",
-    "year": 1650
+    "place": "Roma",
+    "year": 1650,
+    "kind": { "cs": "hudba", "en": "music" },
+    "summary": {
+      "cs": "Skříň s dřevěnými tyčemi, která skládá čtyřhlasou hudbu na latinský text bez znalosti kontrapunktu: tyč pro metrum, permutace číslic, rytmus a tabulka tónů. Celé Syntagma I a II přepsané z tisku 1650, menzurální i moderní notace, varhany, MIDI a MEI; navíc Kircherův kolíčkový válec.",
+      "en": "A chest of wooden rods that sets a Latin text for four voices without any knowledge of counterpoint: a rod for the metre, a permutation of digits, a rhythm and the tone table. Syntagma I and II transcribed from the 1650 print, mensural and modern notation, organ, MIDI and MEI; plus Kircher's pinned cylinder."
+    },
+    "source": "Musurgia universalis, Roma 1650, vol. II, book VIII"
   },
   {
     "id": "logic-piano",
     "path": "logic-piano/",
     "title": { "cs": "Logické piano", "en": "The Logic Piano" },
     "maker": "W. Stanley Jevons",
-    "year": 1869
+    "place": "Manchester",
+    "year": 1869,
+    "kind": { "cs": "logika", "en": "logic" },
+    "summary": {
+      "cs": "První stroj, který mechanicky vyvozoval logické závěry. Premisy se hrají na 21 klávesách, tyče s kolíky vyřadí kombinace čtyř termínů, které jim odporují, a na čele zůstane, co z premis plyne. Klávesa po klávese podle článku z Phil. Trans. 1870, s řezem mechanismem a Jevonsovými příklady.",
+      "en": "The first machine to draw logical conclusions mechanically. Premises are played on 21 keys, rods and pins strike out the combinations of four terms that contradict them, and the face keeps what follows. Key by key after the 1870 Phil. Trans. paper, with a section of the mechanism and Jevons's examples."
+    },
+    "source": "Phil. Trans. R. Soc. 160 (1870) 497–518"
   }
 ]

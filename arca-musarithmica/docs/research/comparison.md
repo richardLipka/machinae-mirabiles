@@ -96,7 +96,7 @@ Not period additions but the ark's own plate (Iconismus XIV):
 with Leibniz's figure (4) → Schott's Organum switch (2) → dice game (9) as a contrast. Each one is marked
 in the UI as "another period source", not as Kircher's ark.
 
-**The cylinder in the mockup** (`docs/mockup/cylinder.js`, `cylview.js`, `data/cylinder.js`, panel V, marked
+**The cylinder in the mockup** (`arca-musarithmica/app/cylinder.js`, `cylview.js`, `data/cylinder.js`, panel V, marked
 "another period source — not part of the ark"):
 
 * One tactus = one row, eight parts in duple time (Kircher: four printed parts, each halved in the mind); we use

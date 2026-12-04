@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machinae mirabiles</title>
+<meta name="description" content="Period machines for music, logic and calculation, simulated from their sources: Kircher's Arca musarithmica (1650), Jevons's logic piano (1869) and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lang" role="group" aria-label="Jazyk / Language">
+      <button class="btn on" type="button" data-lang="cs" title="Česky">CS</button>
+      <button class="btn" type="button" data-lang="en" title="English">EN</button>
+    </div>
+    <h1>MACHINAE <span>MIRABILES</span></h1>
+    <div class="rule"><span>❦</span></div>
+    <p class="sub" data-cs="Podivuhodné stroje — skládací, logické a počítací stroje minulých staletí, simulované podle svých pramenů"
+       data-en="Wondrous machines — composing, logical and calculating machines of past centuries, simulated from their sources">Podivuhodné stroje</p>
+  </header>
+
+  <main>
+    <p class="intro" data-cs="Každý stroj je samostatná webová simulace postavená přímo z dobového popisu: tabulky, klávesy, tyče a kolíky jsou přepsané z tisku a každý krok odkazuje na stranu pramene. Testy ověřují, že stroj dává tytéž výsledky, jaké otiskl jeho autor."
+       data-en="Each machine is a self-contained web simulation built straight from its period description: tables, keys, rods and pins are transcribed from the print, and every step points to the page of its source. Tests check that the machine gives the results its inventor printed.">Každý stroj je samostatná webová simulace.</p>
+    <ol class="machines" id="machines"></ol>
+    <noscript><p><a href="arca-musarithmica/">Arca musarithmica (1650)</a> · <a href="logic-piano/">The Logic Piano (1869)</a></p></noscript>
+  </main>
+
+  <footer>
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/machinae-mirabiles" rel="noopener">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT; prameny jsou volná díla" data-en="code: MIT licence; the sources are in the public domain">kód: licence MIT</span>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</a>
+  </footer>
+</div>
+</body>
+</html>

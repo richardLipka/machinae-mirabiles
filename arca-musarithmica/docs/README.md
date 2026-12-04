@@ -11,4 +11,4 @@ with MIDI playback and period-style interface. **Status: design phase; working m
 | [research/transcription/](research/transcription/README.md) | our transcription of Pinax I–XI from the 1650 scan, blind re-reads, errata with evidence, generator of the mockup data |
 | [architecture/architecture.md](architecture/architecture.md) | architecture proposal: modules, data format, engine API, GUI concept and visual language, tests, licensing, **open decisions D1–D8**, phases |
 | [glossary.md](glossary.md) | Latin / Czech / English terms |
-| [mockup/index.html](mockup/index.html) | working mockup in ebony-and-ivory style: engine `core.js`, data `data/`, UI `app.js`, tests `npm test` in `mockup/`; published at <https://richardlipka.github.io/arca-musarithmica/> |
+| [../app/index.html](../app/index.html) | working mockup in ebony-and-ivory style: engine `core.js`, data `data/`, UI `app.js`, tests `npm test` in `app/`; published at <https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/> |

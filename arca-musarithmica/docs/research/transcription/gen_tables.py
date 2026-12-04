@@ -1,5 +1,5 @@
-# Build docs/mockup/data/tables.js from our transcriptions of the 1650 print.
-#   python -I docs/research/transcription/gen_tables.py docs/mockup/data/tables.js
+# Build arca-musarithmica/app/data/tables.js from our transcriptions of the 1650 print.
+#   python -I arca-musarithmica/docs/research/transcription/gen_tables.py arca-musarithmica/app/data/tables.js
 # Inputs (this folder): pinakes-I-II.json (Pinax I, II), <P>.json (Pinax IIIa…XI, one file per rod, first
 # reading with its `uncertain` notes), resolutions.json (readings settled on the scan after the blind
 # re-read, recheck_*.json), errata.json (misprints with evidence).

@@ -15,7 +15,7 @@ long.
 | `errata.json` | the errata layer: digit rows (`digits`), rhythm rows (`rhythm`) and corrupt permutations (`corrupt`); every emendation quotes the print it replaces and says why |
 | `check2.py` | self-check of one rod file: `python -I check2.py I.json` |
 | `consonance.py` | ranks the candidates for a digit misprint (one digit too many or too few): every deletion/insertion, by how long the voice then sounds a 2nd, 7th or a 4th above the bass against the others |
-| `gen_florid.py` | builds `docs/mockup/data/florid.js`; refuses an erratum whose `print` does not match the transcription: `python -I gen_florid.py ../../../mockup/data/florid.js` |
+| `gen_florid.py` | builds `arca-musarithmica/app/data/florid.js`; refuses an erratum whose `print` does not match the transcription: `python -I gen_florid.py ../../../mockup/data/florid.js` |
 | `../examples.json` | our reading of Kircher's worked examples in book VIII (pp. 55–128, both Syntagmata): text with marked stresses, tone, mensuration, the printed musarithms and remarks |
 
 Rhythm tokens: `Br Sb Mn Sm Fs Sf` (breve … fusa, semifusa), suffix `D` dotted, `R` rest. Column boxes are

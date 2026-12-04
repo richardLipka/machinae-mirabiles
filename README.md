@@ -38,7 +38,7 @@ Details: [arca-musarithmica/README.md](arca-musarithmica/README.md).
 
 John Clark's Latin verse machine, shown in London in 1845. In about a minute it composes a dactylic hexameter
 to a fixed grammatical pattern. Six drums choose six words, and wooden staves spell them out letter by letter
-in a window across the front. Meanwhile a kaleidoscope forms a figure and a cylinder plays the National
+in six windows across the front. Meanwhile a kaleidoscope forms a figure and a cylinder plays the National
 Anthem.
 
 The simulation contains:
@@ -46,7 +46,7 @@ The simulation contains:
 * The front after the *Illustrated London News* engraving, and the machine's whole one-minute cycle.
 * Drums that can be set by hand, and a stave with its wire showing how a letter is chosen.
 * Scansion, a gloss, and the pattern of the verse after Nuttall (1845).
-* All thirteen verses printed in 1845; the words on the drums come only from them.
+* The 105 words of the surviving machine's drums and all thirteen verses printed in 1845.
 * How many verses the machine can make, and when it starts to repeat itself.
 
 Details: [eureka/README.md](eureka/README.md).

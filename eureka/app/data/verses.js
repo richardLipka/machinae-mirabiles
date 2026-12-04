@@ -37,6 +37,17 @@ export const VERSES = [
   v("n4", ATH922, 4, "Impia sacra focis depromunt fulgura mira."),
 ];
 
+// Clark's own example with his own translation, as quoted by Sharples (2023, §4) from the Clark archive.
+export const CLARK = v("clark", {
+  src: "J. Clark, quoted by P. Sharples 2023, §4",
+  page: "https://arxiv.org/abs/2301.05570",
+}, null, "Martia castra foris prænarrant prœlia multa.", {
+  trans: {
+    cs: "Clarkův překlad: „martial encampments foreshow many oppositions abroad“ (válečné tábory předpovídají mnohé střety v cizině).",
+    en: "Clark’s translation: “martial encampments foreshow many oppositions abroad”.",
+  },
+});
+
 // The scansion printed above the nine verses of 21 June 1845.
 export const PRINTED_SCANSION = "— ⏑ ⏑ | — ⏑ ⏑ | — — | — — | — ⏑ ⏑ | — —";
 

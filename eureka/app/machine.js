@@ -1,43 +1,64 @@
-// One working cycle of the Eureka, after the Illustrated London News, 19 July 1845, p. 37:
-//   conception — the kaleidoscope forms its figure "at the precise time when the line of verse is conceived";
-//   composition — "a cylinder in the interior of the machine performs the National Anthem" while the drums
-//                 turn to their words and the staves drop, letter by letter;
-//   pause      — "a short pause of silence"; the verse stays "a sufficient time for a copy of it to be taken";
+// One working cycle of the Eureka. The order of the mechanism follows the conservator's description of the
+// surviving machine (P. Jealous 1970, summarised by Sharples 2023, §4); what is heard and seen follows the
+// Illustrated London News, 19 July 1845, p. 37:
+//   composition — the resetting board moves down and "the 47 staves independently move slowly down, under
+//                 gravity", each until it rests on its wire, so the letters run through the windows in
+//                 alphabetical order; meanwhile "a cylinder in the interior of the machine performs the
+//                 National Anthem";
+//   pause       — "a short pause of silence"; the verse stays "a sufficient time for a copy of it to be taken";
 //   decomposition — "an audible notice", then "Fly not yet" while "each Letter of the verse is then slowly and
-//                 separately removed into its former alphabetical arrangement"; then the machine stops,
-//                 unless the stop is withdrawn.
-// "About one verse per minute": the durations below (in seconds of the machine) add up to sixty. How the minute
-// is divided between the phases is our reconstruction.
+//                 separately removed into its former alphabetical arrangement": the board rises and picks up
+//                 the staves that fell furthest first;
+//   conception  — "when all the staves are reset and in line, a 'drum kick' occurs": every drum is spun by a
+//                 weight-driven pawl and stopped by a star wheel, so the next verse is fixed; the kaleidoscope
+//                 forms its figure "at the precise time when the line of verse is conceived";
+//   stop        — the machine stops after each cycle unless the stop is withdrawn. The weight lasts five
+//                 cycles; then the machine must be wound with the key.
+// "About one verse per minute": the durations below (in seconds of the machine) add up to sixty. How the
+// minute is divided between the phases is our reconstruction.
 
 import { SLOTS } from "./data/lexicon.js";
-import { staveTargets } from "./verse.js";
+import { ALPHABET, staveTargets } from "./verse.js";
 
-export const PHASES = ["conception", "composition", "pause", "decomposition", "stop"];
-export const DURATION = { conception: 3, composition: 30, pause: 12, decomposition: 15 };
-export const CYCLE = DURATION.conception + DURATION.composition + DURATION.pause + DURATION.decomposition;
+export const PHASES = ["composition", "pause", "decomposition", "conception", "stop"];
+export const DURATION = { composition: 30, pause: 12, decomposition: 15, conception: 3 };
+export const CYCLE = DURATION.composition + DURATION.pause + DURATION.decomposition + DURATION.conception;
+export const CYCLES_PER_WINDING = 5;
 
-// The drums turn one after another at the start of the composition; then the staves fall left to right.
-const DRUM_STEP = 0.6;
+const T1 = DURATION.composition, T2 = T1 + DURATION.pause, T3 = T2 + DURATION.decomposition;
+const MAX = ALPHABET.length;                  // the furthest fall, in letter-spaces (Z)
+const DOWN = [0.5, T1 - 1], UP = [T2 + 0.5, T3 - 0.5];
+const KICK_STEP = 0.35;
 
-// Events of one cycle for the drum positions given: [{t, type, …}] sorted by time t (machine seconds).
-// types: phase {phase}, drum {slot, pos}, drop {i, letter, drop}, verse, bell, lift {i}, end.
-export function cycle(positions) {
+// How far below its rest the resetting board is at time t (letter-spaces). Every stave hangs on the board
+// until its wire stops it: its fall is min(board, drop).
+export function boardAt(t) {
+  const lin = (t0, t1) => Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+  if (t <= T2) return MAX * lin(...DOWN);
+  return MAX * (1 - lin(...UP));
+}
+export const fallAt = (t, drop) => Math.min(drop, boardAt(t));
+
+// Events of one cycle that shows the verse `positions` and then kicks the drums to `next`:
+// [{t, type, …}] sorted by machine time t.
+// types: phase {phase}, land {i, letter, drop}, verse, bell, pick {i}, kick {slot, pos}, end.
+export function cycle(positions, next) {
   const ev = [];
-  const T0 = DURATION.conception, T1 = T0 + DURATION.composition, T2 = T1 + DURATION.pause;
-  ev.push({ t: 0, type: "phase", phase: "conception" });
-  ev.push({ t: T0, type: "phase", phase: "composition" });
-  positions.forEach((pos, slot) => ev.push({ t: T0 + slot * DRUM_STEP, type: "drum", slot, pos }));
-  const staves = staveTargets(positions);
-  const start = T0 + SLOTS.length * DRUM_STEP + 0.5, span = DURATION.composition - (start - T0) - 1;
-  staves.forEach((s, i) => ev.push({ t: start + (i * span) / staves.length, type: "drop", i, letter: s.letter, drop: s.drop }));
-  ev.push({ t: T1, type: "phase", phase: "pause" });
-  ev.push({ t: T1, type: "verse" });
-  ev.push({ t: T2, type: "bell" });
-  ev.push({ t: T2, type: "phase", phase: "decomposition" });
-  const lspan = DURATION.decomposition - 1.5;
-  staves.forEach((s, i) => ev.push({ t: T2 + 1 + (i * lspan) / staves.length, type: "lift", i }));
-  ev.push({ t: CYCLE, type: "phase", phase: "stop" });
-  ev.push({ t: CYCLE, type: "end" });
+  const at = (t, type, x = {}) => ev.push({ t, type, ...x });
+  const time = (d, [t0, t1], up) => t0 + (t1 - t0) * (up ? 1 - d / MAX : d / MAX);
+  at(0, "phase", { phase: "composition" });
+  staveTargets(positions).forEach((s, i) => {
+    at(time(s.drop, DOWN, false), "land", { i, letter: s.letter, drop: s.drop });
+    at(time(s.drop, UP, true), "pick", { i });
+  });
+  at(T1, "phase", { phase: "pause" });
+  at(T1, "verse");
+  at(T2, "bell");
+  at(T2, "phase", { phase: "decomposition" });
+  at(T3, "phase", { phase: "conception" });
+  next.forEach((pos, slot) => at(T3 + 0.2 + slot * KICK_STEP, "kick", { slot, pos }));
+  at(CYCLE, "phase", { phase: "stop" });
+  at(CYCLE, "end");
   return ev.sort((a, b) => a.t - b.t);
 }
 

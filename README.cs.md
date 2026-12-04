@@ -36,15 +36,15 @@ Podrobnosti: [arca-musarithmica/README.cs.md](arca-musarithmica/README.cs.md).
 ### Eureka (Bridgwater 1845)
 
 Stroj Johna Clarka na latinské verše, vystavený roku 1845 v Londýně. Asi za minutu složí daktylský hexametr
-podle pevné gramatické šablony. Šest bubnů vybere šest slov a dřevěné lišty je vyskládají v okně průčelí
-písmeno po písmenu. Mezitím kaleidoskop vytvoří obrazec a válec hraje hymnu.
+podle pevné gramatické šablony. Šest bubnů vybere šest slov a dřevěné lišty je vyskládají v šesti oknech
+průčelí písmeno po písmenu. Mezitím kaleidoskop vytvoří obrazec a válec hraje hymnu.
 
 Simulace obsahuje:
 
 * Průčelí podle rytiny z *Illustrated London News* a celý minutový cyklus stroje.
 * Bubny nastavitelné ručně a lištu s drátem, která ukazuje, jak se volí písmeno.
 * Skandování, glosu a šablonu verše podle Nuttalla (1845).
-* Všech třináct veršů otištěných roku 1845; slova bubnů pocházejí jen z nich.
+* 105 slov z bubnů dochovaného stroje a všech třináct veršů otištěných roku 1845.
 * Výpočet, kolik veršů stroj dokáže a kdy se začne opakovat.
 
 Podrobnosti: [eureka/README.cs.md](eureka/README.cs.md).

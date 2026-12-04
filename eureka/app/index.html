@@ -41,6 +41,10 @@
           <button class="btn primary" type="button" id="compose" data-cs="Sestavit verš" data-en="Compose a verse">Sestavit verš</button>
           <button class="btn ghost" type="button" id="abort" hidden data-cs="Přerušit" data-en="Interrupt">Přerušit</button>
         </div>
+        <div class="weight-row">
+          <div class="weight" id="weight"></div>
+          <button class="btn small ghost" type="button" id="wind" data-cs="Natáhnout klíčem" data-en="Wind with the key">Natáhnout klíčem</button>
+        </div>
         <label class="switch"><input type="checkbox" id="continuous"> <span data-cs="Vytáhnout stop: skládat bez přestání" data-en="Withdraw the stop: compose continually">Vytáhnout stop</span></label>
         <label class="switch"><input type="checkbox" id="sound" checked> <span data-cs="Zvuk (hymna jen při skutečné rychlosti)" data-en="Sound (the anthem only at true speed)">Zvuk</span></label>
         <label class="switch"><input type="checkbox" id="cutaway"> <span data-cs="Sejmout přední desku (vidět lišty)" data-en="Take the front panel off (see the staves)">Sejmout přední desku</span></label>
@@ -67,17 +71,17 @@
     <!-- III. TYMPANA -->
     <section class="card" aria-labelledby="h-drums">
       <h2 id="h-drums"><span class="num">III</span> <span data-cs="Bubny a lišty" data-en="Drums and staves">Bubny a lišty</span></h2>
-      <p class="hint" data-cs="Šest dřevěných bubnů, jeden pro každé místo ve verši. Na bubnu je každé slovo řada drátů různé délky. Západka poháněná závažím bubnem pootočí a hvězdicové kolo ho zastaví u jednoho slova. Šipkami můžete bubny nastavit ručně a pak verš sestavit."
-         data-en="Six wooden drums, one for each place in the verse. On a drum every word is a row of wires of different lengths. A weight-driven pawl kicks the drum round and a star-wheel stops it at one word. Set the drums by hand with the arrows, then compose the verse.">Šest bubnů.</p>
+      <p class="hint" data-cs="Šest dřevěných bubnů, jeden pro každé místo ve verši, s 15 až 20 slovy. Na bubnu je každé slovo řada drátů různé délky. Na konci cyklu, když jsou lišty zpět v řadě, západka poháněná závažím každým bubnem trhne a hvězdicové kolo ho zastaví u jednoho slova. Bubny tedy stojí na příštím verši už předem. Šipkami je můžete nastavit ručně a pak verš sestavit."
+         data-en="Six wooden drums, one for each place in the verse, with 15 to 20 words each. On a drum every word is a row of wires of different lengths. At the end of a cycle, when the staves are back in line, a weight-driven pawl kicks every drum round and a star wheel stops it at one word. So the drums stand on the next verse in advance. Set them by hand with the arrows, then compose the verse.">Šest bubnů.</p>
       <div class="reels" id="reels"></div>
       <div class="stave-box">
         <div id="stave" class="stave-diagram"></div>
         <div class="stave-text">
           <h3 data-cs="Jak lišta najde písmeno" data-en="How a stave finds its letter">Jak lišta najde písmeno</h3>
-          <p data-cs="Za oknem visí 47 svislých lišt (zde 44 — tolik jich stačí na slova z roku 1845). Na každé je abeceda A–Z s Æ a Œ. Lišta padá vlastní vahou, dokud nedosedne na drát slova, které buben nastavil. Délka drátu tak určí, které písmeno se objeví v okně. Kratší slovo nechá zbylé lišty prázdné."
-             data-en="Behind the window hang 47 upright staves (44 here — enough for the words of 1845), each lettered A–Z with Æ and Œ. A stave falls under its own weight until it rests on the wire of the word the drum has set. The length of the wire decides which letter shows in the window. A shorter word leaves the remaining staves blank.">Lišty.</p>
-          <p class="note" data-cs="Že jde o dráty různé délky a padající lišty, popisuje Sharples (2023) podle dochovaného stroje. Přesné rozměry (o kolik lišta padá) jsou naše rekonstrukce."
-             data-en="That there are wires of different lengths and falling staves is Sharples’s account (2023) of the surviving machine. The exact geometry (how far a stave falls) is our reconstruction.">Rekonstrukce.</p>
+          <p data-cs="Za okny visí 47 svislých lišt (zde 44 — tolik jich potřebují nejdelší slova bubnů). Na každé je abeceda A Æ B C … N O Œ P … V X Y Z, bez W. Lišty visí na desce; když deska klesá, klesají s ní všechny naráz, dokud každá nedosedne na drát svého písmene. Čím delší drát, tím kratší pád a tím dřívější písmeno abecedy. Kratší slovo nechá zbylé lišty prázdné."
+             data-en="Behind the windows hang 47 upright staves (44 here — as many as the longest drum words need), each lettered A Æ B C … N O Œ P … V X Y Z, without W. The staves hang on a board; as the board goes down they all sink with it, until each rests on the wire of its letter. The longer the wire, the shorter the fall and the earlier the letter. A shorter word leaves the remaining staves blank.">Lišty.</p>
+          <p class="note" data-cs="Abecedu na lištách, dráty, desku a pořadí pohybů popisuje Sharples (2023) podle dochovaného stroje a popisu konzervátora P. Jealouse (1970). Stejné kroky mezi písmeny a rozložení minuty mezi fáze jsou naše rekonstrukce."
+             data-en="The alphabet on the staves, the wires, the board and the order of the motions are Sharples’s account (2023) of the surviving machine and of the conservator P. Jealous’s description (1970). Equal steps between letters and the split of the minute between the phases are our reconstruction.">Rekonstrukce.</p>
           <p id="stave-now" class="status"></p>
         </div>
       </div>
@@ -99,8 +103,8 @@
   <!-- V. EXEMPLA -->
   <section class="card" aria-labelledby="h-ex">
     <h2 id="h-ex"><span class="num">V</span> <span data-cs="Verše z roku 1845" data-en="The verses of 1845">Verše z roku 1845</span></h2>
-    <p class="hint" data-cs="Třináct veršů, které stroj složil v Londýně a které tisk otiskl. Jsou jediným volným zdrojem jeho slovníku; slova bubnů v této simulaci pocházejí právě z nich. Kliknutím nastavíte bubny a verš složíte znovu."
-       data-en="Thirteen verses the machine made in London and the press printed. They are the only public-domain record of its vocabulary, and the drums of this simulation hold exactly their words. Click one to set the drums and compose it again.">Třináct veršů.</p>
+    <p class="hint" data-cs="Třináct veršů, které stroj složil v Londýně a které tisk otiskl, a na konec Clarkův vlastní příklad s jeho překladem. Kliknutím nastavíte bubny a verš složíte znovu. Dva verše na dochovaných bubnech nastavit nejdou: jejich slova effera a opera na nich nejsou."
+       data-en="Thirteen verses the machine made in London and the press printed, and at the end Clark’s own example with his translation. Click one to set the drums and compose it again. Two verses cannot be set on the surviving drums: their words effera and opera are not on them.">Třináct veršů.</p>
     <ol class="exempla" id="exempla"></ol>
     <figure class="plate-fig">
       <a href="https://archive.org/details/sim_illustrated-london-news_1845-07-19_7_168/page/n4/mode/1up" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/The_eureka_machine_1845.jpg" alt="The Eureka, Illustrated London News 1845" loading="lazy"></a>

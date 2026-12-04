@@ -3,8 +3,9 @@
 
 import { SLOTS, FEET } from "./data/lexicon.js";
 
-// The staves carry the alphabet A–Z with Æ and Œ: 28 letters, below a blank at the top (Sharples 2023 §4).
-export const ALPHABET = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Æ", "Œ"];
+// The staves carry the alphabet as printed by Sharples (2023, §4) from the surviving machine: Æ follows A,
+// Œ follows O, and there is no W. 27 letters, under a blank head.
+export const ALPHABET = ["A", "Æ", ..."BCDEFGHIJKLMNO", "Œ", ..."PQRSTUVXYZ"];
 export const BLANK = "";
 
 // A word as the staves show it: capitals, æ and œ as one letter each.
@@ -37,17 +38,23 @@ export function positionsOf(number) {
   return out;
 }
 
-// The drums of a verse given as words (e.g. one printed in 1845); null if a word is not on its drum.
+// The drums of a verse given as words (e.g. one printed in 1845), accepting the printed variants of a drum
+// word (`alt`); null if a word is not on its drum.
 export function positionsFor(words) {
-  const p = words.map((w, s) => SLOTS[s].words.findIndex(x => x.w === w.toLowerCase()));
+  const p = words.map((w, s) => findWord(s, w));
   return p.some(i => i < 0) ? null : p;
+}
+export function findWord(slot, w) {
+  const v = w.toLowerCase();
+  return SLOTS[slot].words.findIndex(x => x.w === v || x.alt?.includes(v));
 }
 
 // ---------------------------------------------------------------- staves
 // For every stave, left to right: the letter it must show (or blank) and how far it drops to show it.
 // At rest the stave is up and the window shows its blank head; it falls onto the wire of the word, one
-// letter-space per letter of the alphabet (A = 1, B = 2 … Œ = 28). Our reconstruction: the sources say
-// only that wires of different lengths stop the staves.
+// letter-space per letter of the alphabet (A = 1, Æ = 2, B = 3 … Z = 27). Sharples (2023): "The longer the
+// wire, the shorter distance a stave has to fall, so the earlier the letter in the alphabet." The equal steps
+// are our reconstruction.
 export function staveTargets(positions) {
   const out = [];
   positions.forEach((p, s) => {

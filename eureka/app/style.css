@@ -99,8 +99,7 @@ main > * { min-width: 0; }
 .front-svg .tablet { fill: #120e0b; stroke: var(--bronze); stroke-width: 1.5; }
 .front-svg .tablet-rule { fill: none; stroke: rgba(230, 185, 121, .35); stroke-width: 1; }
 .front-svg .tab-line { font-family: var(--f-text); font-style: italic; font-size: 15.5px; fill: #e9c88f; }
-.front-svg .ap-frame { fill: none; stroke: url(#bronze); stroke-width: 4; }
-.front-svg .ap-glass { fill: url(#ivory); opacity: 0; pointer-events: none; }
+.front-svg .ap-frame { fill: none; stroke: url(#bronze); stroke-width: 3.5; }
 .front-svg .slot-rule { stroke: rgba(230, 185, 121, .5); stroke-width: 1; }
 .front-svg .slot-lab { font-family: var(--f-ui); font-size: 11px; fill: var(--bronze-hi); text-anchor: middle; }
 .front-svg .plate { fill: url(#bronze); }
@@ -187,7 +186,8 @@ body.cutaway .front-svg .ap-frame { stroke-width: 5; filter: drop-shadow(0 0 6px
 .stave-svg .st-letter.small { font-family: var(--f-display); font-weight: 600; font-size: 12px; text-anchor: middle; fill: var(--ink); }
 .stave-svg .foot { fill: var(--bronze); }
 .stave-svg .win-band { fill: rgba(176, 121, 60, .16); stroke: var(--bronze); stroke-width: 1; }
-.stave-svg .wire { stroke: var(--bronze-lo); stroke-width: 3; stroke-linecap: round; }
+.stave-svg .wire { fill: none; stroke: var(--bronze-lo); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.stave-svg .drum { fill: #6b4a2b; stroke: var(--bronze-lo); stroke-width: 1; }
 .stave-svg .bronze { fill: var(--bronze); }
 .stave-svg .ann { font-family: var(--f-ui); font-size: 11px; fill: var(--ink); }
 .stave-svg .ann.dim { fill: var(--ink-soft); }
@@ -204,6 +204,11 @@ body.cutaway .front-svg .ap-frame { stroke-width: 5; filter: drop-shadow(0 0 6px
 .formula .m { white-space: nowrap; color: var(--rubric); }
 .formula .m small { color: var(--ink-soft); font-size: 13px; white-space: normal; }
 .formula .w { display: inline-block; font-style: italic; margin: 0 2px; }
+.formula .w.att { text-decoration: underline dotted var(--bronze); text-underline-offset: 4px; }
+.formula .w.noted { border-bottom: 1px dotted var(--ink-soft); cursor: help; }
+.hint .w.att { text-decoration: underline dotted var(--bronze); text-underline-offset: 4px; }
+.hint .w.noted { border-bottom: 1px dotted var(--ink-soft); }
+.formula .cnt { color: var(--ink-soft); font-family: var(--f-ui); font-size: 11.5px; }
 .formula .w.flag { color: var(--rubric); text-decoration: underline dotted; cursor: help; }
 .product { font-family: var(--f-ui); font-size: 14px; margin: 10px 0 4px; }
 .product b { font-size: 16px; }
@@ -237,3 +242,12 @@ footer.fontes .credit a:hover { color: var(--bronze-hi); text-decoration: underl
   .plate-fig { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .stave, .reel ul { transition: none; } }
+
+/* the driving weight and its key */
+.weight-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.weight { display: flex; align-items: center; gap: 8px; font-family: var(--f-ui); font-size: 12.5px; color: var(--ivory-2); }
+.weight .wbar { display: inline-flex; gap: 3px; }
+.weight .wbar i { width: 10px; height: 16px; border: 1px solid var(--bronze); border-radius: 2px; }
+.weight .wbar i.on { background: linear-gradient(180deg, var(--bronze-hi), var(--bronze-lo)); }
+.weight.warn { color: #f0a58f; }
+.exempla li.off .ex { opacity: .55; cursor: not-allowed; text-decoration: line-through; text-decoration-thickness: 1px; }

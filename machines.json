@@ -40,5 +40,19 @@
       "en": "A cabinet that composes a Latin hexameter in a minute. Six drums choose six words, wooden staves spell them out letter by letter, a kaleidoscope “conceives” the verse and a cylinder plays the anthem. After the reports of 1845 and the description of the surviving machine, with all 105 words of its drums, scansion and gloss."
     },
     "source": "The Athenæum, 21 and 28 June 1845; Illustrated London News, 19 July 1845"
+  },
+  {
+    "id": "jacquard",
+    "path": "jacquard/",
+    "title": { "cs": "Stav s děrnými kartami", "en": "The punched-card loom" },
+    "maker": "Bouchon, Falcon, Vaucanson, Jacquard",
+    "place": "Lyon",
+    "year": 1804,
+    "kind": { "cs": "tkaní", "en": "weaving" },
+    "summary": {
+      "cs": "Tkalcovský stav řízený děrnou páskou a kartami od Bouchona (1725) přes Falcona a Vaucansona k Jacquardovi (1804). Řez hlavou stroje, osnova a rostoucí tkanina, patrona s Barlowovými vazbami — a vedle toho stroj jako převodník, stavový automat cyklu a jazyk řetězů karet s validátorem, který pozná, zda z řetězu vznikne látka.",
+      "en": "The loom ruled by a punched band and cards, from Bouchon (1725) through Falcon and Vaucanson to Jacquard (1804). The head in section, the warp and the growing cloth, point paper with Barlow's weaves — and beside them the loom as a transducer, a cycle automaton and a language of card chains, with a validator that tells whether a chain makes cloth."
+    },
+    "source": "Barlow 1878; Posselt 1887; Bell 1895; CNAM 1983"
   }
 ]

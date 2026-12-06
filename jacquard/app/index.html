@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacquard — the loom ruled by a punched card</title>
+<meta name="description" content="The punched-card loom from Bouchon (1725), Falcon (1728) and Vaucanson (1745) to Jacquard (1804): the head in section, the warp, the point paper, and the loom as a transducer, a cycle automaton and a language of card chains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="lang" role="group" aria-label="Jazyk / Language">
+    <button class="chip on" type="button" data-lang="cs">CS</button>
+    <button class="chip" type="button" data-lang="en">EN</button>
+  </div>
+  <p class="over">Bouchon 1725 · Falcon 1728 · Vaucanson 1745 · Jacquard 1804</p>
+  <h1 data-cs="Stav řízený děrnou kartou" data-en="The loom ruled by a punched card">Stav řízený děrnou kartou</h1>
+  <p class="sub" data-cs="Jedna karta = jeden prohoz útku. Karta vybere háčky, háčky zvednou své osnovní nitě, útek proběhne pod nimi — a řádek vzoru je hotov."
+     data-en="One card = one pick of the weft. The card selects hooks, the hooks lift their warp ends, the weft runs beneath them — and a row of the pattern is made.">…</p>
+  <nav class="eras" role="tablist" aria-label="Stroj / Machine"></nav>
+  <p id="era-note" class="era-note"></p>
+  <p id="era-caveat" class="era-caveat"></p>
+</header>
+
+<main>
+  <section class="stage">
+    <figure class="panel">
+      <figcaption><b data-cs="1 · Hlava stroje v řezu" data-en="1 · The head in section">1</b>
+        <span data-cs="nosič vzoru → jehly → háčky → nože zdvihu → šňůry. Najetím na háček se zvýrazní jeho jehla, šňůry i nitě." data-en="pattern carrier → needles → hooks → griffe knives → cords. Hover a hook to light its needle, cords and ends.">…</span></figcaption>
+      <svg id="section" viewBox="0 0 520 470" role="img" aria-label="Řez hlavou stroje / Section of the head"></svg>
+    </figure>
+    <figure class="panel">
+      <figcaption><b data-cs="2 · Osnova shora" data-en="2 · The warp from above">2</b>
+        <span data-cs="zvednuté nitě leží nad člunkem, spuštěné pod ním; přiraz přidá řádek tkaniny" data-en="lifted ends lie over the shuttle, lowered ends under it; the beat-up adds a row of cloth">…</span></figcaption>
+      <svg id="warp" viewBox="0 0 640 470" role="img" aria-label="Osnova shora / The warp from above"></svg>
+    </figure>
+  </section>
+
+  <div class="controls">
+    <button class="btn" id="play" type="button">Tkát</button>
+    <button class="btn ghost" id="step" type="button" data-cs="Fáze ▸" data-en="Phase ▸">Fáze ▸</button>
+    <button class="btn ghost" id="pick" type="button" data-cs="Prohoz ▸▸" data-en="Pick ▸▸">Prohoz ▸▸</button>
+    <button class="btn ghost" id="back" type="button" data-cs="◂ Karta zpět" data-en="◂ Card back" data-cs-title="Dolní západka otočí hranol zpět a tkadlec vypárá poslední prohoz" data-en-title="The lower catch turns the prism back and the weaver unpicks the last pick">◂</button>
+    <button class="btn ghost" id="clear" type="button" data-cs="Odstřihnout tkaninu" data-en="Cut off the cloth">✂</button>
+    <label class="field"><span data-cs="Rychlost" data-en="Speed">Rychlost</span>
+      <select id="speed"><option value="0.4">0.4×</option><option value="1" selected>1×</option><option value="3">3×</option><option value="10">10×</option></select></label>
+    <label class="field"><span data-cs="Šňůrování" data-en="Tie">Šňůrování</span>
+      <select id="tie"><option value="straight" data-cs="opakované (4×)" data-en="repeated (4×)">opakované (4×)</option><option value="point" data-cs="hrotové" data-en="point">hrotové</option></select></label>
+    <p id="status" class="status" aria-live="polite"></p>
+  </div>
+
+  <section class="row3">
+    <div class="panel">
+      <h2 data-cs="3 · Patrona = řetěz karet" data-en="3 · Point paper = the chain of cards">3</h2>
+      <p class="hint" data-cs="Řádek patrony je jedna karta, sloupec jeden háček, červená je díra. Klepnutím díru proděravíte nebo zalepíte." data-en="A row of the point paper is one card, a column one hook, red is a hole. Click to punch or plug a hole.">…</p>
+      <div class="presets"></div>
+      <p id="design-src" class="src"></p>
+      <div class="pscroll"><div id="patrona" class="patrona"></div></div>
+      <div class="rowbtns">
+        <button class="btn small ghost" id="addcard" type="button" data-cs="+ karta za aktuální" data-en="+ card after current">+</button>
+        <button class="btn small ghost" id="delcard" type="button" data-cs="− aktuální karta" data-en="− current card">−</button>
+      </div>
+      <div id="chain" class="chain" aria-label="Řetěz karet / Card chain"></div>
+    </div>
+
+    <div class="panel">
+      <h2 data-cs="4 · Co řídí karta" data-en="4 · What the card controls">4</h2>
+      <div id="explain" class="explain"></div>
+      <h3 data-cs="Stav jako převodník" data-en="The loom as a transducer">…</h3>
+      <svg id="mealy" viewBox="0 0 360 80" role="img" aria-label="Mealy"></svg>
+      <p class="hint" data-cs="Jediný stav: výstup (prošlup) závisí jen na právě čtené kartě. Celá paměť vzoru je na kartách, ne ve stroji."
+         data-en="One state: the output (the shed) depends only on the card being read. All the memory of the pattern is on the cards, none in the machine.">…</p>
+    </div>
+
+    <div class="panel">
+      <h2 data-cs="5 · Abstrakce: cyklus stroje" data-en="5 · Abstraction: the machine's cycle">5</h2>
+      <svg id="cycle" viewBox="0 0 360 300" role="img" aria-label="Stavový automat cyklu / Cycle automaton"></svg>
+      <p id="statevec" class="statevec"></p>
+      <p id="phasedesc" class="hint"></p>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="panel">
+      <h2 data-cs="6 · Platnost řetězu (validátor)" data-en="6 · Is the chain valid? (validator)">6</h2>
+      <p class="hint" data-cs="Stav utká cokoli, co do něj pasuje. Zda z řetězu vznikne látka, musí ověřit návrhář, než dá karty vysekat: žádná nit nesmí ležet volně přes víc než k nití a látka nesmí jít rozebrat na vrstvy."
+         data-en="The loom weaves anything that fits it. Whether a chain makes cloth is for the designer to check before the cards are cut: no thread may float over more than k threads, and the cloth must not come apart in layers.">…</p>
+      <label class="field"><span data-cs="Nejdelší flotáž k =" data-en="Longest float k =">k =</span>
+        <input id="k" type="range" min="1" max="8" value="7"><output id="kout">7</output></label>
+      <div class="pscroll"><div id="floats" class="floats"></div></div>
+      <ul id="verdict" class="verdict"></ul>
+    </div>
+    <div class="panel grammar">
+      <h2 data-cs="7 · Řetěz jako slovo formálního jazyka" data-en="7 · The chain as a word of a formal language">7</h2>
+      <pre id="word" class="word"></pre>
+      <pre class="ebnf">Chain  → Card⁺
+Card   → Peg Lace Body Lace Peg
+Body   → Col^c          <span data-cs="(400 háčků: c = 51; zde c = 1)" data-en="(400 hooks: c = 51; here c = 1)">…</span>
+Col    → Cell⁸
+Cell   → ● | ○</pre>
+      <table class="classes"><tbody id="classes"></tbody></table>
+    </div>
+  </section>
+
+  <section class="panel scale">
+    <h2 data-cs="8 · Skutečná karta" data-en="8 · A real card">8</h2>
+    <div class="pscroll"><svg id="card400" viewBox="0 0 650 112" role="img" aria-label="Karta 400 / 400-hook card"></svg></div>
+    <p id="card400-text" class="hint"></p>
+  </section>
+
+  <section class="panel theory">
+    <h2 data-cs="Je to konečný automat?" data-en="Is it a finite automaton?">…</h2>
+    <div data-lang-block="cs">
+      <p><b>Ano, ale triviálně — a nesprávného druhu.</b> Výběr nití nemá paměť: prošlup prohozu <i>t</i> závisí jen na kartě <i>t</i>. Stav je tedy převodník s jediným stavem (Mealyho stroj c ↦ c∘τ), ne akceptor: nemá přijímací stavy a utká každou kartu, která do něj pasuje, i úplně prázdnou.</p>
+      <p>Konečnou paměť má jen mechanismus: fázi cyklu a stranu člunku. S nasazeným řetězem <i>m</i> karet přibude poloha řetězu a stroj běží jako samostatný automat s jediným vstupem (šlápnutí), jehož běh je periodický s periodou 6·nsn(<i>m</i>, 2). Couvání hranolem dělá z hlavy obousměrnou čtecí hlavu, ale obousměrný automat jen pro čtení nepozná víc než jednosměrný (Rabin–Scott, Shepherdson 1959).</p>
+      <p>Rozhodující je, co chybí: <b>žádná karta neurčí, která karta přijde dál</b>. Řídicí graf „programu“ je jediný cyklus. Lovelace (1843, pozn. C) navrhla couvat řetěz „podle libosti“ — to by byly smyčky; podmíněný skok podle výsledku má až Babbageův analytický stroj. Celá paměť vzoru je na kartách, nikoli ve stroji: výpočet „není ve stroji, ale v tkanině“ (McLean 2020).</p>
+    </div>
+    <div data-lang-block="en">
+      <p><b>Yes, but trivially — and of the wrong kind.</b> Selection has no memory: the shed of pick <i>t</i> depends on card <i>t</i> alone. So the loom is a transducer with a single state (the Mealy machine c ↦ c∘τ), not an acceptor: it has no accepting states and weaves every card that fits it, even a blank one.</p>
+      <p>Only the mechanism has finite memory: the phase of the cycle and the side of the shuttle. With a chain of <i>m</i> cards mounted, the chain position joins the state and the loom runs as an autonomous automaton with one input (the treadle stroke), whose run is periodic with period 6·lcm(<i>m</i>, 2). Backing the prism makes the head a two-way reading head, but a two-way read-only automaton recognises nothing more than a one-way one (Rabin–Scott, Shepherdson 1959).</p>
+      <p>What decides it is what is missing: <b>no card decides which card comes next</b>. The control graph of the “program” is a single cycle. Lovelace (1843, Note C) proposed backing the chain “at pleasure” — that would give loops; a jump conditional on a result comes only with Babbage's Analytical Engine. All the memory of the pattern is on the cards, none in the machine: “the computation is not in the machine, but in the weave” (McLean 2020).</p>
+    </div>
+  </section>
+
+  <section class="panel period">
+    <h2 data-cs="Obrazy z doby" data-en="Period images">…</h2>
+    <div class="imgs">
+      <figure><a id="img-falcon-a" target="_blank" rel="noopener"><img id="img-falcon" alt="Falcon loom, Bell 1895, Fig. 12"></a>
+        <figcaption data-cs="Falconův stav podle Marinova modelu: T. F. Bell, Jacquard Weaving and Designing, 1895, obr. 12 (volné dílo, Wikimedia Commons)." data-en="Falcon's loom after Marin's model: T. F. Bell, Jacquard Weaving and Designing, 1895, Fig. 12 (public domain, Wikimedia Commons).">…</figcaption></figure>
+      <figure><a id="img-portrait-a" target="_blank" rel="noopener"><img id="img-portrait" alt="A la mémoire de J. M. Jacquard, woven 1839"></a>
+        <figcaption data-cs="„A la mémoire de J. M. Jacquard“, portrét tkaný na jacquardském stavu, Lyon 1839 (volné dílo, Wikimedia Commons). Babbage měl jeden ve svém salonu." data-en="“A la mémoire de J. M. Jacquard”, a portrait woven on a Jacquard loom, Lyon 1839 (public domain, Wikimedia Commons). Babbage had one in his drawing room.">…</figcaption></figure>
+    </div>
+    <p class="hint" data-cs="Fotografie dochovaných strojů a modelů jsou jen odkazované:" data-en="Photographs of the surviving machines and models are only linked:">…</p>
+    <ul class="links">
+      <li><a href="https://www.arts-et-metiers.net/musee/metier-tisser-les-etoffes-faconnees-de-vaucanson-destine-remplacer-lancien-metier-la-tire" target="_blank" rel="noopener" data-cs="Vaucansonův stav, Musée des arts et métiers (inv. 00017-0001)" data-en="Vaucanson's loom, Musée des arts et métiers (inv. 00017-0001)">…</a></li>
+      <li><a href="https://collection.sciencemuseumgroup.org.uk/objects/co44927" target="_blank" rel="noopener" data-cs="Model Falconova stavu, Science Museum London (1963-379)" data-en="Model of Falcon's loom, Science Museum London (1963-379)">…</a></li>
+      <li><a href="https://collection.sciencemuseumgroup.org.uk/objects/co44916" target="_blank" rel="noopener" data-cs="Model Vaucansonova stavu, Science Museum London (1935-14)" data-en="Model of Vaucanson's loom, Science Museum London (1935-14)">…</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="fontes">
+  <h2 data-cs="Prameny" data-en="Sources">Prameny</h2>
+  <ul id="fontes"></ul>
+  <p class="credit">
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/machinae-mirabiles/tree/main/jacquard" rel="noopener">GitHub</a>
+    <span id="machines"></span>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT" data-en="code: MIT licence">kód: licence MIT</span>
+    <span aria-hidden="true">·</span>
+    <a class="kiv" href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs-title="Katedra informatiky a výpočetní techniky, Fakulta aplikovaných věd, Západočeská univerzita v Plzni" data-en-title="Department of Computer Science and Engineering, Faculty of Applied Sciences, University of West Bohemia"><span data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</span></a>
+  </p>
+</footer>
+</div>
+</body>
+</html>

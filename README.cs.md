@@ -2,7 +2,7 @@
 
 *[English](README.md)*
 
-Podivuhodné stroje jsou skládací, logické a počítací stroje minulých staletí. Zde jsou znovu postavené jako
+Podivuhodné stroje jsou skládací, logické, počítací a tkací stroje minulých staletí. Zde jsou znovu postavené jako
 webové simulace přímo podle dobových popisů. Tabulky, klávesy, tyče a kolíky jsou přepsané z tisku a každý
 krok odkazuje na stranu pramene. Testy ověřují, že stroj dává tytéž výsledky, jaké otiskl jeho vynálezce.
 Každý stroj ukazuje, co počítá, i to, jak to dělají jeho pohyblivé části.
@@ -14,6 +14,7 @@ Každý stroj ukazuje, co počítá, i to, jak to dělají jeho pohyblivé čás
 | Rok | Stroj | Autor | Druh | Složka |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Řím | hudba | [arca-musarithmica/](arca-musarithmica/README.cs.md) |
+| 1804 | [Stav s děrnými kartami](https://richardlipka.github.io/machinae-mirabiles/jacquard/) | Bouchon, Falcon, Vaucanson, Jacquard, Lyon | tkaní | [jacquard/](jacquard/README.cs.md) |
 | 1845 | [Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poezie | [eureka/](eureka/README.cs.md) |
 | 1869 | [Logické piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logika | [logic-piano/](logic-piano/README.cs.md) |
 
@@ -32,6 +33,25 @@ Simulace obsahuje:
 * Kircherův kolíčkový válec z knihy IX.
 
 Podrobnosti: [arca-musarithmica/README.cs.md](arca-musarithmica/README.cs.md).
+
+### Stav s děrnými kartami (Lyon 1725–1804)
+
+Tkalcovský stav, jehož vzor řídí děrovaný nosič, ve čtyřech krocích: Bouchonova papírová páska (1725),
+Falconův řetěz karet (1728), Vaucansonův válec (1745) a Jacquardova hlava (1804). Každá karta je jeden
+prohoz útku: její díry vyberou háčky, háčky zvednou své osnovní nitě a člunek utká jeden řádek vzoru.
+
+Simulace obsahuje:
+
+* Hlavu stroje v řezu a osnovu shora v šesti fázích cyklu pro každé ze čtyř období (kdo zvedá, zda dírou,
+  nebo plným místem, a zda nosič končí).
+* Upravitelnou patronu, která je zároveň řetězem karet, s Barlowovými vazbami z roku 1878 a opakovaným nebo
+  hrotovým šňůrováním.
+* Abstrakci vedle mechanismu: stav jako Mealyho převodník s jediným stavem, jeho cyklus jako kruh stavů a
+  řetěz jako slovo formálního jazyka.
+* Validátor flotáží a látky, která se rozpadá na vrstvy (Claphamovo kritérium).
+* Skutečnou kartu se 400 háčky a vysvětlení, proč stav není konečný automat, který by o něčem rozhodoval.
+
+Podrobnosti: [jacquard/README.cs.md](jacquard/README.cs.md).
 
 ### Eureka (Bridgwater 1845)
 

@@ -2,7 +2,7 @@
 
 *[Česky](README.cs.md)*
 
-Wondrous machines: composing, logical and calculating machines of past centuries, rebuilt as web
+Wondrous machines: composing, logical, calculating and weaving machines of past centuries, rebuilt as web
 simulations straight from their period descriptions. Tables, keys, rods and pins are transcribed from the
 print, every step points to the page of its source, and tests check that each machine gives the results its
 inventor printed. Each machine shows both what it computes and how its moving parts do it.
@@ -14,6 +14,7 @@ inventor printed. Each machine shows both what it computes and how its moving pa
 | Year | Machine | Maker | Kind | Folder |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Rome | music | [arca-musarithmica/](arca-musarithmica/README.md) |
+| 1804 | [The punched-card loom](https://richardlipka.github.io/machinae-mirabiles/jacquard/) | Bouchon, Falcon, Vaucanson, Jacquard, Lyon | weaving | [jacquard/](jacquard/README.md) |
 | 1845 | [The Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poetry | [eureka/](eureka/README.md) |
 | 1869 | [The Logic Piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logic | [logic-piano/](logic-piano/README.md) |
 
@@ -33,6 +34,24 @@ The simulation contains:
 * Kircher's pinned cylinder from book IX.
 
 Details: [arca-musarithmica/README.md](arca-musarithmica/README.md).
+
+### The punched-card loom (Lyon 1725–1804)
+
+The loom whose pattern is ruled by a punched medium, in four steps: Bouchon's paper band (1725), Falcon's
+chain of cards (1728), Vaucanson's cylinder (1745) and Jacquard's head (1804). Each card is one pick of the
+weft: its holes select hooks, the hooks lift their warp ends, and the shuttle weaves one row of the pattern.
+
+The simulation contains:
+
+* The head in section and the warp from above, running through the six phases of the cycle, for each of the
+  four eras (who lifts, by the hole or the solid place, and whether the medium ends).
+* Editable point paper that is the chain of cards, with Barlow's weaves of 1878 and a repeated or point tie.
+* The abstraction beside the mechanism: the loom as a one-state Mealy transducer, its cycle as a ring of
+  states, and the chain as a word of a formal language.
+* A validator for floats and for cloth that falls apart (Clapham's criterion).
+* A real card of 400 hooks, and why the loom is not a finite automaton that decides anything.
+
+Details: [jacquard/README.md](jacquard/README.md).
 
 ### The Eureka (Bridgwater 1845)
 

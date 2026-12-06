@@ -192,6 +192,48 @@ export function drawCycle(svg, { era, L, s }) {
   }
 }
 
+// ---------------------------------------------------------------- 3 · the cloth: the design and what was woven
+// rows: [{ bits (one per end), t (card index), cur (the card being read), edge (a repeat starts here), label }]
+// marks: errorCells() of the chain, keyed by card and end, or null. A float is drawn as the loose thread it is:
+// a line down the end (warp) or along the pick (weft). A layer that lifts off is tinted.
+const CS = 10, GUT = 22;
+export function drawCloth(svg, { rows, tie, hl, marks, onHook, onCell, empty, minRows = 16 }) {
+  svg.innerHTML = "";
+  const W = tie.length, R = Math.max(rows.length, minRows);
+  svg.setAttribute("viewBox", `0 0 ${GUT + W * CS + 2} ${8 + R * CS + 2}`);
+  const X = e => GUT + e * CS, Y = r => 8 + r * CS;
+  if (!rows.length) {
+    el("rect", { x: GUT, y: 8, width: W * CS, height: R * CS, class: "emptycloth" }, svg);
+    text(svg, GUT + W * CS / 2, 8 + R * CS / 2, empty, "lbl", "middle");
+    return;
+  }
+  if (rows.length < R) el("rect", { x: GUT, y: Y(rows.length), width: W * CS, height: (R - rows.length) * CS, class: "emptycloth" }, svg);
+  rows.forEach((row, r) => {
+    const g = el("g", {}, svg);
+    for (let e = 0; e < W; e++) {
+      const cell = el("rect", { x: X(e), y: Y(r), width: CS, height: CS, class: `${row.bits[e] ? "cw" : "cf"}${hl === tie[e] ? " lit" : ""}`, "data-h": tie[e] }, g);
+      if (onCell) { cell.dataset.t = row.t; cell.dataset.e = e; }
+    }
+    // a layer of picks and ends: their crossings; a layer of ends (or picks) alone: the whole thread
+    const ly = marks?.layer, inPick = ly && (ly.picks.size ? ly.picks.has(row.t) : true);
+    if (inPick) for (let e = 0; e < W; e++) if (ly.ends.size ? ly.ends.has(e) : true)
+      el("rect", { x: X(e), y: Y(r), width: CS, height: CS, class: "layer" }, g);
+    if (row.edge && r > 0) el("line", { x1: GUT - 4, x2: X(W), y1: Y(r), y2: Y(r), class: "repeat" }, svg);
+    text(svg, GUT - 3, Y(r) + 8, row.label, row.cur ? "tiny b" : "tiny", "end");
+    if (row.cur) el("rect", { x: GUT, y: Y(r), width: W * CS, height: CS, class: "currow" }, svg);
+  });
+  if (marks) rows.forEach((row, r) => {
+    for (let e = 0; e < W; e++) {
+      const key = `${row.t}:${e}`, cx = X(e) + CS / 2, cy = Y(r) + CS / 2;
+      if (marks.warp.has(key)) el("line", { x1: cx, x2: cx, y1: Y(r), y2: Y(r) + CS, class: "float" }, svg);
+      if (marks.weft.has(key)) el("line", { x1: X(e), x2: X(e) + CS, y1: cy, y2: cy, class: "float" }, svg);
+    }
+  });
+  if (marks?.layer) for (let e = 0; e < W; e++) if (marks.layer.ends.has(e)) el("rect", { x: X(e) + 1, y: 1, width: CS - 2, height: 4, class: "layermark" }, svg);
+  hookable(svg, onHook);
+  if (onCell) svg.querySelectorAll("rect[data-t]").forEach(n => { n.onclick = () => onCell(+n.dataset.t, +n.dataset.e); });
+}
+
 // ---------------------------------------------------------------- the 400-hook card, to scale
 export function drawCard400(svg, { k }) {
   svg.innerHTML = "";

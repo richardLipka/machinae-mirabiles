@@ -45,12 +45,11 @@ Posselt Fig. I and Bell Fig. 16, reduced to one card column. Nothing is hidden b
 |---|---|---|---|
 | 1 | **The head in section** | Medium on the left (band / card on a plate / cylinder / prism). Eight needles with springs, eight hooks, the griffe (or Bouchon's and Falcon's comb, pulled **down**), the bottom board, the neck cords and the comber board. Needles facing a solid place are pushed and carry their hooks with them | app |
 | 2 | **The warp from above** | The 32 ends in plan, the harness fanning from 8 hooks, the mails, the shuttle and the batten, and the cloth growing at the fell. A lifted end is drawn *over* the shuttle and weft, a lowered one *under* them: exactly what the cloth shows | app |
-| 3 | **Point paper = chain** | The design grid (rows = cards, columns = hooks), editable, with presets. Below it the cards with their holes and peg holes, the current card framed, and ↺ or ⊣ for an endless or finite medium | app |
-| 4 | **What the card controls** | Card → hooks → ends → row of cloth, in words and numbers. The transducer as a one-state Mealy machine `c / c∘τ` (Bouchon and Falcon: `c / ¬c∘τ`) | app |
+| 3 | **Designing the pattern** | Presets with their source. A card editor (◂ ▸, holes to punch or plug, blank / copy / invert / plug all / remove) with its own cursor, so a card can be edited ahead of the loom. The point paper (rows = cards, columns = hooks) and the chain with ↺ or ⊣. The cloth as designed, the chain repeated as the loom weaves it (clickable), beside the cloth as woven. Errors are drawn on the cloth: a float longer than k as a blue line along the loose thread, a layer that lifts off tinted green; the verdict list below, the bound k above. Clicking a verdict moves the loom to its card | app |
+| 4 | **What the card controls** | Card → hooks → ends → row of cloth, in words and numbers. Selection as a function of the card `c / c∘τ` (Bouchon and Falcon: `c / ¬c∘τ`), drawn as a one-state Mealy machine | app |
 | 5 | **The cycle automaton** | Six phases on a ring (read → lift → pick → lower → beat-up → next card). Each phase is labelled with who does it in the chosen era (assistant / machine / weaver). Also the state vector (phase, card mod m, shuttle side) and the period | app |
-| 6 | **Validator** | Per-hook run automata as bars along the chain, the bound k on floats, and the verdict list (weft float, warp float, falls apart). Clicking a verdict jumps to its card or hook | app |
-| 7 | **The chain as a word** | `(c₁ … c_m)^ω` or `c₁ … c_m ⊣`, the grammar of the medium, and the class of each language | app |
-| 8 | **A real card** of 400 hooks (8 × 50 + peg holes), the first column being the current card; Bell's Fig. 12 and the woven portrait of 1839 as public-domain images, museum photographs linked | Scale and real layout | app |
+| 6 | **The chain as a word** | `(c₁ … c_m)^ω` or `c₁ … c_m ⊣`, the grammar of the medium, and the class of each language. Beside it **Memory and the states of the machine**: three layers (selection without memory, the cycle automaton, the chain as the memory of the pattern), the state (phase, card, shuttle side), and capacity growing with the medium | app |
+| 7 | **A real card** of 400 hooks (8 × 50 + peg holes), the first column being the current card; Bell's Fig. 12 and the woven portrait of 1839 as public-domain images, museum photographs linked | Scale and real layout | app |
 | — | The drawloom (simple, lashes, drawboy) for comparison | What Bouchon replaced | not done |
 
 ### Controls
@@ -176,7 +175,7 @@ All three are regular, so the language of valid chains, Σ_ok⁺ ∩ SL_{k+1} �
   * a vertical mirror is cut into the cards;
   * a chain of fixed length is a finite object anyway.
 
-### 3.5 Tested claims (`app/tests/`, 23 tests)
+### 3.5 Tested claims (`app/tests/`, 24 tests)
 
 * A hole lifts exactly the ends tied to its hook. The point tie mirrors the design.
 * The cloth is the point paper read through the tie.
@@ -189,6 +188,8 @@ All three are regular, so the language of valid chains, Σ_ok⁺ ∩ SL_{k+1} �
 * The loom's own state is periodic with period 6 · lcm(m, 2).
 * Whether the endless cloth holds together is unchanged by shuffling or repeating cards.
 * Polarity changes no verdict.
+* `errorCells` puts each error on the cells it covers: a warp float down its end through every card, a weft
+  float along its pick wrapping round the width, a loose layer as its picks and ends.
 * Barlow's weaves have his proportions: the twill lifts 2 of 8 hooks, the satin 1 of 8 with step 3 and each
   hook once per repeat, the satinet 2 of 8.
 * The machine (`machine.test.js`): the six phases in order; the shed is open from the lift to the beat-up;
@@ -211,6 +212,12 @@ All three are regular, so the language of valid chains, Σ_ok⁺ ∩ SL_{k+1} �
   * Vaucanson: everything is driven by cams from one crank.
   * Jacquard: the weaver's treadle drives the head; the weaver picks and beats.
 * **The Marin caveat** is shown on the Bouchon and Falcon tabs.
+* **How the machine is explained as an automaton.** The page does not argue about which kind of automaton
+  the loom is not. It says which abstraction fits: selection without memory, a small cycle automaton, and
+  the chain as the memory of the pattern, read like a program with the chain position as its counter. The
+  formal classification (§3.2) stays in this document.
+* **The editor has its own cursor.** Editing a card does not move the loom, so the cloth as designed and
+  the cloth as woven can differ, and the user sees an edit reach the cloth when the loom gets to the card.
 * **Validation is the designer's, not the machine's.** The panel says so. The loom would weave the faulty
   chains too.
 * **Style.** A Lyon silk workshop: walnut, buff pasteboard cards, point paper with green rules, a crimson

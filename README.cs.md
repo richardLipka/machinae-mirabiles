@@ -44,12 +44,12 @@ Simulace obsahuje:
 
 * Hlavu stroje v řezu a osnovu shora v šesti fázích cyklu pro každé ze čtyř období (kdo zvedá, zda dírou,
   nebo plným místem, a zda nosič končí).
-* Upravitelnou patronu, která je zároveň řetězem karet, s Barlowovými vazbami z roku 1878 a opakovaným nebo
-  hrotovým šňůrováním.
-* Abstrakci vedle mechanismu: stav jako Mealyho převodník s jediným stavem, jeho cyklus jako kruh stavů a
-  řetěz jako slovo formálního jazyka.
-* Validátor flotáží a látky, která se rozpadá na vrstvy (Claphamovo kritérium).
-* Skutečnou kartu se 400 háčky a vysvětlení, proč stav není konečný automat, který by o něčem rozhodoval.
+* Editor karet a patronu s Barlowovými vazbami z roku 1878 a opakovaným nebo hrotovým šňůrováním. Náhled
+  látky, kterou řetěz utká, vyznačí volné flotáže a vrstvy, které se rozpadají (Claphamovo kritérium), a
+  vedle něj roste skutečně utkaná látka.
+* Abstrakci vedle mechanismu: výběr nití jako funkci karty, cyklus jako kruh stavů a řetěz jako slovo
+  formálního jazyka.
+* Skutečnou kartu se 400 háčky a vysvětlení, jak se paměť a stavy dělí mezi stroj a řetěz karet.
 
 Podrobnosti: [jacquard/README.cs.md](jacquard/README.cs.md).
 

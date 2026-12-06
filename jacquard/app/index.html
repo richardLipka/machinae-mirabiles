@@ -55,27 +55,61 @@
     <p id="status" class="status" aria-live="polite"></p>
   </div>
 
-  <section class="row3">
-    <div class="panel">
-      <h2 data-cs="3 · Patrona = řetěz karet" data-en="3 · Point paper = the chain of cards">3</h2>
-      <p class="hint" data-cs="Řádek patrony je jedna karta, sloupec jeden háček, červená je díra. Klepnutím díru proděravíte nebo zalepíte." data-en="A row of the point paper is one card, a column one hook, red is a hole. Click to punch or plug a hole.">…</p>
-      <div class="presets"></div>
-      <p id="design-src" class="src"></p>
-      <div class="pscroll"><div id="patrona" class="patrona"></div></div>
-      <div class="rowbtns">
-        <button class="btn small ghost" id="addcard" type="button" data-cs="+ karta za aktuální" data-en="+ card after current">+</button>
-        <button class="btn small ghost" id="delcard" type="button" data-cs="− aktuální karta" data-en="− current card">−</button>
+  <section class="panel design">
+    <h2 data-cs="3 · Návrh vzoru: karta, patrona a tkanina" data-en="3 · Designing the pattern: card, point paper and cloth">3</h2>
+    <p class="hint" data-cs="Upravte kartu, nebo klepněte přímo do patrony či do náhledu tkaniny, a sledujte, jak se vzor změní. Náhled ukazuje, co řetěz utká, a vyznačí, kde by látka nedržela. Vedle roste to, co stav opravdu utkal: změna karty se v něm projeví, až na ni stav dojde."
+       data-en="Edit a card, or click straight into the point paper or the cloth preview, and watch the pattern change. The preview shows what the chain will weave and marks where the cloth would not hold. Beside it grows what the loom has actually woven: a changed card shows there once the loom reaches it.">…</p>
+    <div class="presets"></div>
+    <p id="design-src" class="src"></p>
+    <div class="designgrid">
+      <div class="editor">
+        <h3 data-cs="Karta" data-en="The card">…</h3>
+        <div class="cardnav">
+          <button class="btn small ghost" id="prevcard" type="button" data-cs-title="Předchozí karta" data-en-title="Previous card">◂</button>
+          <span id="cardno"></span>
+          <button class="btn small ghost" id="nextcard" type="button" data-cs-title="Další karta" data-en-title="Next card">▸</button>
+        </div>
+        <div id="bigcard" class="bigcard"></div>
+        <p id="holemeans" class="hint"></p>
+        <div class="rowbtns">
+          <button class="btn small ghost" id="addcard" type="button" data-cs="+ prázdná" data-en="+ blank" data-cs-title="Vložit prázdnou kartu za tuto" data-en-title="Insert a blank card after this one">+</button>
+          <button class="btn small ghost" id="dupcard" type="button" data-cs="⧉ kopie" data-en="⧉ copy" data-cs-title="Vložit kopii této karty za ni" data-en-title="Insert a copy of this card after it">⧉</button>
+          <button class="btn small ghost" id="invcard" type="button" data-cs="◐ obrátit" data-en="◐ invert" data-cs-title="Zalepit díry a proděravět plná místa" data-en-title="Plug the holes and punch the solid places">◐</button>
+          <button class="btn small ghost" id="clrcard" type="button" data-cs="○ zalepit vše" data-en="○ plug all" data-cs-title="Zalepit všechny díry této karty" data-en-title="Plug every hole of this card">○</button>
+          <button class="btn small ghost" id="delcard" type="button" data-cs="− odebrat" data-en="− remove" data-cs-title="Odebrat tuto kartu z řetězu" data-en-title="Take this card out of the chain">−</button>
+        </div>
+        <h3 data-cs="Patrona = řetěz karet" data-en="Point paper = the chain of cards">…</h3>
+        <p class="hint" data-cs="Řádek je karta, sloupec háček, červená je díra. Klepnutím na číslo řádku kartu vyberete." data-en="A row is a card, a column a hook, red is a hole. Click a row number to pick that card.">…</p>
+        <div class="pscroll"><div id="patrona" class="patrona"></div></div>
+        <div id="chain" class="chain" aria-label="Řetěz karet / Card chain"></div>
       </div>
-      <div id="chain" class="chain" aria-label="Řetěz karet / Card chain"></div>
+      <div class="clothcol">
+        <label class="field"><span data-cs="Nejdelší dovolená flotáž k =" data-en="Longest float allowed k =">k =</span>
+          <input id="k" type="range" min="1" max="8" value="7"><output id="kout">7</output></label>
+        <div class="cloths">
+          <figure><figcaption id="plan-cap"></figcaption><svg id="plan" role="img" aria-label="Návrh tkaniny / The cloth as designed"></svg></figure>
+          <figure><figcaption id="woven-cap"></figcaption><svg id="woven" role="img" aria-label="Utkaná tkanina / The cloth as woven"></svg></figure>
+        </div>
+        <p class="legend"><i class="sw cw"></i><span data-cs="osnova nahoře" data-en="warp on top">…</span>
+          <i class="sw cf"></i><span data-cs="útek nahoře" data-en="weft on top">…</span>
+          <i class="sw fl"></i><span data-cs="flotáž delší než k (volně ležící nit)" data-en="float longer than k (a loose thread)">…</span>
+          <i class="sw ly"></i><span data-cs="vrstva, která se odloupne" data-en="a layer that lifts off">…</span></p>
+        <h3 data-cs="Rozbor řetězu" data-en="Checking the chain">…</h3>
+        <ul id="verdict" class="verdict"></ul>
+        <p class="hint" data-cs="Stav utká cokoli, co do něj pasuje. Zda vznikne látka, ověřuje návrhář, než dá karty vysekat: útek ani osnovní nit nesmí ležet volně přes víc než k nití a látka se nesmí dát rozebrat na vrstvy (Claphamovo kritérium). Klepnutím na nález se stav přesune na jeho kartu."
+           data-en="The loom weaves anything that fits it. Whether it makes cloth is for the designer to check before the cards are cut: neither weft nor warp may lie loose over more than k threads, and the cloth must not come apart in layers (Clapham's criterion). Click a finding to move the loom to its card.">…</p>
+      </div>
     </div>
+  </section>
 
+  <section class="row2">
     <div class="panel">
       <h2 data-cs="4 · Co řídí karta" data-en="4 · What the card controls">4</h2>
       <div id="explain" class="explain"></div>
-      <h3 data-cs="Stav jako převodník" data-en="The loom as a transducer">…</h3>
-      <svg id="mealy" viewBox="0 0 360 80" role="img" aria-label="Mealy"></svg>
-      <p class="hint" data-cs="Jediný stav: výstup (prošlup) závisí jen na právě čtené kartě. Celá paměť vzoru je na kartách, ne ve stroji."
-         data-en="One state: the output (the shed) depends only on the card being read. All the memory of the pattern is on the cards, none in the machine.">…</p>
+      <h3 data-cs="Výběr nití jako funkce karty" data-en="Selecting the ends: a function of the card">…</h3>
+      <svg id="mealy" viewBox="0 0 360 80" role="img" aria-label="Karta → prošlup / Card → shed"></svg>
+      <p class="hint" data-cs="Výběr nepotřebuje paměť: prošlup závisí jen na právě čtené kartě (u Bouchona a Falcona na jejím negativu). Vzor si pamatuje řetěz karet, stroj jen to, kde v něm právě je."
+         data-en="Selection needs no memory: the shed depends only on the card being read (for Bouchon and Falcon, on its negative). The chain of cards remembers the pattern; the machine only where in the chain it is.">…</p>
     </div>
 
     <div class="panel">
@@ -87,17 +121,8 @@
   </section>
 
   <section class="row2">
-    <div class="panel">
-      <h2 data-cs="6 · Platnost řetězu (validátor)" data-en="6 · Is the chain valid? (validator)">6</h2>
-      <p class="hint" data-cs="Stav utká cokoli, co do něj pasuje. Zda z řetězu vznikne látka, musí ověřit návrhář, než dá karty vysekat: žádná nit nesmí ležet volně přes víc než k nití a látka nesmí jít rozebrat na vrstvy."
-         data-en="The loom weaves anything that fits it. Whether a chain makes cloth is for the designer to check before the cards are cut: no thread may float over more than k threads, and the cloth must not come apart in layers.">…</p>
-      <label class="field"><span data-cs="Nejdelší flotáž k =" data-en="Longest float k =">k =</span>
-        <input id="k" type="range" min="1" max="8" value="7"><output id="kout">7</output></label>
-      <div class="pscroll"><div id="floats" class="floats"></div></div>
-      <ul id="verdict" class="verdict"></ul>
-    </div>
     <div class="panel grammar">
-      <h2 data-cs="7 · Řetěz jako slovo formálního jazyka" data-en="7 · The chain as a word of a formal language">7</h2>
+      <h2 data-cs="6 · Řetěz jako slovo formálního jazyka" data-en="6 · The chain as a word of a formal language">6</h2>
       <pre id="word" class="word"></pre>
       <pre class="ebnf">Chain  → Card⁺
 Card   → Peg Lace Body Lace Peg
@@ -106,26 +131,28 @@ Col    → Cell⁸
 Cell   → ● | ○</pre>
       <table class="classes"><tbody id="classes"></tbody></table>
     </div>
+
+    <div class="panel theory">
+      <h2 data-cs="Paměť a stavy stroje" data-en="Memory and the states of the machine">…</h2>
+      <div data-lang-block="cs">
+        <p><b>Tři vrstvy.</b> Výběr nití (jehly, háčky, šňůrování) je funkce bez paměti: z karty <i>c</i> udělá prošlup <i>c</i>∘τ (panel 4). Mechanismus je malý konečný automat ze šesti fází a strany člunku, který posouvá šlapadlo (panel 5). Vzor si pamatuje řetěz karet. Stroj ho čte kartu po kartě jako program bez větvení a o vzoru ví jen to, kde v řetězu je, podobně jako čítač instrukcí.</p>
+        <p><b>Stavy.</b> S nasazeným řetězem <i>m</i> karet je stav celého stroje trojice (fáze, karta, strana člunku), tedy 6·<i>m</i>·2 stavů. Každé šlápnutí ho posune o krok a každý prohoz vydá jeden řádek tkaniny. Nekonečný řetěz se proto opakuje s periodou 6·nsn(<i>m</i>, 2) šlápnutí. Dolní západka vrátí řetěz o kartu zpět; Lovelace (1843, pozn. C) popsala, jak se takovým couváním dá skupina karet použít opakovaně.</p>
+        <p><b>Paměť.</b> Kapacita roste s nosičem, ne se strojem: karta nese jeden bit na háček, zde 8 bitů, u stroje se 400 háčky 400 bitů. Tkaný portrét Jacquarda o zhruba 24 000 kartách tak nesl kolem 10 milionů bitů.</p>
+        <p><b>Správnost.</b> Zda řetěz dá soudržnou látku, je vlastnost řetězu, ne stroje. Všechny tři podmínky se dají ověřit čtením řetězu kartu po kartě s konečnou pamětí (panely 3 a 6).</p>
+      </div>
+      <div data-lang-block="en">
+        <p><b>Three layers.</b> Selection (needles, hooks, harness) is a function without memory: it turns the card <i>c</i> into the shed <i>c</i>∘τ (panel 4). The mechanism is a small finite automaton of six phases and the side of the shuttle, driven by the treadle (panel 5). The pattern is remembered by the chain of cards. The machine reads it card by card, like a program without branches, and knows of the pattern only where in the chain it is, much like a program counter.</p>
+        <p><b>States.</b> With a chain of <i>m</i> cards mounted, the state of the whole machine is the triple (phase, card, shuttle side): 6·<i>m</i>·2 states. Each treadle stroke moves it one step, and each pick puts out one row of cloth. The endless chain therefore repeats with a period of 6·lcm(<i>m</i>, 2) strokes. The lower catch turns the chain back by one card; Lovelace (1843, Note C) described how such backing lets a group of cards be used again and again.</p>
+        <p><b>Memory.</b> The capacity grows with the medium, not the machine: a card holds one bit per hook, here 8 bits, on a 400-hook machine 400 bits. The woven portrait of Jacquard, on some 24,000 cards, thus held about 10 million bits.</p>
+        <p><b>Correctness.</b> Whether a chain makes cloth that holds together is a property of the chain, not of the machine. All three conditions can be checked by reading the chain card by card with finite memory (panels 3 and 6).</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel scale">
-    <h2 data-cs="8 · Skutečná karta" data-en="8 · A real card">8</h2>
+    <h2 data-cs="7 · Skutečná karta" data-en="7 · A real card">7</h2>
     <div class="pscroll"><svg id="card400" viewBox="0 0 650 112" role="img" aria-label="Karta 400 / 400-hook card"></svg></div>
     <p id="card400-text" class="hint"></p>
-  </section>
-
-  <section class="panel theory">
-    <h2 data-cs="Je to konečný automat?" data-en="Is it a finite automaton?">…</h2>
-    <div data-lang-block="cs">
-      <p><b>Ano, ale triviálně — a nesprávného druhu.</b> Výběr nití nemá paměť: prošlup prohozu <i>t</i> závisí jen na kartě <i>t</i>. Stav je tedy převodník s jediným stavem (Mealyho stroj c ↦ c∘τ), ne akceptor: nemá přijímací stavy a utká každou kartu, která do něj pasuje, i úplně prázdnou.</p>
-      <p>Konečnou paměť má jen mechanismus: fázi cyklu a stranu člunku. S nasazeným řetězem <i>m</i> karet přibude poloha řetězu a stroj běží jako samostatný automat s jediným vstupem (šlápnutí), jehož běh je periodický s periodou 6·nsn(<i>m</i>, 2). Couvání hranolem dělá z hlavy obousměrnou čtecí hlavu, ale obousměrný automat jen pro čtení nepozná víc než jednosměrný (Rabin–Scott, Shepherdson 1959).</p>
-      <p>Rozhodující je, co chybí: <b>žádná karta neurčí, která karta přijde dál</b>. Řídicí graf „programu“ je jediný cyklus. Lovelace (1843, pozn. C) navrhla couvat řetěz „podle libosti“ — to by byly smyčky; podmíněný skok podle výsledku má až Babbageův analytický stroj. Celá paměť vzoru je na kartách, nikoli ve stroji: výpočet „není ve stroji, ale v tkanině“ (McLean 2020).</p>
-    </div>
-    <div data-lang-block="en">
-      <p><b>Yes, but trivially — and of the wrong kind.</b> Selection has no memory: the shed of pick <i>t</i> depends on card <i>t</i> alone. So the loom is a transducer with a single state (the Mealy machine c ↦ c∘τ), not an acceptor: it has no accepting states and weaves every card that fits it, even a blank one.</p>
-      <p>Only the mechanism has finite memory: the phase of the cycle and the side of the shuttle. With a chain of <i>m</i> cards mounted, the chain position joins the state and the loom runs as an autonomous automaton with one input (the treadle stroke), whose run is periodic with period 6·lcm(<i>m</i>, 2). Backing the prism makes the head a two-way reading head, but a two-way read-only automaton recognises nothing more than a one-way one (Rabin–Scott, Shepherdson 1959).</p>
-      <p>What decides it is what is missing: <b>no card decides which card comes next</b>. The control graph of the “program” is a single cycle. Lovelace (1843, Note C) proposed backing the chain “at pleasure” — that would give loops; a jump conditional on a result comes only with Babbage's Analytical Engine. All the memory of the pattern is on the cards, none in the machine: “the computation is not in the machine, but in the weave” (McLean 2020).</p>
-    </div>
   </section>
 
   <section class="panel period">

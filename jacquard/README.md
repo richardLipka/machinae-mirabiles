@@ -19,22 +19,24 @@ of [Machinae mirabiles](../README.md), a collection of period machines in this r
   comber board. Hovering a hook lights its needle, its cords and its ends.
 * **The warp from above.** Lifted ends lie over the shuttle, lowered ends under it, and every beat-up adds a
   row of cloth. The tie can be repeated (8 hooks × 4 = 32 ends) or pointed (28 ends, a mirrored design).
-* **Point paper = the chain of cards.** Rows are cards, columns are hooks; click to punch or plug a hole, add
-  or remove cards. The designs are Barlow's of 1878 (plain weave, twill, zigzag, satinet, satin, and a
-  diamond on the point tie), each with its page, plus three faulty chains.
+* **Designing the pattern.** Edit a card hole by hole, copy, invert or remove it, or click straight into
+  the point paper or the cloth preview. The preview shows the whole cloth the chain will weave, repeated as
+  on the loom; beside it grows what the loom has actually woven, so a card changed ahead of the loom shows
+  up once the loom reaches it. The preview marks what would not hold: a float longer than *k* is drawn as
+  the loose thread it is, and a layer that lifts off is tinted (Clapham's criterion). The designs are
+  Barlow's of 1878 (plain weave, twill, zigzag, satinet, satin, and a diamond on the point tie), each with
+  its page, plus three faulty chains.
 * **The cycle**: read → lift → pick → lower → beat-up → next card, step by step, a pick at a time, or woven
   at speed. The lower catch turns the prism back one card and unpicks the last pick.
 * **The abstraction beside the mechanism:**
-  * what one card controls, in words and numbers, and the loom as a one-state Mealy transducer;
+  * what one card controls, in words and numbers, and the selection of ends as a function of the card;
   * the machine's own cycle as a ring of six states with the shuttle side and the chain position;
-  * the chain as a word of a formal language and its grammar;
-  * a validator: no thread may float over more than *k* threads, and the cloth must not fall apart into
-    layers (Clapham's criterion). The loom would weave the faulty chains too; checking is the designer's
-    job.
+  * the chain as a word of a formal language and its grammar.
 * **A real card** of 400 hooks (8 × 50 plus peg holes), to show why a portrait needs thousands of cards.
-* **Is it a finite automaton?** No: it is a transducer, not an acceptor, and its memory is on the cards.
-  The cycle has a finite state, the medium can be read backwards, and the languages of valid chains are
-  regular; there is no conditional jump (Lovelace, Note C).
+* **Memory and the states of the machine.** Selection has no memory, the mechanism is a small finite
+  automaton, and the pattern is remembered by the chain, read card by card like a program; the machine
+  knows only where in the chain it is. Its state is (phase, card, shuttle side), and the memory grows with
+  the medium: one bit per hook on every card.
 
 Sources with page references, the formal analysis and what is reconstruction:
 [docs/research.md](docs/research.md). Design and decisions: [docs/design.md](docs/design.md).
@@ -46,7 +48,8 @@ Tests: `cd jacquard/app && npm test` (Node 20+, no dependencies). They check tha
 
 * a hole lifts exactly the ends tied to its hook, and the point tie mirrors the design;
 * Barlow's weaves have the proportions he gives (the satin shows seven-eighths weft);
-* the good designs make cloth that holds together, and each faulty chain fails for its own reason;
+* the good designs make cloth that holds together, and each faulty chain fails for its own reason, marked
+  on the cells it covers;
 * Clapham's test agrees with brute force on every 3 × 3 cloth, and windows of *k* + 1 cards decide the
   floats (strict locality);
 * the loom's state is periodic with period 6 · lcm(*m*, 2);

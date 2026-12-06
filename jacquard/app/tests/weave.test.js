@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  PHASES, straightTie, pointTie, shed, cloth, parseCard, runs, validate, liftableSet,
+  PHASES, straightTie, pointTie, shed, cloth, parseCard, runs, validate, errorCells, liftableSet,
   fallsApartBrute, floatAutomaton, loomState, loomPeriod,
 } from "../weave.js";
 import { DESIGNS } from "../data/designs.js";
@@ -58,6 +58,22 @@ test("each faulty preset fails for its own reason", () => {
   assert.ok(kinds("never").has("warp"));
   const dc = validate(deck("doubleCloth"), tie8, { maxFloat: 7 });
   assert.deepEqual([...new Set(dc.errors.map(e => e.kind))], ["apart"], "double cloth has short floats but two layers");
+});
+
+test("the errors are drawn on the cells they cover", () => {
+  const ok = validate(deck("twill"), tie8, { maxFloat: 7 });
+  const none = errorCells(ok.errors, 4, 32);
+  assert.equal(none.warp.size + none.weft.size, 0);
+  assert.equal(none.layer, null);
+  // hooks 1-4 never come down: the whole column of each of their ends floats, at both cards
+  const nv = errorCells(validate(deck("never"), tie8, { maxFloat: 7 }).errors, 2, 32);
+  for (let e = 0; e < 32; e++) for (const t of [0, 1]) assert.equal(nv.warp.has(`${t}:${e}`), tie8[e] < 4, `${t}:${e}`);
+  // a weft float wraps round the width
+  const wf = errorCells([{ kind: "weft", pick: 1, end: 30, length: 4, value: 0 }], 3, 32);
+  assert.deepEqual([...wf.weft].sort(), ["1:0", "1:1", "1:30", "1:31"]);
+  // a loose layer keeps its picks and ends
+  const dc = errorCells(validate(deck("doubleCloth"), tie8, { maxFloat: 7 }).errors, 4, 32);
+  assert.ok(dc.layer.picks.size === 2 && dc.layer.ends.size === 16);
 });
 
 test("the double cloth splits into its two layers", () => {

@@ -76,6 +76,22 @@ export function validate(cards, tie, { maxFloat = 4, cyclic = true, cyclicWidth 
 }
 
 /**
+ * The cells of one repeat that the errors of `validate` cover, for drawing them on the cloth: a warp float is a
+ * run of cells down its end, a weft float a run of cells along its pick (both may wrap round the repeat), and a
+ * loose layer is its picks and ends. Cells are keys "pick:end" with pick < m and end < W.
+ */
+export function errorCells(errors, m, W) {
+  const warp = new Set(), weft = new Set();
+  let layer = null;
+  for (const e of errors) {
+    if (e.kind === "warp") for (let j = 0; j < Math.min(e.length, m); j++) warp.add(`${(e.pick + j) % m}:${e.end}`);
+    if (e.kind === "weft") for (let j = 0; j < Math.min(e.length, W); j++) weft.add(`${e.pick}:${(e.end + j) % W}`);
+    if (e.kind === "apart") layer = { picks: new Set(e.picks), ends: new Set(e.ends) };
+  }
+  return { warp, weft, layer };
+}
+
+/**
  * Clapham's test. Vertices: the picks and the ends of a piece of cloth; at each crossing an arc from the thread
  * on top to the thread below. A set S can be lifted off iff no arc enters S from outside, so the cloth hangs
  * together iff the digraph is strongly connected. Returns the threads of a liftable source component, or null.

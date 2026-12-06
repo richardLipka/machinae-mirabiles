@@ -45,11 +45,12 @@ The simulation contains:
 
 * The head in section and the warp from above, running through the six phases of the cycle, for each of the
   four eras (who lifts, by the hole or the solid place, and whether the medium ends).
-* Editable point paper that is the chain of cards, with Barlow's weaves of 1878 and a repeated or point tie.
-* The abstraction beside the mechanism: the loom as a one-state Mealy transducer, its cycle as a ring of
+* A card editor and the point paper, with Barlow's weaves of 1878 and a repeated or point tie. A preview
+  of the cloth the chain will weave marks loose floats and layers that fall apart (Clapham's criterion),
+  next to the cloth actually woven.
+* The abstraction beside the mechanism: selection as a function of the card, the cycle as a ring of
   states, and the chain as a word of a formal language.
-* A validator for floats and for cloth that falls apart (Clapham's criterion).
-* A real card of 400 hooks, and why the loom is not a finite automaton that decides anything.
+* A real card of 400 hooks, and how memory and state divide between the machine and the chain of cards.
 
 Details: [jacquard/README.md](jacquard/README.md).
 

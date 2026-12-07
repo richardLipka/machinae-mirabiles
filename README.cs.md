@@ -2,7 +2,7 @@
 
 *[English](README.md)*
 
-Podivuhodné stroje jsou skládací, logické, počítací a tkací stroje minulých staletí. Zde jsou znovu postavené jako
+Podivuhodné stroje jsou skládací, logické, počítací, šifrovací a tkací stroje minulých staletí. Zde jsou znovu postavené jako
 webové simulace přímo podle dobových popisů. Tabulky, klávesy, tyče a kolíky jsou přepsané z tisku a každý
 krok odkazuje na stranu pramene. Testy ověřují, že stroj dává tytéž výsledky, jaké otiskl jeho vynálezce.
 Každý stroj ukazuje, co počítá, i to, jak to dělají jeho pohyblivé části.
@@ -14,6 +14,7 @@ Každý stroj ukazuje, co počítá, i to, jak to dělají jeho pohyblivé čás
 | Rok | Stroj | Autor | Druh | Složka |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Řím | hudba | [arca-musarithmica/](arca-musarithmica/README.cs.md) |
+| 1802 | [Jeffersonův válcový šifrátor](https://richardlipka.github.io/machinae-mirabiles/jefferson/) | Thomas Jefferson, Philadelphia | šifra | [jefferson/](jefferson/README.cs.md) |
 | 1804 | [Stav s děrnými kartami](https://richardlipka.github.io/machinae-mirabiles/jacquard/) | Bouchon, Falcon, Vaucanson, Jacquard, Lyon | tkaní | [jacquard/](jacquard/README.cs.md) |
 | 1845 | [Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poezie | [eureka/](eureka/README.cs.md) |
 | 1869 | [Logické piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logika | [logic-piano/](logic-piano/README.cs.md) |
@@ -33,6 +34,26 @@ Simulace obsahuje:
 * Kircherův kolíčkový válec z knihy IX.
 
 Podrobnosti: [arca-musarithmica/README.cs.md](arca-musarithmica/README.cs.md).
+
+### Jeffersonův válcový šifrátor (před 1802)
+
+„Projekt šifry“ Thomase Jeffersona: válec z bílého dřeva rozřezaný na 36 očíslovaných kotoučů, na každém
+zpřeházená abeceda, navlečených na železnou osu v dohodnutém pořadí. Zpráva se nastaví v jednom řádku a
+šifrou je kterýkoli z 25 dalších. Adresát nastaví šifru a hledá řádek, který dává smysl.
+
+Simulace obsahuje:
+
+* Válec, kterým se otáčí kotouč po kotouči, jak to Jefferson popisuje; klíč jako pořadí kotoučů a jeho
+  výpočet 36! pořadí.
+* Šifrování a dešifrování po blocích 36 písmen se všemi 26 řádky válce a skóre, jak moc každý připomíná jazyk.
+* Úspěšnost čtenáře podle délky bloku: proč jsou krátké bloky nejednoznačné.
+* Útok uhodnutým slovem, který vyloučí špatné posuny i většinu kotoučů.
+* Paměť, stav a náhodu a Jeffersonův text vedle stroje.
+* Ve druhé záložce Bazeriesův válec z roku 1891: 20 kotoučů po 25 písmenech s jeho vlastními abecedami
+  (podle pravidel a hesel), klíč ze slova, čísla a interpunkce mezi K, jeho francouzský text a obrázek.
+
+Jeffersonovy abecedy jsou naše: dává postup, ne písmena. Podrobnosti:
+[jefferson/README.cs.md](jefferson/README.cs.md).
 
 ### Stav s děrnými kartami (Lyon 1725–1804)
 

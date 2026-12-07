@@ -42,6 +42,20 @@
     "source": "The Athenæum, 21 and 28 June 1845; Illustrated London News, 19 July 1845"
   },
   {
+    "id": "jefferson",
+    "path": "jefferson/",
+    "title": { "cs": "Jeffersonův válcový šifrátor", "en": "Jefferson's wheel cypher" },
+    "maker": "Thomas Jefferson",
+    "place": "Philadelphia",
+    "year": 1802,
+    "kind": { "cs": "šifra", "en": "cipher" },
+    "summary": {
+      "cs": "Válec z bílého dřeva rozřezaný na 36 kotoučů se zpřeházenými abecedami; klíčem je jejich pořadí na ose. Zprávu nastavíte v jednom řádku a opíšete kterýkoli z 25 dalších. Šifrování i dešifrování podle Jeffersonova popisu, čtenář, který z 25 řádků vybere ten smysluplný, a útok uhodnutým slovem. Ve druhé záložce Bazeriesův válec z roku 1891 s jeho abecedami, klíčem ze slova a čísly mezi K.",
+      "en": "A cylinder of white wood cut into 36 wheels of jumbled alphabets; the key is their order on the spindle. Set the message on one line and copy any of the 25 others. Enciphering and deciphering as Jefferson describes them, a reader that picks the line that makes sense from 25, and an attack with a guessed word. A second tab has Bazeries' cylinder of 1891 with his alphabets, key word and numbers between K's."
+    },
+    "source": "Th. Jefferson, Description of a Wheel Cipher [before 22 March 1802], LoC TJ Papers 128:22138"
+  },
+  {
     "id": "jacquard",
     "path": "jacquard/",
     "title": { "cs": "Stav s děrnými kartami", "en": "The punched-card loom" },

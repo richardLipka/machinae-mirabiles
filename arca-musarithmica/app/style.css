@@ -402,6 +402,7 @@ footer.fontes .lic { color: var(--ivory-3); font-style: italic; font-size: 12.5p
 .controls .lab[hidden] { display: none; }
 .help-pop {
   position: absolute; z-index: 50; box-sizing: border-box; padding: 12px 30px 10px 14px;
+  max-height: min(75vh, 640px); overflow-y: auto;
   background: var(--ivory-0); color: var(--ink); border: 1px solid var(--gilt); border-top: 4px solid var(--gilt);
   box-shadow: 0 8px 24px rgba(0,0,0,.45); font: 15px/1.42 var(--f-ui); text-align: left; letter-spacing: 0;
 }

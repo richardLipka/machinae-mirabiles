@@ -33,6 +33,8 @@ the voices in their ranges. Every step is shown with its source page.
 * Czech and English interface, period style (ebony, ivory, IM Fell types); a "?" beside every control explains
   its Latin name, what it does to the music, and links to the page of the source. Playback lights up the
   sounding notes in the score and the digits on the rod and the lid together.
+* **Period criticism** under "Quid est Arca?": Swift's word engine at Lagado (*Gulliver's Travels*, 1726,
+  III, 5), quoted, and what separates it from the ark: Lagado draws single words, the ark only tried phrases.
 
 ## Run locally
 

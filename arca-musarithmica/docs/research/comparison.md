@@ -84,6 +84,15 @@ by how close each one is to the ark and how cheaply it fits the mockup.
 | 9 | **Musical dice games** [O] | Kirnberger, *Der allezeit fertige Polonoisen- und Menuettencomponist* (Berlin; usually 1757, the BSB copy's title has 1767); "Mozart" K. Anh. C 30.01 — **spurious** (Köchel catalogue), printed by Simrock in **Bonn** 1793 and Rellstab in Berlin c. 1790 (not "1792 Berlin") | the ark's idea a century later: fixed bars chosen by lot | IMSLP scans (PD) | high: same mechanism (choice by lot) with a different data set |
 | 10 | **Zaragoza, *Fábrica y uso de varios instrumentos mathemáticos*** (1675) [S] | a *compás harmónico* (proportional compass for intervals, meantone and equal divisions) | not combinatorial: a tuning tool | MPIWG ECHO (not opened) | medium: a temperament comparator; the article sometimes cited as "Bordas 1998, *Early Music*" was not found |
 
+**Period criticism (shown under "Quid est Arca?").** Swift, *Gulliver's Travels* (London 1726), part III,
+ch. 5: the professor at the academy of Lagado and his frame of word blocks turned by forty handles, so that
+"the most ignorant person … without the least assistance from genius or study" might write books. Swift
+names no one; the passage is usually read as a satire on the *ars combinatoria* (Llull, Kircher, Leibniz).
+Text from Project Gutenberg #829 (public domain), the Czech rendering is ours (the published Czech
+translations are in copyright). The contrast drawn in the note: Lagado samples single words, so almost
+nothing it draws is a sentence; the ark samples only from tried four-part phrases, so every draw is
+well-formed, and the price is that it can only recombine what Kircher put on the rods.
+
 Not period additions but the ark's own plate (Iconismus XIV):
 
 * **Mixtura tonorum** — the lid has a row of four Roman numerals per tone, the tones it combines with. A first

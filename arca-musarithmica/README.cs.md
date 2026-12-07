@@ -32,6 +32,8 @@ jejich rozsahů. Každý krok je ukázán i s odkazem na stránku pramene.
 * Rozhraní česky a anglicky, dobový styl (eben, slonovina, písma IM Fell); „?“ u každého ovládacího prvku
   vysvětlí jeho latinský název, co dělá s hudbou, a odkáže na stranu pramene. Při přehrávání se rozsvěcují
   znějící noty v osnově a zároveň číslice na tyči i na víku.
+* **Dobová kritika** v poznámce „Quid est Arca?“: Swiftův slovní stroj z Lagada (*Gulliverovy cesty*, 1726,
+  III, 5) s citací a s tím, čím se od Arky liší: Lagado losuje jednotlivá slova, Arca jen vyzkoušené fráze.
 
 ## Spuštění
 

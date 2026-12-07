@@ -2,7 +2,7 @@
 
 *[Česky](README.cs.md)*
 
-Wondrous machines: composing, logical, calculating and weaving machines of past centuries, rebuilt as web
+Wondrous machines: composing, logical, calculating, ciphering and weaving machines of past centuries, rebuilt as web
 simulations straight from their period descriptions. Tables, keys, rods and pins are transcribed from the
 print, every step points to the page of its source, and tests check that each machine gives the results its
 inventor printed. Each machine shows both what it computes and how its moving parts do it.
@@ -14,6 +14,7 @@ inventor printed. Each machine shows both what it computes and how its moving pa
 | Year | Machine | Maker | Kind | Folder |
 |---|---|---|---|---|
 | 1650 | [Arca musarithmica](https://richardlipka.github.io/machinae-mirabiles/arca-musarithmica/) | Athanasius Kircher, Rome | music | [arca-musarithmica/](arca-musarithmica/README.md) |
+| 1802 | [Jefferson's wheel cypher](https://richardlipka.github.io/machinae-mirabiles/jefferson/) | Thomas Jefferson, Philadelphia | cipher | [jefferson/](jefferson/README.md) |
 | 1804 | [The punched-card loom](https://richardlipka.github.io/machinae-mirabiles/jacquard/) | Bouchon, Falcon, Vaucanson, Jacquard, Lyon | weaving | [jacquard/](jacquard/README.md) |
 | 1845 | [The Eureka](https://richardlipka.github.io/machinae-mirabiles/eureka/) | John Clark, Bridgwater | poetry | [eureka/](eureka/README.md) |
 | 1869 | [The Logic Piano](https://richardlipka.github.io/machinae-mirabiles/logic-piano/) | W. Stanley Jevons, Manchester | logic | [logic-piano/](logic-piano/README.md) |
@@ -34,6 +35,27 @@ The simulation contains:
 * Kircher's pinned cylinder from book IX.
 
 Details: [arca-musarithmica/README.md](arca-musarithmica/README.md).
+
+### Jefferson's wheel cypher (before 1802)
+
+Thomas Jefferson's "project of a cypher": a cylinder of white wood cut into 36 numbered wheels, each with
+the alphabet jumbled, strung on an iron spindle in an agreed order. The message is set on one line; any of
+the 25 other lines is the cipher. The correspondent sets the cipher and looks for the line that makes sense.
+
+The simulation contains:
+
+* The cylinder, turned wheel by wheel as Jefferson describes, with the key as the order of the wheels and
+  his count of 36! orders.
+* Enciphering and deciphering in blocks of 36, with all 26 lines of the cylinder and a score of how much
+  each looks like language.
+* The reader against the length of the block: why short blocks are ambiguous.
+* An attack with a guessed word that rules out the wrong offsets and most of the wheels.
+* Memory, state and chance, and Jefferson's text beside the machine.
+* A second tab with Étienne Bazeries' cylinder of 1891: 20 wheels of 25 letters with his own alphabets
+  (from rules and mottoes), the key from a word, numbers and stops between K's, his French text and figure.
+
+Jefferson's alphabets are ours: he gives the method, not the letters. Details:
+[jefferson/README.md](jefferson/README.md).
 
 ### The punched-card loom (Lyon 1725–1804)
 

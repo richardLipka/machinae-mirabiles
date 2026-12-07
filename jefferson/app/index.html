@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jefferson's wheel cypher</title>
+<meta name="description" content="Thomas Jefferson's wheel cypher (before 1802): 36 wooden wheels of jumbled alphabets on an iron spindle, the order of the wheels as the key. Encipher, decipher, read the 25 lines, and see how a guessed word breaks it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+DW+Pica&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="lang" role="group" aria-label="Jazyk / Language">
+    <button class="chip on" type="button" data-lang="cs">CS</button>
+    <button class="chip" type="button" data-lang="en">EN</button>
+  </div>
+  <p class="over" data-dev="jefferson" data-cs="Thomas Jefferson · „Project of a cypher“ · před 22. březnem 1802" data-en="Thomas Jefferson · “Project of a cypher” · before 22 March 1802">…</p>
+  <p class="over" data-dev="bazeries" data-cs="Étienne Bazeries · „Cryptographe cylindrique“ · ministerstvu války předložen 1891" data-en="Étienne Bazeries · “Cryptographe cylindrique” · put before the War Ministry, 1891">…</p>
+  <h1 data-dev="jefferson" data-cs="Jeffersonův válcový šifrátor" data-en="Jefferson's wheel cypher">Jeffersonův válcový šifrátor</h1>
+  <h1 data-dev="bazeries" data-cs="Bazeriesův válcový šifrátor" data-en="Bazeries' cylinder cipher">Bazeriesův válcový šifrátor</h1>
+  <p class="sub" data-dev="bazeries" data-cs="Týž stroj vynalezený znovu o devadesát let později: 20 kotoučů po 25 písmenech (bez W), abecedy podle pravidel a hesel, klíč odvozený ze slova, čísla a tečky zapsané písmeny mezi K. Bazeries ho prohlásil za „absolutně nerozluštitelný“; o dva roky později ukázal de Viaris, jak ho rozluštit."
+     data-en="The same device invented again ninety years later: 20 wheels of 25 letters (no W), alphabets from rules and mottoes, the key taken from a word, numbers and stops written as letters between K's. Bazeries called it “absolutely undecipherable”; two years later de Viaris showed how to break it.">…</p>
+  <p class="sub" data-dev="jefferson" data-cs="Válec z bílého dřeva rozřezaný na 36 očíslovaných kotoučů, na každém abeceda „zpřeházená a bez ladu“. Klíčem je pořadí kotoučů na železné ose. Zprávu nastavíte v jednom řádku a opíšete kterýkoli jiný."
+     data-en="A cylinder of white wood cut into 36 numbered wheels, each with the alphabet “jumbled, & without order”. The key is the order of the wheels on the iron spindle. Set the message on one line and copy any other.">…</p>
+  <div class="devtabs" role="tablist" aria-label="Stroj / Device">
+    <button type="button" role="tab" data-device="jefferson"><b>Jefferson</b> <span data-cs="před 1802 · 36 kotoučů po 26" data-en="before 1802 · 36 wheels of 26">…</span></button>
+    <button type="button" role="tab" data-device="bazeries"><b>Bazeries</b> <span data-cs="1891 · 20 kotoučů po 25" data-en="1891 · 20 wheels of 25">…</span></button>
+  </div>
+</header>
+
+<main>
+  <figure class="panel cyl">
+    <figcaption><b data-cs="1 · Válec" data-en="1 · The cylinder">1</b>
+      <span data-dev="bazeries" data-cs="Pohled zepředu: 20 kotoučů (rondelles-alphabets), nahoře místo na válci, dole číslo kotouče. Vlevo pevný disk s vidlicí (fourche indicatrice), která ukazuje řádek, do něhož se zpráva nastavuje; vpravo rýhovaný disk, který se na válec našroubuje; kotouče drží zajišťovací tyčka. Vidět je 13 řádků z 25."
+            data-en="Seen from the front: 20 wheels (rondelles-alphabets), their place on the cylinder above and the wheel's number below. On the left the fixed disk with the fork (fourche indicatrice) that marks the line the message is set on; on the right the knurled disk screwed onto the cylinder; a locking rod holds the wheels. 13 lines of 25 show.">…</span>
+      <span data-dev="jefferson" data-cs="Pohled zepředu: 36 kotoučů vedle sebe, nahoře místo na ose, dole číslo kotouče. Vidět je jen přední polovina obvodu, 13 řádků z 26; zbytek ukáže otočení celým válcem."
+            data-en="Seen from the front: 36 wheels side by side, their place on the spindle above and the wheel's number below. Only the front half of the rim shows, 13 lines of 26; turn the whole cylinder to see the rest.">…</span></figcaption>
+    <div class="cylbox"><svg id="cylinder" role="img" aria-label="Válec / The cylinder"></svg></div>
+    <div class="controls">
+      <button class="btn ghost small" id="viewUp" type="button" data-cs-title="Otočit celým válcem k sobě" data-en-title="Turn the whole cylinder towards you">▲</button>
+      <button class="btn ghost small" id="viewDown" type="button" data-cs-title="Otočit celým válcem od sebe" data-en-title="Turn the whole cylinder away">▼</button>
+      <button class="btn ghost small" id="viewHome" type="button" data-cs="Nastavený řádek dopředu" data-en="Set line to the front">…</button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="row2">
+    <section class="panel work">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabEnc" data-mode="enc" data-cs="Šifrovat" data-en="Encipher">Šifrovat</button>
+        <button type="button" role="tab" id="tabDec" data-mode="dec" data-cs="Dešifrovat" data-en="Decipher">Dešifrovat</button>
+      </div>
+      <div id="encPane">
+        <h2 data-cs="2 · Šifrování" data-en="2 · Enciphering">2</h2>
+        <label class="lbl" for="plain" data-dev="jefferson" data-cs="Zpráva (jen písmena, diakritika se vypustí)" data-en="Message (letters only; accents are dropped)">…</label>
+        <label class="lbl" for="plain" data-dev="bazeries" data-cs="Zpráva (francouzsky; diakritika se vypustí, W jako VV, čísla a tečky podle úmluvy s K)" data-en="Message (in French; accents dropped, W as VV, numbers and full stops by the K convention)">…</label>
+        <textarea id="plain" rows="3" spellcheck="false"></textarea>
+        <div class="presets" id="presets"></div>
+        <p class="hint" id="encInfo"></p>
+        <p class="stream mono" id="encStream" data-dev="bazeries"></p>
+        <div class="blocknav"><button class="btn ghost small" type="button" data-nav="-1">◂</button><span id="encBlock"></span><button class="btn ghost small" type="button" data-nav="1">▸</button></div>
+        <div class="btnrow">
+          <button class="btn" type="button" id="encSet" data-cs="Nastavit řádek" data-en="Set the line">…</button>
+          <button class="btn ghost" type="button" id="encLot" data-cs="Opsat řádek, který padne" data-en="Copy a line chosen by chance">…</button>
+          <button class="btn ghost" type="button" id="encAll" data-cs="Zašifrovat vše najednou" data-en="Encipher it all at once">…</button>
+        </div>
+        <label class="lbl" data-cs="Šifra pro korespondenta" data-en="The cipher for your correspondent">…</label>
+        <div class="out mono" id="encOut"></div>
+        <button class="btn ghost small" type="button" id="send" data-cs="Poslat adresátovi → dešifrovat" data-en="Send to the correspondent → decipher">…</button>
+      </div>
+      <div id="decPane" hidden>
+        <h2 data-cs="2 · Dešifrování" data-en="2 · Deciphering">2</h2>
+        <label class="lbl" for="cipherIn" data-dev="jefferson" data-cs="Šifra (bloky po 36 písmenech)" data-en="Cipher (blocks of 36 letters)">…</label>
+        <label class="lbl" for="cipherIn" data-dev="bazeries" data-cs="Šifra (bloky po 20 písmenech)" data-en="Cipher (blocks of 20 letters)">…</label>
+        <textarea id="cipherIn" rows="3" spellcheck="false"></textarea>
+        <p class="hint" id="decInfo"></p>
+        <div class="blocknav"><button class="btn ghost small" type="button" data-nav="-1">◂</button><span id="decBlock"></span><button class="btn ghost small" type="button" data-nav="1">▸</button></div>
+        <div class="btnrow">
+          <button class="btn" type="button" id="decSet" data-cs="Nastavit řádek" data-en="Set the line">…</button>
+          <button class="btn ghost" type="button" id="decBest" data-cs="Vzít řádek s nejlepším skóre" data-en="Take the best-scoring line">…</button>
+          <button class="btn ghost" type="button" id="decAll" data-cs="Přečíst vše podle skóre" data-en="Read it all by score">…</button>
+        </div>
+        <label class="lbl" data-cs="Přečtená zpráva" data-en="The message read">…</label>
+        <div class="out mono" id="decOut"></div>
+        <p class="decoded" id="decText" data-dev="bazeries"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="rowsHead">3</h2>
+      <p class="hint" data-dev="bazeries" data-cs="Všech 25 řádků válce, počítáno od řádku u vidlice. Proužek je skóre: jak moc řádek připomíná francouzštinu, jak jde na válec (dvojice písmen z Vernovy Cesty kolem světa za 80 dní). Klepnutím řádek vyberete."
+         data-en="All 25 lines of the cylinder, counted from the line at the fork. The bar is the score: how much the line looks like French as it goes on the cylinder (letter pairs from Verne's Around the World in Eighty Days). Click a line to take it.">…</p>
+      <p class="hint" data-dev="jefferson" data-cs="Všech 26 řádků válce, počítáno od nastaveného. Proužek je skóre: jak moc řádek připomíná jazyk (dvojice písmen z Gulliverových cest). Klepnutím řádek vyberete."
+         data-en="All 26 lines of the cylinder, counted from the set one. The bar is the score: how much the line looks like language (letter pairs from Gulliver's Travels). Click a line to take it.">…</p>
+      <label class="field"><input type="checkbox" id="sortRows"> <span data-cs="seřadit podle skóre" data-en="sort by score">…</span></label>
+      <ol class="rows mono" id="rows"></ol>
+    </section>
+  </div>
+
+  <section class="panel keyp">
+    <h2 data-cs="4 · Klíč: pořadí kotoučů na ose" data-en="4 · The key: the order of the wheels on the spindle">4</h2>
+    <p class="hint" data-dev="bazeries" data-cs="Bazeries: „Klíčem je pořadí kotoučů na válci. To pořadí dává slovo opakované tolikrát, kolik je třeba k dvaceti písmenům.“ Pod první A abecedy se píše 1, pod další A 2, pak přijdou B a tak dál; čísla udávají kotouče v pořadí, jak se navlékají. Papír se pak spálí. Klepnutím na dva kotouče je prohodíte."
+       data-en="Bazeries: “The key is the order in which the wheels are placed on the cylinder. The order is given by a word repeated as often as needed to make twenty letters.” 1 goes under the first A, 2 under the next A, then come the B's and so on; the numbers are the wheels in the order they go on. The paper is then burnt. Click two wheels to swap them.">…</p>
+    <div class="btnrow" data-dev="bazeries">
+      <label class="field grow"><span data-cs="Klíčové slovo" data-en="Key word">…</span><input id="keyWord" class="mono" spellcheck="false" value="BATAILLON"></label>
+      <button class="btn ghost small" type="button" id="keyWordApply" data-cs="Navléknout podle slova" data-en="String by the word">…</button>
+    </div>
+    <table class="keytable mono" id="keyTable" data-dev="bazeries"></table>
+    <p class="hint" data-dev="jefferson" data-cs="Jefferson je nejdřív navlékne „v jejich číselném pořadí“. Pro každého korespondenta se dohodne jiné pořadí. Klepněte na dva kotouče a prohodí se."
+       data-en="Jefferson first strings them “in their numerical order”. Each correspondent agrees on a different order. Click two wheels to swap them.">…</p>
+    <div class="order" id="order"></div>
+    <div class="btnrow">
+      <button class="btn ghost small" type="button" id="ordNum"><span data-cs="Číselné pořadí 1–" data-en="Numerical order 1–">…</span><span id="ordNumN">36</span></button>
+      <button class="btn ghost small" type="button" id="ordRand" data-cs="Náhodné pořadí" data-en="Random order">…</button>
+      <label class="field grow"><span data-cs="Pořadí" data-en="Order">…</span><input id="ordText" class="mono" spellcheck="false"></label>
+      <button class="btn ghost small" type="button" id="ordApply" data-cs="Použít" data-en="Apply">…</button>
+    </div>
+    <p class="hint" id="keyMsg"></p>
+    <p id="keyCount" class="count"></p>
+    <details>
+      <summary data-dev="jefferson" data-cs="Abecedy na kotoučích (naše: Jefferson dává postup, ne písmena)" data-en="The alphabets on the wheels (ours: Jefferson gives the method, not the letters)">…</summary>
+      <summary data-dev="bazeries" data-cs="Abecedy na kotoučích: Bazeriesových 20 „kryptografických tabulek“" data-en="The alphabets on the wheels: Bazeries' 20 “cryptographic tables”">…</summary>
+      <p class="hint" data-dev="bazeries" data-cs="Válec „zachoval tytéž abecedy“ jako Bazeriesova tabulková metoda z roku 1891 (s. 204–205): šest podle pravidla (abeceda, souhlásky a samohlásky, vše i pozpátku) a čtrnáct z hesel A–N. Jak z hesla vznikne abeceda, kniha neříká; obrázek na s. 252 to rozhoduje: písmena hesla v pořadí, jak se poprvé objeví, a za nimi zbytek abecedy po řadě. Tak jsou sestaveny všechny tabulky níže a obrázek z nich vychází (až na dvě písmena, viz panel 8). Najetím na řádek se ukáže heslo."
+         data-en="The cylinder “kept the same alphabets” as Bazeries' table method of 1891 (pp. 204–205): six by a rule (the alphabet, consonants and vowels, each also reversed) and fourteen from the mottoes A–N. How a motto becomes an alphabet the book does not say; the figure on p. 252 decides it: the motto's letters in the order they first appear, then the rest of the alphabet in order. All the tables below are made so, and the figure follows from them (but for two letters, see panel 8). Hover over a row to see its motto.">…</p>
+      <ol class="mottoes" id="mottoes" data-dev="bazeries"></ol>
+      <p class="hint" data-dev="jefferson" data-cs="Každá abeceda je náhodná permutace 26 písmen, žádné dvě nejsou stejné; všechny vznikly z pevného semínka, takže je oba korespondenti mají stejné. Jeffersonova vlastní sada není známá: rukopis s tabulkou 30 zpřeházených abeced (LoC, TJ Papers 128:22137) může, ale nemusí patřit k válci."
+         data-en="Each alphabet is a random permutation of the 26 letters, no two alike; all come from a fixed seed, so both correspondents have the same set. Jefferson's own set is not known: a manuscript table of 30 jumbled alphabets (LoC, TJ Papers 128:22137) may or may not belong to the cylinder.">…</p>
+      <label class="field" data-dev="jefferson"><span data-cs="Semínko" data-en="Seed">…</span><input id="seed" type="number" min="1" max="999999" value="1802"></label>
+      <table class="alpha mono" id="alpha"></table>
+    </details>
+  </section>
+
+  <div class="row2">
+    <section class="panel">
+      <h2 data-cs="5 · Čtenář: který řádek dává smysl" data-en="5 · The reader: which line makes sense">5</h2>
+      <p class="hint" data-dev="bazeries" data-cs="Bazeries: správný řádek „hned padne do oka, protože jen jeden z nich tvoří slova, která mají smysl“. Graf ukazuje, jak často řádek s nejlepším skóre je opravdu zpráva (náhodné úseky 1. kapitoly Vernovy Cesty kolem světa, jak by šly na válec, náhodné klíče a řádky)."
+         data-en="Bazeries: the true line “leaps to the eye at once, for only one of these lines forms words that have a meaning”. The chart shows how often the best-scoring line really is the message (random passages from chapter 1 of Verne's Around the World, as they would go on the cylinder, random keys and lines).">…</p>
+      <p class="hint" data-dev="jefferson" data-cs="Jefferson: ostatní řádky „budou zpřeházené a bez smyslu“, takže se adresát „nemůže zmýlit“. Platí to pro dlouhé bloky. Graf ukazuje, jak často řádek s nejlepším skóre je opravdu zpráva (náhodné úseky z kapitoly o akademii v Lagadu, náhodné klíče a řádky)."
+         data-en="Jefferson: the other lines “will be jumbled &amp; have no meaning”, so the correspondent “cannot mistake the true one”. That holds for long blocks. The chart shows how often the best-scoring line really is the message (random passages from the chapter on the academy of Lagado, random keys and lines).">…</p>
+      <svg id="curve" role="img" aria-label="Úspěšnost čtenáře / Success of the reader"></svg>
+      <p class="hint" id="curveNow"></p>
+      <p class="hint" data-dev="bazeries" data-cs="Bazeries to věděl: šifruje se vždy po dvaceti písmenech, a zbude-li jich jen pět nebo šest, má se šifra vzít z řádku těsně nad vidlicí nebo pod ní, protože „těch pár písmen nemusí na pohled dávat jasný smysl“. Adresát pak hledá jen ve dvou řádcích. Totéž radí pro řádek plný písmen za čísla. Tlačítka „řádek, který padne“ a „nejlepší skóre“ se tím řídí."
+         data-en="Bazeries knew this: twenty letters are always enciphered at a time, and if only five or six are left the cipher should be taken from the line just above or below the fork, because “these few letters may not show a clear sense to the eye”. The correspondent then looks at two lines only. He advises the same for a line full of letters standing for numbers. The “line chosen by chance” and “best score” buttons follow the rule.">…</p>
+      <p class="hint" data-dev="jefferson" data-cs="U jednoho až tří písmen dává smysl více řádků (mezi 25 řádky se snadno najde jiné krátké slovo) a ani člověk nepozná, který je pravý. Proto se šifruje po celých řádcích."
+         data-en="With one to three letters several lines make sense (among 25 lines another short word is easily found), and not even a person can tell which one is meant. That is why whole lines are enciphered.">…</p>
+    </section>
+
+    <section class="panel attackp">
+      <h2 data-cs="6 · Jak ho prolomit: hádané slovo" data-en="6 · How to break it: a guessed word">6</h2>
+      <p class="hint" data-dev="bazeries" data-cs="Bazeries tvrdil, že šifra „se nebojí žádného hledání“ a bojí se jen vyzrazení klíčového slova. Jeho abecedy ale znal každý, kdo měl knihu nebo stroj, a hádaný začátek (oslovení, „kak“ za větou, dvojitá K u čísel) stačí: kotouče se 24 posuny vyloučí stejně jako u Jeffersona. Navíc jeho abecedy nejsou náhodné, končí zbytkem abecedy po řadě, takže stačí kratší hádané slovo: v našem pokusu osm písmen ponechá jediný posun v 93 % případů. Ukázka je naše; de Viarisův vlastní postup z roku 1893 zde neukazujeme."
+         data-en="Bazeries claimed that the cipher “fears no search whatever” and fears only the betrayal of the key word. But his alphabets were known to anyone with the book or a device, and a guessed beginning (a form of address, the “kak” after a sentence, the double K's of numbers) suffices: the wheels are ruled out over 24 offsets just as with Jefferson's. His alphabets are not random either: they end with the rest of the alphabet in order, so a shorter guess will do. In our trial eight letters leave a single offset in 93 % of cases. The demonstration is ours; de Viaris's own method of 1893 is not shown here.">…</p>
+      <p class="hint" data-dev="jefferson" data-cs="Kdo zná abecedy kotoučů (stroj se dá ukořistit) a uhodne začátek zprávy, zkusí všech 25 posunů. U špatného posunu zůstane některé místo bez kotouče, který by dané písmeno převedl na písmeno šifry. Tato ukázka je naše, Jefferson ji nepopisuje; slabinu později využil de Viaris proti Bazeriesovu válci (1893)."
+         data-en="Whoever knows the alphabets of the wheels (a device can be captured) and guesses the start of the message tries all 25 offsets. At a wrong offset some place is left with no wheel that turns the letter into the cipher letter. The demonstration is ours, not Jefferson's; de Viaris later used the weakness against Bazeries' cylinder (1893).">…</p>
+      <label class="lbl" for="atkCipher" data-cs="Blok šifry" data-en="Cipher block">…</label>
+      <input id="atkCipher" class="mono wide" spellcheck="false">
+      <label class="lbl" for="crib" data-cs="Hádaný začátek zprávy" data-en="Guessed beginning of the message">…</label>
+      <input id="crib" class="mono wide" spellcheck="false">
+      <p class="hint" id="atkMsg"></p>
+      <div class="offsets" id="offsets"></div>
+      <p class="atksum" id="atkSum"></p>
+      <p class="hint" id="atkCandHead"></p>
+      <div class="cands mono" id="cands"></div>
+    </section>
+  </div>
+
+  <div class="row2">
+    <section class="panel theory">
+      <h2 data-cs="7 · Paměť, stav a náhoda" data-en="7 · Memory, state and chance">7</h2>
+      <div data-dev="jefferson">
+      <div data-lang-block="cs">
+        <h3>Paměť</h3>
+        <p>Válec si nepamatuje nic z jedné zprávy do druhé. Jediná trvalá paměť je <b>pořadí kotoučů na ose</b>, tedy klíč, a tu sdílí oba korespondenti, každý na svém válci. Abecedy na kotoučích jsou společné všem, kdo stroj mají: Jefferson počítá s tím, že válec „má každý“, a tajné je jen pořadí.</p>
+        <h3>Stav</h3>
+        <p>Během práce je stavem natočení všech kotoučů. Postup po jedné zprávě je ale jednoduchý: kotouč na místě <i>i</i> obslouží <i>i</i>-té písmeno bloku, takže stav je jen <b>místo v bloku</b>, čítač 1 … 36 jako místo v řetězu karet u tkalcovského stavu. Mezi bloky se válec nastaví znovu a nic si nenese.</p>
+        <h3>Náhoda</h3>
+        <p>Šifra není funkce zprávy: z 25 řádků se opíše kterýkoli, takže tutéž zprávu lze zašifrovat 25<sup><i>b</i></sup> způsoby, kde <i>b</i> je počet bloků. Dešifrování naopak vrací 25 kandidátů a vybrat musí <b>čtenář, který pozná jazyk</b>. Stroj sám nerozhoduje nic: mechanicky jen posouvá písmena, smysl rozpozná člověk (zde ho zastupuje skóre dvojic písmen).</p>
+        <h3>Slabiny</h3>
+        <p>Žádné písmeno se nezašifruje samo na sebe a v jednom bloku je posun na všech kotoučích stejný. S uhodnutým slovem a známými abecedami to stačí na vyloučení špatných posunů i většiny kotoučů (panel 6). Klíčů je sice 36! ≈ 3,7 · 10<sup>41</sup>, ale útočník je nemusí zkoušet všechny.</p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h3>Memory</h3>
+        <p>The cylinder remembers nothing from one message to the next. Its only lasting memory is <b>the order of the wheels on the spindle</b>, the key, which both correspondents share, each on their own cylinder. The alphabets on the wheels are common to everyone who owns the device: Jefferson takes it that “every one possesses the cylinder”, and only the order is secret.</p>
+        <h3>State</h3>
+        <p>While working, the state is how every wheel is turned. But the work through a message is simple: the wheel at place <i>i</i> serves the <i>i</i>-th letter of the block, so the state is just <b>the place in the block</b>, a counter 1 … 36, like the place in the chain of cards on the loom. Between blocks the cylinder is set afresh and carries nothing over.</p>
+        <h3>Chance</h3>
+        <p>The cipher is not a function of the message: any of 25 lines may be copied, so the same message can be enciphered in 25<sup><i>b</i></sup> ways, where <i>b</i> is the number of blocks. Deciphering, in turn, gives 25 candidates, and <b>a reader who knows the language</b> has to choose. The machine decides nothing: it only moves letters mechanically, and a person recognises the sense (here a score of letter pairs stands in).</p>
+        <h3>Weaknesses</h3>
+        <p>No letter enciphers to itself, and within a block the offset is the same on every wheel. With a guessed word and the alphabets known, this rules out the wrong offsets and most of the wheels (panel 6). There are 36! ≈ 3.7 · 10<sup>41</sup> keys, but an attacker need not try them all.</p>
+      </div>
+      </div>
+      <div data-dev="bazeries">
+      <div data-lang-block="cs">
+        <h3>Paměť</h3>
+        <p>Jako u Jeffersona si válec nepamatuje nic kromě <b>pořadí kotoučů</b>. Nově se ale to pořadí pamatuje jako <b>slovo</b>: korespondenti si dohodnou slovo, čísla z něj vypočítají, navléknou kotouče a papír spálí. Abecedy jsou v Bazeriesově knize vytištěné, takže tajné je opravdu jen slovo.</p>
+        <h3>Stav</h3>
+        <p>Při šifrování je stavem opět místo v bloku, čítač 1 … 20. Úmluva s K ale přidává stav <b>před</b> válcem: text se nejdřív přepíše malým převodníkem, který si musí pamatovat, zda je uvnitř čísla. Mezi dvojitými K znamenají písmena A–J číslice, mimo ně samy sebe. Číslo se může rozdělit do dvou bloků, a tento stav tak jako jediný přechází z bloku do bloku.</p>
+        <h3>Náhoda</h3>
+        <p>Šifra se bere z kteréhokoli řádku „podle libosti a rozmaru šifranta“, tedy 24<sup><i>b</i></sup> možností pro <i>b</i> bloků. Bazeries ale náhodu tam, kde by ohrozila čtení, sám omezuje: krátký zbytek a řádky plné čísel se šifrují jen řádkem těsně u vidlice. Čtenáři tak ubere práci, ale stejně tak i útočníkovi.</p>
+        <h3>Slabiny</h3>
+        <p>Klíčů je 20! ≈ 2,4 · 10<sup>18</sup>, ale opakované slovo jim dává tvar: pět A ve slově BATAILLON opakovaném na dvacet písmen dostane kotouče 1–5 po řadě. Abecedy končí zbytkem abecedy v pořadí. „K“ označuje každou tečku a každé číslo, takže útočník zná část textu předem. Roku 1893 zveřejnil de Viaris postup, jak šifru rozluštit; Bazeries v roce 1901 odpověděl, že jde jen o vzorec „teoreticky“, kterým se nepodařilo přečíst kryptogram Édouarda Lucase.</p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h3>Memory</h3>
+        <p>As with Jefferson's, the cylinder remembers nothing but <b>the order of the wheels</b>. But now the order is remembered as <b>a word</b>: the correspondents agree on a word, work out the numbers from it, string the wheels and burn the paper. The alphabets are printed in Bazeries' book, so only the word is really secret.</p>
+        <h3>State</h3>
+        <p>While enciphering, the state is again the place in the block, a counter 1 … 20. The K convention, however, adds a state <b>before</b> the cylinder: the text is first rewritten by a small transducer that has to remember whether it is inside a number. Between double K's the letters A–J mean digits, outside them they mean themselves. A number may be split over two blocks, so this is the only state that passes from block to block.</p>
+        <h3>Chance</h3>
+        <p>The cipher is taken from any line “at the will and whim of the encipherer”, 24<sup><i>b</i></sup> choices for <i>b</i> blocks. But Bazeries himself limits chance where it would endanger the reading: a short remainder and lines full of numbers are enciphered only with a line next to the fork. That saves the reader work, and the attacker too.</p>
+        <h3>Weaknesses</h3>
+        <p>There are 20! ≈ 2.4 · 10<sup>18</sup> keys, but a repeated word gives them a shape: the five A's of BATAILLON repeated to twenty letters get wheels 1–5 in order. The alphabets end with the rest of the alphabet in order. “K” marks every full stop and every number, so the attacker knows part of the text beforehand. In 1893 de Viaris published a way to break it; Bazeries replied in 1901 that it was a formula “in theory” only, which had failed to read Édouard Lucas's cryptogram.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="panel source">
+      <div data-dev="jefferson">
+      <h2 data-cs="8 · Jeffersonův popis" data-en="8 · Jefferson's description">8</h2>
+      <p class="hint" data-cs="Rukopis bez data, nejspíš z let 1797–1802 (Library of Congress, TJ Papers 128:22138); text podle Founders Online, český překlad náš. Jefferson válec nejspíš nikdy nepostavil a 22. března 1802 napsal R. Pattersonovi, že Pattersonova šifra je „so much more convenient in practice than my wheel cypher“."
+         data-en="An undated manuscript, most likely of 1797–1802 (Library of Congress, TJ Papers 128:22138); text after Founders Online. Jefferson most likely never built the cylinder, and on 22 March 1802 he wrote to R. Patterson that Patterson's cipher was “so much more convenient in practice than my wheel cypher”.">…</p>
+      <div class="jt" data-lang-block="en" hidden>
+        <p class="ttl">Project of a cypher.</p>
+        <p><span data-step="make">Turn a cylinder of white wood of about 2. Inches diameter, &amp; 6. or 8. I. long. bore through it’s center a hole sufficient to recieve an iron spindle or axis of ⅛ or ¼ I. diam. divide the periphery into 26. equal parts (for the 26. letters of the alphabet) and, with a sharp point, draw parallel lines through all the points of division, from one end to the other of the cylinder, &amp; trace those lines with ink to make them plain. then cut the cylinder crosswise into pieces of about ⅙ of an inch thick. they will resemble back-gammon men, with plane sides. number each of them, as they are cut off, on one side, that they may be arrangeable in any order you please.</span> <span data-step="alpha">on the periphery of each, and between the black lines, put all the letters of the alphabet, not in their established order, but jumbled, &amp; without order, so that no two shall be alike.</span> <span data-step="key">now string them in their numerical order on an iron axis, one end of which has a head, and the other a nut and screw; the use of which is to hold them firm in any given position when you chuse it. they are now ready for use, your correspondent having a similar cylinder, similarly arranged.</span></p>
+        <p><span data-step="set">Suppose I have to cypher this phrase. ‘your favor of the 22d. is recieved.’ I turn the 1st. wheel till the letter y. presents itself. I turn the 2d. &amp; place it’s o. by the side of the y. of the 1st. wheel. I turn the 3d. &amp; place it’s u. by the side of the o. of the 2d. … and so on till I have got all the words of the phrase arranged in one line. fix them with the screw.</span> <span data-step="copy">you will observe that the cylinder then presents 25. other lines of letters, not in any regular series, but jumbled, &amp; without order or meaning. copy any one of them in the letter to your correspondent.</span> <span data-step="read">when he recieves it, he takes his cylinder and arranges the wheels so as to present the same jumbled letters in the same order in one line. he then fixes them with his screw, and examines the other 25. lines, and finds one of them presenting him these letters ‘your favor of the 22 is recieved.’ which he writes down. as the others will be jumbled &amp; have no meaning, he cannot mistake the true one intended. so proceed with every other portion of the letter.</span> <span data-step="figs">numbers had better be represented by letters with dots over them; as for instance by the 6. vowels &amp; 4 liquids. because if the periphery were divided into 36. instead of 26. lines for the numerical, as well as alphabetical characters, it would increase the trouble of finding the letters on the wheels.</span></p>
+        <p><span data-step="count">When the cylinder of wheels is fixed, with the jumbled alphabets on their peripheries, by only changing the order of the wheels in the cylinder, an immense variety of different cyphers may be produced for different correspondents. … Suppose the cylinder be 6. I. long (which probably will be a convenient length, as it may be spanned between the middle finger &amp; the thumb of the left hand, while in use) it will contain 36. wheels, &amp; the sum of it’s combinations will be 1 × 2 × 3 × … × 36 = … a number of which 41.5705351 is the Logarithm of which the number is 372 with 39 cyphers (zeros) added to it.</span></p>
+      </div>
+      <div class="jt" data-lang-block="cs">
+        <p class="ttl">Projekt šifry.</p>
+        <p><span data-step="make">Vysoustruž válec z bílého dřeva o průměru asi 2 palce a délce 6 nebo 8 palců. Středem provrtej otvor, do kterého se vejde železné vřeteno neboli osa o průměru ⅛ nebo ¼ palce. Obvod rozděl na 26 stejných dílů (pro 26 písmen abecedy) a ostrým hrotem veď všemi body dělení rovnoběžné čáry od jednoho konce válce ke druhému a obtáhni je inkoustem, aby byly zřetelné. Pak válec rozřež napříč na kusy asi ⅙ palce silné. Budou vypadat jako kameny do vrhcábů s rovnými stranami. Každý, jak ho odřízneš, očísluj na jedné straně, aby se daly seřadit v jakémkoli pořadí.</span> <span data-step="alpha">Po obvodu každého, mezi černé čáry, napiš všechna písmena abecedy, ne v jejich ustáleném pořadí, ale zpřeházená a bez ladu, tak aby žádné dva nebyly stejné.</span> <span data-step="key">Pak je navlékni v jejich číselném pořadí na železnou osu, jejíž jeden konec má hlavu a druhý matici se šroubem; ty je pevně drží v jakékoli poloze, kterou zvolíš. Nyní jsou připraveny k použití, má-li tvůj korespondent podobný válec, podobně uspořádaný.</span></p>
+        <p><span data-step="set">Dejme tomu, že mám zašifrovat větu ‚your favor of the 22d. is recieved.‘ [vaše psaní z 22. jsem obdržel]. Otáčím 1. kotoučem, až se ukáže písmeno y. Otočím 2. a dám jeho o vedle y prvního kotouče. Otočím 3. a dám jeho u vedle o druhého. … A tak dál, až mám všechna slova věty seřazená v jednom řádku. Upevním je šroubem.</span> <span data-step="copy">Uvidíš, že válec pak ukazuje 25 jiných řádků písmen, ne v pravidelné řadě, ale zpřeházených, bez ladu a smyslu. Kterýkoli z nich opiš do dopisu svému korespondentovi.</span> <span data-step="read">Když dopis dostane, vezme svůj válec a seřadí kotouče tak, aby ukazovaly tatáž zpřeházená písmena v témže pořadí v jednom řádku. Pak je upevní šroubem, prohlédne ostatních 25 řádků a najde mezi nimi jeden, který mu ukáže písmena ‚your favor of the 22 is recieved.‘, a ten si zapíše. Protože ostatní budou zpřeházené a bez smyslu, nemůže se v tom pravém zmýlit. Tak postupuj s každou další částí dopisu.</span> <span data-step="figs">Čísla je lépe psát písmeny s tečkami nad nimi, například šesti samohláskami a čtyřmi likvidami (l, r, m, n), protože kdyby se obvod místo na 26 dělil na 36 čar pro číslice i písmena, přidělalo by to práci s hledáním písmen na kotoučích.</span></p>
+        <p><span data-step="count">Když je válec kotoučů hotový, se zpřeházenými abecedami po obvodu, lze pouhou změnou pořadí kotoučů ve válci vytvořit nesmírné množství různých šifer pro různé korespondenty. … Bude-li válec 6 palců dlouhý (což bude nejspíš vhodná délka, protože ho při práci lze sevřít mezi prostředníček a palec levé ruky), vejde se na něj 36 kotoučů a počet jeho kombinací bude 1 × 2 × 3 × … × 36 = … číslo, jehož logaritmus je 41.5705351, tedy 372 a za tím 39 nul.</span></p>
+      </div>
+      <ul class="links">
+        <li><a href="https://founders.archives.gov/documents/Jefferson/01-37-02-0082" target="_blank" rel="noopener" data-cs="Description of a Wheel Cipher, Founders Online (Papers of Thomas Jefferson 37:102–107)" data-en="Description of a Wheel Cipher, Founders Online (Papers of Thomas Jefferson 37:102–107)">…</a></li>
+        <li><a href="https://founders.archives.gov/documents/Jefferson/01-37-02-0083" target="_blank" rel="noopener" data-cs="Jefferson R. Pattersonovi, 22. března 1802" data-en="Jefferson to Robert Patterson, 22 March 1802">…</a></li>
+        <li><a href="https://www.nsa.gov/History/National-Cryptologic-Museum/Exhibits-Artifacts/Exhibit-View/Article/2718496/18th-century-cipher-device/" target="_blank" rel="noopener" data-cs="Dochovaný dřevěný válec v National Cryptologic Museum (NSA): spojení s Jeffersonem neprokázané, abecedy francouzské" data-en="A surviving wooden cylinder at the National Cryptologic Museum (NSA): its link to Jefferson unproven, its alphabets French">…</a></li>
+        <li><a href="https://www.monticello.org/encyclopedia/wheel-cipher/" target="_blank" rel="noopener" data-cs="Monticello: Wheel Cipher (fotografie moderní repliky)" data-en="Monticello: Wheel Cipher (photograph of a modern replica)">…</a></li>
+      </ul>
+      </div>
+      <div data-dev="bazeries">
+      <h2 data-cs="8 · Bazeriesův popis" data-en="8 · Bazeries' description">8</h2>
+      <p class="hint" data-cs="É. Bazeries, Les chiffres secrets dévoilés (Paříž 1901), Appendice, Note VII „Cryptographe cylindrique“, s. 250–261. Bazeries (1846–1931) byl důstojník a šifrant francouzského ministerstva zahraničí; text je volné dílo, český překlad náš."
+         data-en="É. Bazeries, Les chiffres secrets dévoilés (Paris 1901), Appendix, Note VII “Cryptographe cylindrique”, pp. 250–261. Bazeries (1846–1931) was an army officer and cryptographer to the French Foreign Ministry; the text is in the public domain, the translations are ours.">…</p>
+      <figure class="plate">
+        <img src="img/bazeries-1901-p252.jpg" width="820" height="349" loading="lazy"
+             alt="Bazeries 1901, s. 252: válec s řádkem JE SUIS INDECHIFFRABLE / p. 252: the cylinder with the line JE SUIS INDECHIFFRABLE">
+        <figcaption data-cs="Obrázek ze s. 252: kotouče 1–20 v číselném pořadí, u vidlice řádek JE SUIS INDECHIFFRABLE („jsem nerozluštitelný“). Naše abecedy dávají všech sedm celých řádků až na dvě písmena, kde se tisk liší o jeden tah: na řádku nad nastaveným je E místo F (kotouč 16, heslo J: … N F R …) a na třetím řádku pod ním C místo G (kotouč 7, heslo A: … U G V …). Volné dílo (sken na Wikimedia Commons)."
+                    data-en="The figure on p. 252: wheels 1–20 in numerical order, the line JE SUIS INDECHIFFRABLE (“I am undecipherable”) at the fork. Our alphabets give all seven complete lines but for two letters where the print differs by one stroke: on the line above the set one E stands for F (wheel 16, motto J: … N F R …), and on the third line below it C for G (wheel 7, motto A: … U G V …). Public domain (scan on Wikimedia Commons).">…</figcaption>
+      </figure>
+      <button class="btn ghost small" type="button" id="showFigure" data-cs="Nastavit válec jako na obrázku" data-en="Set the cylinder as in the figure">…</button>
+      <div class="jt fr" lang="fr">
+        <p><span data-step="make">L'appareil se compose de : 1° Un corps cylindrique, terminé à une extrémité par un disque invariablement fixé sur le cylindre et présentant une fourche indicatrice, et à l'autre extrémité par un disque moleté de fermeture se vissant sur le cylindre ; 2° Des rondelles-alphabets au nombre de vingt, portant chacune vingt-cinq lettres (caractères latins). Les alphabets ainsi gravés sur les rondelles sont tous différents les uns des autres par l'ordre dans lequel les caractères sont placés. […] 3° Une baguette-arrêtoir […].</span> <span data-step="alpha">Le W, qui n'existe pas dans les alphabets des appareils télégraphiques Hughes et Baudot, a été supprimé sur le cryptographe. Pour chiffrer W, on chiffre deux V successifs.</span></p>
+        <p><span data-step="key">La clef consiste dans l'ordre de placement des rondelles sur le cylindre. Cet ordre est donné par un mot répété autant de fois qu'il est nécessaire pour faire vingt lettres. Pour transformer ce mot en chiffres, on inscrit 1 au-dessous de la première lettre de l'alphabet naturel employée la première fois ; le chiffre 2 au-dessous de la même lettre employée la deuxième fois, etc. ; le chiffre suivant au-dessous de la deuxième lettre de l'alphabet naturel employée la première fois, et ainsi de suite.</span></p>
+        <p><span data-step="set">Pour chiffrer, on amène la première lettre à chiffrer, prise sur la première rondelle, en regard de la fourche indicatrice ; la deuxième lettre à chiffrer, prise sur la deuxième rondelle, à côté de la première, et ainsi de suite […].</span> <span data-step="copy">Lorsque les vingt rondelles sont disposées, on lit dans la ligne de la fourche les mots formés par les vingt premières lettres du texte à chiffrer. On relève ensuite le chiffre de ces vingt lettres. Ce chiffre est donné par une ligne horizontale quelconque, choisie au gré et au caprice du chiffreur.</span> <span data-step="rest">On chiffre toujours vingt lettres à la fois. Le reliquat seul peut être inférieur à ce nombre. Si ce reliquat ne comporte que cinq ou six lettres, il est avantageux pour le déchiffrement de prendre le chiffre sur la ligne horizontale située au-dessus ou au-dessous de la fourche indicatrice.</span></p>
+        <p><span data-step="read">Le déchiffrement s'opère comme le chiffrement. On amène les lettres du cryptogramme en regard de la fourche indicatrice. Lorsqu'on a placé les vingt premières lettres, on cherche autour du cryptographe la ligne horizontale qui donne la traduction en clair ; elle saute aux yeux immédiatement, car une seule de ces lignes horizontales présente un assemblage de lettres formant des mots ayant un sens.</span></p>
+        <p><span data-step="conv">Quoique l'appareil ne porte que des lettres, on peut, sans inscrire les nombres en toutes lettres, ce qui allonge beaucoup le chiffrement et les transmissions télégraphiques, adopter des lettres conventionnelles faciles à reconnaître, en les encadrant entre des K, et faciles à traduire. La lettre K est avantageuse parce qu'elle est très peu usitée dans la langue française […].</span></p>
+      </div>
+      <details class="transl">
+        <summary data-cs="Překlad" data-en="Translation">…</summary>
+        <div class="jt" data-lang-block="cs">
+          <p><span data-step="make">Přístroj se skládá z: 1. válcového těla, zakončeného na jednom konci diskem pevně spojeným s válcem, na němž je ukazovací vidlice, a na druhém konci rýhovaným uzavíracím diskem, který se na válec našroubuje; 2. dvaceti kotoučů s abecedami, každý s pětadvaceti písmeny (latinkou). Abecedy vyryté na kotoučích se navzájem liší pořadím, v němž jsou znaky umístěny. […] 3. zajišťovací tyčky […].</span> <span data-step="alpha">Písmeno W, které v abecedách telegrafních přístrojů Hughes a Baudot není, bylo na kryptografu vypuštěno. Chceme-li zašifrovat W, šifrujeme dvě V za sebou.</span></p>
+          <p><span data-step="key">Klíčem je pořadí, v němž se kotouče umístí na válec. To pořadí dává slovo opakované tolikrát, kolik je třeba k dvaceti písmenům. Slovo se převede na čísla tak, že se 1 napíše pod první písmeno přirozené abecedy, které je použito poprvé, číslo 2 pod totéž písmeno použité podruhé atd.; další číslo pod druhé písmeno přirozené abecedy použité poprvé, a tak dále.</span></p>
+          <p><span data-step="set">Při šifrování se první šifrované písmeno, vzaté na prvním kotouči, přivede proti ukazovací vidlici; druhé, vzaté na druhém kotouči, vedle prvního, a tak dále […].</span> <span data-step="copy">Když je všech dvacet kotoučů nastaveno, čte se v řádku u vidlice slova tvořená prvními dvaceti písmeny šifrovaného textu. Pak se opíše šifra těchto dvaceti písmen. Tu dává kterýkoli vodorovný řádek, zvolený podle libosti a rozmaru šifranta.</span> <span data-step="rest">Šifruje se vždy po dvaceti písmenech. Jen zbytek může být kratší. Má-li zbytek jen pět nebo šest písmen, je pro dešifrování výhodné vzít šifru z vodorovného řádku těsně nad ukazovací vidlicí nebo pod ní.</span></p>
+          <p><span data-step="read">Dešifruje se stejně jako šifruje. Písmena kryptogramu se přivedou proti ukazovací vidlici. Když je nastaveno prvních dvacet písmen, hledá se kolem kryptografu vodorovný řádek, který dává otevřený text; ten hned padne do oka, protože jen jeden z vodorovných řádků tvoří slova, která mají smysl.</span></p>
+          <p><span data-step="conv">Přestože přístroj nese jen písmena, lze místo vypisování čísel slovy, které šifrování i telegrafní přenos velmi prodlužuje, zavést smluvená písmena, snadno rozpoznatelná, protože jsou sevřená mezi K, a snadno přeložitelná. Písmeno K je výhodné, protože se ve francouzštině používá velmi málo […].</span></p>
+        </div>
+        <div class="jt" data-lang-block="en" hidden>
+          <p><span data-step="make">The device consists of: 1st, a cylindrical body, ending at one end in a disk fixed for good to the cylinder and bearing an indicating fork, and at the other in a knurled closing disk screwed onto the cylinder; 2nd, twenty alphabet wheels, each bearing twenty-five letters (Latin characters). The alphabets engraved on the wheels all differ from one another in the order in which the characters are placed. […] 3rd, a locking rod […].</span> <span data-step="alpha">The W, which does not exist in the alphabets of the Hughes and Baudot telegraph instruments, has been left off the cryptograph. To encipher W, two V's are enciphered one after the other.</span></p>
+          <p><span data-step="key">The key is the order in which the wheels are placed on the cylinder. The order is given by a word repeated as often as needed to make twenty letters. To turn the word into numbers, 1 is written under the first letter of the natural alphabet that is used, at its first use; 2 under the same letter at its second use, and so on; the next number under the second letter of the natural alphabet that is used, at its first use, and so forth.</span></p>
+          <p><span data-step="set">To encipher, the first letter, taken on the first wheel, is brought opposite the indicating fork; the second letter, taken on the second wheel, next to the first, and so on […].</span> <span data-step="copy">When the twenty wheels are placed, the line of the fork reads the words formed by the first twenty letters of the text. Then the cipher of these twenty letters is copied. It is given by any horizontal line whatever, chosen at the will and whim of the encipherer.</span> <span data-step="rest">Twenty letters are always enciphered at a time. Only the remainder may be shorter. If the remainder has only five or six letters, it is better for the deciphering to take the cipher from the horizontal line just above or below the indicating fork.</span></p>
+          <p><span data-step="read">Deciphering is done like enciphering. The letters of the cryptogram are brought opposite the indicating fork. When the first twenty letters are placed, one looks round the cryptograph for the horizontal line that gives the plain text; it leaps to the eye at once, for only one of these horizontal lines presents letters forming words that have a meaning.</span></p>
+          <p><span data-step="conv">Although the device bears only letters, instead of writing numbers out in words, which greatly lengthens the enciphering and the telegraph transmission, one may adopt agreed letters, easy to recognise because they are framed between K's, and easy to translate. The letter K is convenient because it is very little used in French […].</span></p>
+        </div>
+      </details>
+      <ul class="links">
+        <li><a href="https://commons.wikimedia.org/w/index.php?title=File:Les_chiffres_secrets_d%C3%A9voil%C3%A9s,_%C3%89tienne_Bazeries,_1901.pdf&amp;page=262" target="_blank" rel="noopener" data-cs="Les chiffres secrets dévoilés (1901), sken na Wikimedia Commons, Note VII od s. 250" data-en="Les chiffres secrets dévoilés (1901), scan on Wikimedia Commons, Note VII from p. 250">…</a></li>
+      </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="fontes">
+  <h2 data-cs="Prameny" data-en="Sources">Prameny</h2>
+  <ul>
+    <li>Th. Jefferson, <i>Description of a Wheel Cipher</i> [před 22. 3. 1802 / before 22 March 1802], MS Library of Congress, TJ Papers 128:22138; <i>The Papers of Thomas Jefferson</i> 37 (Princeton 2010), 102–107.</li>
+    <li>É. Bazeries, <i>Les chiffres secrets dévoilés</i>, Paris 1901, 204–205 (tables cryptographiques) a/and Note VII „Cryptographe cylindrique“, 250–261.</li>
+    <li>J. Verne, <i>Le tour du monde en quatre-vingts jours</i>, 1873 (Project Gutenberg #800): <span data-cs="dvojice písmen pro francouzské skóre a ukázkové texty" data-en="letter pairs for the French score and the sample texts">…</span>.</li>
+    <li>Marquis de Viaris, <i>L'art de chiffrer et déchiffrer les dépêches secrètes</i>, Paris 1893.</li>
+    <li>D. Kahn, <i>The Codebreakers</i>, rev. ed., New York 1996, 192–195; L. Kruh, „The Genesis of the Jefferson/Bazeries Cipher Device“, <i>Cryptologia</i> 5 (1981) 193–208.</li>
+    <li>J. Swift, <i>Gulliver's Travels</i>, 1726 (Project Gutenberg #829): <span data-cs="dvojice písmen pro skóre a ukázkové texty" data-en="letter pairs for the score and the sample texts">…</span>.</li>
+  </ul>
+  <p class="credit">
+    © 2026 <a href="https://home.zcu.cz/~lipka/" rel="noopener">Richard Lipka</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/richardLipka/machinae-mirabiles/tree/main/jefferson" rel="noopener">GitHub</a>
+    <span id="machines"></span>
+    <span aria-hidden="true">·</span>
+    <span data-cs="kód: licence MIT" data-en="code: MIT licence">kód: licence MIT</span>
+    <span aria-hidden="true">·</span>
+    <a class="kiv" href="https://www.kiv.zcu.cz/cs" rel="noopener" data-cs-title="Katedra informatiky a výpočetní techniky, Fakulta aplikovaných věd, Západočeská univerzita v Plzni" data-en-title="Department of Computer Science and Engineering, Faculty of Applied Sciences, University of West Bohemia"><span data-cs="KIV FAV ZČU" data-en="KIV FAV UWB">KIV FAV ZČU</span></a>
+  </p>
+</footer>
+</div>
+</body>
+</html>
